@@ -1,5 +1,9 @@
 # M17 — TODO · Communication Coach
 
+> **Completion: 0%** — 0 of 17 functional requirements met. **No repository.** The spec is written and, for several modules, reviewed; nothing is built. The requirement count is the spec's own, so this is a measure of scope ahead rather than of progress behind.
+>
+> _Method: `(met + ½ × partial) ÷ total`, counted from the spec, 2026-08-28. One measure applied the same way to all nineteen modules so they compare; it counts requirements, not screens or gates._
+
 Task list for taking **M17 — Communication Coach** to 100% of [M17_Communication_Coach.md](M17_Communication_Coach.md).
 
 > **This is the branch that holds the plan.** The `todo` branch carries the
@@ -14,6 +18,17 @@ Task list for taking **M17 — Communication Coach** to 100% of [M17_Communicati
 - **Repo:** `Communication_Coach`
 
 Legend: ✅ done · 🟡 partly done · ⬜ not started
+
+---
+
+### 2026-10-05 — from the voice research (M11, Revision 2)
+
+- "Hear yourself" and every item that plays the student's own audio (FR-17.1)
+  need M11's per-turn audio, stored with consent (FR-11.19; Revision 2 day 12).
+- The "pause instead of filler" drill — a soft beep on every filler — needs
+  fillers detected as they are said. The browser's recogniser deletes most of
+  them (M12's Trap 1), so it cannot drive the beep; the drill waits on M12's
+  choice of a verbatim transcription.
 
 ---
 
