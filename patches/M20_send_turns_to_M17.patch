@@ -1,0 +1,70 @@
+--- a/Backend/backend_M20_Course_Viva/viva.py
++++ b/Backend/backend_M20_Course_Viva/viva.py
+@@ -40,7 +40,7 @@
+ from sqlalchemy import func
+ from sqlmodel import Session, select
+ 
+-from . import bank, marking, reading, speaking, topic
++from . import bank, m17_emit, marking, reading, speaking, topic
+ from .library import Viewer, _unit_order, visible
+ from .models import Course, Material, MaterialPage, Question, Viva, VivaTurn
+ 
+@@ -1043,6 +1043,17 @@
+         question_id=state.get("question_id"),
+         timing=_clean_timing(timing),
+     )
++    # M17 Communication Coach (off unless M20_M17_BASE_URL is set; best effort, never raises).
++    _t = turn.timing or {}
++    m17_emit.send_turn(
++        turn_id=turn.id,
++        candidate_id=viva.student,
++        text=text,
++        spoken=bool(_t.get("spoken")),
++        duration_ms=_t.get("duration_ms"),
++        silence_ms=_t.get("silence_ms"),
++        cut_off=bool(_t.get("cut_in")),
++    )
+     if turn.timing and turn.timing.get("cut_in"):
+         # An examiner stops a ramble, then answers what was said — the way a
+         # real one does (the user's "interruptions"; realism is the goal).
+--- /dev/null
++++ b/Backend/backend_M20_Course_Viva/m17_emit.py
+@@ -0,0 +1,38 @@
++"""Send each closed answer to M17 (Communication Coach), best effort.
++
++OFF unless ``M20_M17_BASE_URL`` is set (e.g. http://127.0.0.1:8117), so merging this changes nothing until
++someone turns it on. It runs on a background thread and swallows every error: M17 being down or slow must never
++touch an interview. It is deliberately NOT an ``ai_core.outbox`` channel (that needs a table here and a retry policy,
++which is this module owner's decision); a dropped send only means that one answer is not coached, never a wrong one.
++"""
++from __future__ import annotations
++
++import json
++import logging
++import os
++import threading
++import urllib.request
++
++log = logging.getLogger("uvicorn.error")
++
++
++def send_turn(*, turn_id: str, candidate_id: str, text: str, spoken: bool, duration_ms: int | None = None,
++              silence_ms: int | None = None, cut_off: bool = False, question: str | None = None) -> None:
++    base = os.getenv("M20_M17_BASE_URL", "").rstrip("/")
++    if not base:
++        return
++    body = {"source_module": "M20", "turn_id": turn_id, "candidate_id": candidate_id, "text": text,
++            "modality": "spoken" if spoken else "typed", "duration_ms": duration_ms, "silence_ms": silence_ms,
++            "cut_off": cut_off, "question": question, "recogniser": "m11" if spoken else None}
++
++    def post() -> None:
++        try:
++            from ai_core import service
++
++            req = urllib.request.Request(f"{base}/v1/coach/turns", data=json.dumps(body).encode(), method="POST",
++                                         headers={"Content-Type": "application/json", **service.headers()})
++            urllib.request.urlopen(req, timeout=5).read()
++        except Exception as exc:  # noqa: BLE001 - never touch the interview
++            log.info("M20: M17 not told about %s: %s", turn_id, exc)
++
++    threading.Thread(target=post, daemon=True).start()

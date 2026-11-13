@@ -1,0 +1,22 @@
+===============================================================================
+  M17 — COMMUNICATION COACH · DEPENDENCIES
+  Spec: CLAUDE.md
+===============================================================================
+
+This repo holds ONE module. It clones, installs and runs on its own. The
+machine-readable version of this file is `module.json`; if you edit one, edit both.
+
+NOTHING is required to start. Every upstream is optional and narrows scope, never quality.
+
+  MODULE  WHAT WE USE IT FOR                     IF MISSING
+  ------  -------------------------------------  ----------------------------------------
+  M11     words + when each was said; audio      Typed/written answers only: no pace,
+                                                 pauses or time to first word.
+  M13     key points an answer landed            Timeline without the key-point row.
+  M06     the interview an answer came from      Re-answer drill waits.
+  M20     the viva an answer came from           Viva answers are not coached.
+  M14     floor share, interruptions             Listening/interruption coaching skipped.
+
+NOT used (decision 2026-11-12): M04 skill graph and M16 counselor. M17 is private until
+the owner connects them. Audio retention is undecided; audio sits behind an interface
+(`audio_store.py`) that keeps nothing by default.

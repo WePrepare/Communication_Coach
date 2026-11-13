@@ -1,0 +1,82 @@
+{
+  "module": "M17",
+  "name": "Communication Coach",
+  "spec": "CLAUDE.md",
+  "repo": "https://github.com/MNEMOS-PREP/Communication_Coach",
+  "owner": "E1",
+  "phase": "3",
+  "ports": { "backend": 8117, "frontend": 5217 },
+  "core": {
+    "repo": "https://github.com/MNEMOS-PREP/Platform_Core",
+    "version": "v0.43.1"
+  },
+
+  "_comment_depends_on": [
+    "M17 turns a spoken answer into a timeline and a habit to practise. It needs",
+    "M11 for the words and when each was said, and M13 for which key points an",
+    "answer landed. With neither it still measures a typed answer's structure.",
+    "Override any base_url without editing this file: M11_BASE_URL=http://...",
+    "M04 and M16 are NOT listed: M17 is private for now (decision 2026-11-12) and",
+    "reads nothing from them. M12 is not built. M06, M20 and M14 send M17 their",
+    "closed spoken turns; M17 reads back from them only to fetch a turn's context."
+  ],
+  "depends_on": [
+    {
+      "module": "M11",
+      "name": "Voice & Conversation Engine",
+      "repo": "https://github.com/MNEMOS-PREP/Voice_Engine",
+      "reason": "the words of a spoken answer and when each was said (word timings), and the kept audio",
+      "on_missing": "Your answers are still measured from what was typed or written down, but pace, pauses and time to first word cannot be shown until the voice engine is back.",
+      "base_url": "http://127.0.0.1:8111",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M13",
+      "name": "Evaluation Engine",
+      "repo": "https://github.com/MNEMOS-PREP/Evaluation_Engine",
+      "reason": "which key points an answer landed, and the words that show it",
+      "on_missing": "Your answer's timeline is shown without the key-point row, and says why.",
+      "base_url": "http://127.0.0.1:8113",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M06",
+      "name": "Mock Interview Engine",
+      "repo": "https://github.com/MNEMOS-PREP/Mock_Interview_Engine",
+      "reason": "the interview an answer came from, so a drill can re-use your own questions",
+      "on_missing": "You can still practise the drills; 'Re-answer' needs your own earlier interview questions and waits until the interview engine is back.",
+      "base_url": "http://127.0.0.1:8106",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M20",
+      "name": "Course Viva",
+      "repo": "https://github.com/MNEMOS-PREP/Course_Viva",
+      "reason": "the viva an answer came from, so a drill can re-use your own questions",
+      "on_missing": "Answers from your vivas are not coached until the viva module is back; interview answers are unaffected.",
+      "base_url": "http://127.0.0.1:8120",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M14",
+      "name": "Group Discussion Arena",
+      "repo": "https://github.com/MNEMOS-PREP/GD_Arena",
+      "reason": "how much of the floor you held and whether you were cut off, for listening and interruption coaching",
+      "on_missing": "Listening and interruption coaching is skipped until the discussion arena is back; nothing else changes.",
+      "base_url": "http://127.0.0.1:8114",
+      "health_path": "/health",
+      "required": false
+    }
+  ],
+
+  "_comment_feeds": [
+    "Nothing reads M17 yet. M16 will read the articulation signals (GET /v1/coach/candidates/{id}/profile)",
+    "and write prescriptions (POST /v1/coach/prescriptions); M04 will receive communication observations.",
+    "Both are deliberately off until the owner connects them."
+  ],
+  "feeds": []
+}

@@ -1,0 +1,117 @@
+"""Per-answer delivery measures, computed in code (rule 4, FR-17.2). No model anywhere here.
+
+Missing is ``None`` with a ``note`` saying why, never 0 (rule 2). Rates are per 100 words (FR-17.24).
+All counting is the platform's shared counters (``speech_shim`` -> ``ai_core.speech``), so one number holds
+across M06, M20 and M17 (FR-17.3).
+"""
+from __future__ import annotations
+
+import itertools
+
+from . import speech_shim as sp
+from .models import Measure, Turn
+
+MIN_WORDS_FOR_RATES = 10      # EC-17.4: a few words are excluded from pace/filler rates
+PAUSE_MS = 1500               # pauses > 1.5 s (spec section C)
+SPEECH_ONLY = ("pace_wpm", "time_to_first_word_ms", "pauses_over_1500ms",
+               "fillers_per_100w", "restarts")
+
+
+def outside(spans, skip):
+    """Spans not starting inside a code-switched stretch (EC-17.5): Hinglish is never a filler or an error."""
+    return [s for s in spans if not any(a <= s.start < b for a, b in skip)]
+
+
+def _m(name, value, unit, note=None, spans=()):
+    return Measure(name, value, unit, note, tuple(spans))
+
+
+def _missing(name, unit, why):
+    return Measure(name, None, unit, why)
+
+
+def _off(spans):
+    return [(s.start, s.end) for s in spans]
+
+
+def compute_measures(turn: Turn) -> dict[str, Measure]:
+    text = turn.text
+    n = len(sp.words(text))
+    typed = turn.modality == "typed"
+    short = n < MIN_WORDS_FOR_RATES
+    skip = turn.non_english_spans
+    out: dict[str, Measure] = {"word_count": _m("word_count", n, "words")}
+    out["short_answer"] = _m("short_answer", short, "bool")
+
+    # --- speech-only measures: a typed answer has NO value here (AC-17.2) ---
+    if typed:
+        for name, unit in (("pace_wpm", "wpm"), ("time_to_first_word_ms", "ms"),
+                           ("pauses_over_1500ms", "count"), ("fillers_per_100w", "per 100 words"),
+                           ("restarts", "count")):
+            out[name] = _missing(name, unit, "Typed answer: not measured.")
+    else:
+        timed = [w for w in turn.words if w.t_start_ms is not None and w.t_end_ms is not None]
+        # pace: spoken answers only, needs timings and enough words. Gate = M20's (open decision, TODO).
+        # Word timings when M11's were sent; otherwise the room's own duration, as M06 and M20 do.
+        spoken_ms = (timed[-1].t_end_ms - timed[0].t_start_ms) if len(timed) >= 2 else turn.duration_ms
+        pace = sp.pace_wpm(n, spoken_ms, **sp.M20_PACE)
+        if short:
+            out["pace_wpm"] = _missing("pace_wpm", "wpm", "Too few words for a rate.")
+        elif pace is None:
+            out["pace_wpm"] = _missing("pace_wpm", "wpm", "No usable word timings for this answer.")
+        else:
+            out["pace_wpm"] = _m("pace_wpm", pace, "wpm")
+        # wait before answering counts from the end of the question (FR-17.24)
+        if timed and turn.question_end_ms is not None:
+            out["time_to_first_word_ms"] = _m("time_to_first_word_ms",
+                                              max(0, timed[0].t_start_ms - turn.question_end_ms), "ms")
+        elif turn.silence_ms is not None:                  # the room measured question end -> first word itself
+            out["time_to_first_word_ms"] = _m("time_to_first_word_ms", max(0, int(turn.silence_ms)), "ms")
+        else:
+            out["time_to_first_word_ms"] = _missing("time_to_first_word_ms", "ms",
+                                                    "No timing for the question end or first word.")
+        if len(timed) >= 2:
+            gaps = [(a, b) for a, b in itertools.pairwise(timed) if b.t_start_ms - a.t_end_ms > PAUSE_MS]
+            out["pauses_over_1500ms"] = _m("pauses_over_1500ms", len(gaps), "count",
+                                           spans=[(a.end, b.start) for a, b in gaps])
+        else:
+            out["pauses_over_1500ms"] = _missing("pauses_over_1500ms", "count",
+                                                 "Pauses need word timings, and this answer was sent without them.")
+        # fillers and restarts
+        if turn.filler_coaching_off:
+            out["fillers_per_100w"] = _missing("fillers_per_100w", "per 100 words",
+                                               "Filler coaching is switched off.")
+            out["restarts"] = _missing("restarts", "count", "Restart coaching is switched off.")
+        else:
+            if not turn.fillers_reliable:
+                out["fillers_per_100w"] = _missing(
+                    "fillers_per_100w", "per 100 words",
+                    "This recogniser deletes um/uh, so fillers cannot be counted.")
+            elif short:
+                out["fillers_per_100w"] = _missing("fillers_per_100w", "per 100 words",
+                                                   "Too few words for a rate.")
+            else:
+                f = outside(sp.filler_spans(text), skip)
+                out["fillers_per_100w"] = _m("fillers_per_100w", round(sp.per_100(len(f), n), 2),
+                                             "per 100 words",
+                                             note="minimum: recognisers drop some um/uh", spans=_off(f))
+            r = outside(sp.repeat_spans(text) + sp.restart_spans(text), skip)
+            out["restarts"] = _m("restarts", len(r), "count", spans=_off(sorted(r, key=lambda s: s.start)))
+
+    # --- text-level measures: valid for spoken and typed ---
+    h = outside(sp.hedge_spans(text), skip)
+    out["hedges_per_100w"] = (_missing("hedges_per_100w", "per 100 words", "Too few words for a rate.")
+                              if short else _m("hedges_per_100w", round(sp.per_100(len(h), n), 2),
+                                               "per 100 words", spans=_off(h)))
+    sents = sp.sentence_spans(text)
+    lens = [len(sp.words(s.of(text))) for s in sents]
+    out["sentence_count"] = _m("sentence_count", len(sents), "sentences")
+    out["mean_sentence_words"] = (_m("mean_sentence_words", round(sum(lens) / len(lens), 1), "words")
+                                  if lens else _missing("mean_sentence_words", "words", "No sentences."))
+    run_ons = sp.run_on_spans(text)
+    out["run_on_sentences"] = _m("run_on_sentences", len(run_ons), "count", spans=_off(run_ons))
+    out["ramble_flag"] = _m("ramble_flag", bool(run_ons), "bool", spans=_off(run_ons))   # FR-17.21
+    out["reasons_given"] = _m("reasons_given", len(sp.reason_spans(text)), "count")
+    out["unfinished_ending"] = (_missing("unfinished_ending", "bool", "Cut off by the interviewer.")
+                                if turn.cut_off else _m("unfinished_ending", sp.unfinished(text), "bool"))
+    return out

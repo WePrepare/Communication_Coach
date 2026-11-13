@@ -1,0 +1,11 @@
+===============================================================================
+  M17 — COMMUNICATION COACH · PORTS
+  Copied from the platform's PORTS.txt (single source of truth: Platform_Core).
+===============================================================================
+
+  MODULE  NAME                               API       WEB       PHASE  OWNER
+  M17     Communication Coach                8117      5217      3      E1
+
+API port = 8100 + 17, web port = 5200 + 17. Never hard-code: the backend reads
+BACKEND_PORT, the frontend reads VITE_API_BASE. Route noun: `coach`
+(/v1/coach/...), free in the shell's proxy table.

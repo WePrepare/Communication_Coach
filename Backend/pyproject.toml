@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-interviewer-backend-m17"
+version = "0.1.0"
+description = "AI Interviewer / placement preparation platform - M17 Communication Coach"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "sqlmodel==0.0.22",
+    "uvicorn[standard]>=0.30",
+    # Shared platform foundation, PINNED BY TAG like every module. Never track main.
+    "ai-core @ git+https://github.com/MNEMOS-PREP/Platform_Core@v0.43.1#subdirectory=python",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["backend_*"]
+namespaces = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# Docstrings and student-facing prose are wrapped where a sentence ends, not at a column.
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/access.py" = ["B008"]
+"**/tests/*.py" = ["E501"]
+"tests/*.py" = ["E501"]
+# A byte-identical vendored copy of _proposed_core/ai_core/speech.py: edited there, never here.
+"**/speech_shim.py" = ["E501"]
+# Prose a student reads (drill prompts, error messages): wrapped where a sentence ends, not at a column.
+"**/coach.py" = ["E501"]
+"**/router.py" = ["B008", "E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["gate: acceptance gate from the M17 guide (section D7/D9)"]

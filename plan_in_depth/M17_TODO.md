@@ -1,0 +1,107 @@
+# M17 Communication Coach — TODO / status
+
+Built from `CLAUDE.md` (the build guide), 2026-11-12 → 13. Counts below are from the last run, not copied from the guide.
+Run everything: see `README.md` ("Check it").
+
+## Where it stands
+**Built end to end as an independent module, on fixtures, private (no M04/M16 link).** Backend + frontend + shared-counter
+proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a real browser with a microphone.
+
+| Check | Result |
+|---|---|
+| Backend tests | **97 pass**, 10 of them `@pytest.mark.gate`; ruff clean |
+| Shared counters (`_proposed_core`) | **38 pass**, incl. differential vs the ORIGINAL M06/M20 code on 1,500+ random texts each |
+| Frontend | typecheck clean, **8 tests pass**, `vite build` OK |
+| Mutation sweep (`scripts/mutation_sweep.py`) | **38 of 38** guarding lines, when broken, make a test fail (+4 frontend mutants killed) |
+| Live wiring | real backend + real Vite dev server: ingest → profile focus → timeline → re-answer comparison all work through `:5217`'s proxy |
+| Patches | M06 and M20 patches `patch --dry-run` clean, compile, and the M20 sender was run against a live M17 (answer landed, timeline built) |
+
+## Steps (guide §E)
+| # | Step | State |
+|---|---|---|
+| 0 | Orient | done — findings below |
+| 1 | Shared counters | done — `_proposed_core/ai_core/speech.py`, `MIGRATION.md`, vendored shim |
+| 2 | Skeleton | done — `module.json`, ports, guard, `/health` `/v1/deps` `/status`, `audio_store` seam |
+| 3 | Ingest + measures | done — `POST /v1/coach/turns` (service-only, idempotent), `m17_*` tables, M17 keeps its own copy of transcript+timings |
+| 4 | Timeline | done — `GET /turns/{id}/timeline`; marks are offsets, `t_ms` derived at read |
+| 5 | Live adapters + patches | done in code; **live M13 never reached** (not running here) — contract test uses the producer's shape from `router.py:362` |
+| 6 | Timeline screen | done — typechecks, builds, tested as HTML; **not seen in a browser** |
+| 7 | Profile + focus | done — 4 of the 15 communication concepts have a measure |
+| 8 | Drills (12 as data), comparison, trends | done |
+| 9 | Drill room | done in code on `@ai/core` voice/turn-taking; **not exercised with a real mic**; no talking face (see gaps) |
+| 10 | Feedback writer | done — rule-4 filter + `llm.py` (real model call path tested with a fake HTTP post only) |
+| 11 | Platform wiring | prescriptions in (service-only) + adherence readable + skip; M06/M20 patches; **M04/M16 links deliberately off** (`observations.py` built+tested, never sent) |
+| 12 | Progress screen + measuring | done; AC-17.6 measured on real data (below); AC-17.7/17.12 not measurable |
+| 13 | Review | done — mutation sweep above; gaps listed below |
+
+## Acceptance gates (guide §D7/§D9)
+| AC | Result |
+|---|---|
+| 17.1 marks resolve | **pass**, tested at ingest, on the served timeline, and for M13 spans |
+| 17.2 no typed pace/pause/filler | **pass** (schema + payload; stored nulls, not zeros) |
+| 17.3 strangers refused | **pass** (`assert_refuses_strangers` + `assert_service_only`; also body-scoped, turn-id and session-id owners) |
+| 17.4 M04 only `communication` | **pass for the builder** (never sent) |
+| 17.5 feedback lines | filter-level pass on 120 fixed lines; **the real AC (100 MODEL lines) not run** — no model key here |
+| 17.6 filler accuracy | **measured**: on M11's annotated probe (`Voice_Engine/research/fillers`, 97 true fillers, M11's production prompt) precision **0.985** (65/66), recall **0.670** (65/97 = Whisper's ceiling, M11's own "two in three"); **0 invented** on 20 clean clips; M17's um/uh count equals M11's on all 200 clips. Limits: one American speaker, count-level match, only um/uh (the corpus annotates filled pauses only) |
+| 17.7 pace vs hand count | **not measurable**: no clips with hand counts or durations. Pace = words / duration, unit-tested |
+| 17.8 / 17.9 | pilot metrics; need real students |
+| 17.10 timeline p95 ≤ 5 s | **measured locally**: ingest+timeline for a 120-word answer, 300 turns, SQLite, no network: median 97 ms, **p95 181 ms**. M13 lookup is capped at 2 s (`M17_UPSTREAM_TIMEOUT`) |
+| 17.11 nothing "scored" | **pass** (`disposition: "coaching"` everywhere; no score field on any response) |
+| 17.12 accuracy by accent group | **not measurable**: no Svarah clips |
+
+## Findings from reading the other modules (Step 0)
+- M11 keeps **no** transcript/word timings after `/voice/transcribe` ("Nothing is kept"); only consented WAV. → M17 stores its own copy.
+- M06 and M20 send **duration and silence, not per-word times** → M17 accepts that shape (pace + wait; pauses need word timings).
+- M06 `delivery.py` and M20 `speaking.py` share filler rules; they differ on pace gate, repeats/restarts, hedges, empty answers (see `_proposed_core/MIGRATION.md`).
+- The guide said 13 communication concepts; M04 has **15** (`disagreeing_respectfully`, `closing_questions`).
+- The guide's M13 "key_point_coverage" is not in the evidence drawer route; M17 uses the drawer's verified spans instead.
+- Code lives on `main` (Counselor, M06, M11); their default branch `todo` is docs only.
+
+## Decisions I made while you were away (all changeable)
+1. **M04/M16 left disconnected** (your call). No M04 outbox table; `observations.py` is the ready-to-connect builder.
+2. **Audio retention undecided** (your call): `audio_store.py` seam, default keeps nothing, so playback (FR-17.5) is off.
+3. **Pace gate = M20's** (≥ 2 s, whole number). **Hedge double-count kept** ("I'm not sure" = 2) for parity. Both are platform decisions.
+4. **Focus = gap from own best OR excess over M06's filler norm (6/100 words)** — added because a consistent habit had no gap (found in the live run). Not in the guide.
+5. **Drills without your own interview history use topic-free prompts** ("explain a concept you know well"), since M05/M01 aren't connected; this respects "never a question the student hasn't met".
+6. **Concept states shown as words, not `MasteryBar`** (it needs a mastery number; M17 has none and must not invent one).
+7. **Ingest accepts the transcript in the request** (M11 has none to fetch); `text` omitted → asks M11 (fixture now, nothing live).
+8. **M06/M20 patches are a minimal best-effort sender, off unless `M0x_M17_BASE_URL` is set** — not an `ai_core.outbox` channel (that needs a table + retry policy in their repos).
+9. **Counter changes inside M17**: "kind of"/"sort of" are fillers, run-on limit 35, "would" no longer ends an answer as unfinished (all the platform's own rules).
+
+## Owner decisions (2026-11-12/13; all changeable)
+- Build **independent first**, integrate later. M04 and M16 stay **disconnected (private)**; you connect the skill graph later.
+- Audio retention is **undecided**; an S3-like store later behind `audio_store.py` (default keeps nothing).
+- M17 keeps its **own copy** of transcript + timings (M11 keeps none).
+- Pace gate = **M20's** (>= 2 s, whole number) until the platform picks one.
+- Work was driven to the end without stopping between steps; every choice is listed above under "Decisions I made".
+
+## Open questions for you (nothing is blocked on them)
+1. **Pace rule for the platform:** M06 (gate 3 s, 1 decimal) or M20 (gate 2 s, whole number)? M17 uses M20's now.
+2. **Hedge double-count:** "I'm not sure" counts as 2 hedges (kept for parity with M20). Keep, or fix and bump `COUNTER_VERSION`?
+3. **Padding dilution:** per-100-word rates can be lowered by padding with clean text. Add a guard (e.g. also show per-minute / a minimum length), or accept?
+4. **Other 11 concepts:** build transcript-level detectors (clarifying question, plan sentence, a number in the result...)? Today 4 of 15 are profiled.
+5. **Audio:** which store (S3?), how long to keep, and which consent covers it. Until then no playback (FR-17.5).
+6. **Who connects M04/M16**, and should the M06/M20 senders become `ai_core.outbox` channels?
+Also still open from the guide: share the outside M17 spec; owner (E1 vs E2/E3); languages beyond English; who sets `is_filler` on M11 segments (M17 does not).
+
+## Verified vs NOT verified (honest summary)
+**Verified (run, with counts above):** backend 97 tests (10 gates) + ruff; shared counters 38 tests incl. differential vs original M06/M20 code; frontend typecheck, 8 tests, build; mutation sweep 38/38; live backend + Vite proxy flow; M20 sender against a live M17; AC-17.6 on M11's annotated clips; AC-17.10 latency locally.
+**NOT verified:** real M13 / M11 / M14 services; a real browser with a microphone; a real model writing feedback (AC-17.5 real 100-line gate); M06/M20 full test suites with the patches; shell mounting `m17Routes`; AC-17.7, AC-17.12 (no clips); pilot gates AC-17.8/17.9; the 0.25 gap threshold and measure scales are starting values.
+**Not built:** FR-17.5 playback, FR-17.18 (M14), FR-17.19 (M12), talking face and barge-in persona in the drill room, 11 of 15 concept detectors, M04 outbox.
+
+## Not done / known gaps
+- **FR-17.5** audio playback from a mark (no audio kept). **FR-17.18** M14 floor/interruption evidence (GD_Arena not cloned). **FR-17.19** M12 lane (M12 not built).
+- **Drill room has no talking face** (`TalkingHead`) — voice only; "Hold the floor" needs M11 barge-in persona cut-ins, which the room doesn't do yet.
+- **Only 4 of 15 concepts are profiled** (fillers, pauses, structure/ttfw, run-ons). The rest need transcript-level detectors (clarifying question asked, plan sentence, a number in the result…).
+- **Never run**: a real microphone session; the real M13; a real model for feedback; M06/M20 full test suites with the patches applied; the shell mounting `m17Routes`.
+- **Length is not quality**: rates per 100 words are diluted by padding with clean text. Tested only for filler/hedge padding. FR-17.24 mandates per-100w; needs a decision.
+- Concept-state thresholds (0.25 gap, per-measure scales) are starting values; tune on real data.
+- AC-17.6 recall for er/ah/hmm and lexical fillers ("you know", "like") is unmeasured (no annotation).
+
+## Asks (other repos; nothing edited there)
+- **Platform_Core:** ship `_proposed_core/ai_core/speech.py` as `ai_core.speech`; then delete the shim. **M06/M20:** follow `_proposed_core/MIGRATION.md` (two fixes: empty-answer `wpm`/`filler_rate` → `None`).
+- **M06, M20:** apply `patches/M06_send_turns_to_M17.patch`, `patches/M20_send_turns_to_M17.patch` (or build an outbox channel). **M14:** equivalent patch once its repo is available.
+- **M11:** a route returning stored transcript + word timings by turn id (it keeps none), or have each closer send words with the turn.
+- **M13:** expose `key_point_coverage` per key point on the evidence route (CONTRACTS §4 says it does; the route doesn't).
+- **Platform_Shell:** add the `coach` noun → `m17`, and mount `m17Routes` at `/coach`.
+- **Platform_Core CI/docs:** `CLAUDE.md` §H should say code is on `main`; §F uses `.venv/Scripts` (Windows) — Linux is `.venv/bin`.

@@ -1,0 +1,2 @@
+# M17 needs no API key to run. A key is only needed for the optional feedback-wording model
+# (ai_core.models.resolve('generation')); without one, feedback is numbers only.

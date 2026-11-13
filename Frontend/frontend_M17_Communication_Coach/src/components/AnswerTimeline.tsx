@@ -1,0 +1,63 @@
+/** /coach/answers/:turnId — one answer, moment by moment: words, pauses, fillers, key points. Reached from M06 notes, M20 report, M13. */
+
+import { Link, useParams } from "react-router-dom";
+
+import { Card, ErrorNote, PageHeader, Spinner } from "@ai/core";
+
+import { useTimeline } from "../api";
+import { MeasureGrid } from "./MeasureGrid";
+import { Transcript } from "./Transcript";
+
+export function AnswerTimeline() {
+  const { turnId } = useParams();
+  const q = useTimeline(turnId);
+
+  if (q.isLoading) return <div className="p-8"><Spinner label="Loading your answer" /></div>;
+  if (q.isError || !q.data) {
+    return (
+      <div className="mx-auto max-w-3xl p-8">
+        <ErrorNote message="That answer is not here, or it is not yours." />
+        <Link to="/coach" className="mt-4 inline-block text-brand underline">Back to your coach</Link>
+      </div>
+    );
+  }
+  const t = q.data;
+  const marks = Object.values(t.lanes).flat();
+  const omitted = Object.entries(t.omitted);
+  return (
+    <div className="mx-auto w-full max-w-4xl px-6 py-6">
+      <PageHeader
+        eyebrow="Your answer"
+        title={t.question ?? "How this answer sounded"}
+        subtitle={
+          t.modality === "typed"
+            ? "A typed answer: structure only. Pace, pauses and fillers are not measured."
+            : "Counted from your own words and timing. Nothing here is a score."
+        }
+      />
+      <div className="mt-6 space-y-6">
+        <Card title="What you said">
+          <Transcript text={t.text} marks={marks} />
+        </Card>
+        {t.missed_key_points.length > 0 && (
+          <Card title="Key points not reached">
+            <ul className="list-disc pl-5 text-sm text-ink">{t.missed_key_points.map((m) => <li key={m}>{m}</li>)}</ul>
+          </Card>
+        )}
+        <section aria-label="Measures">
+          <h2 className="mb-3 text-sm font-semibold text-ink">The numbers</h2>
+          <MeasureGrid measures={t.measures} />
+        </section>
+        {(omitted.length > 0 || !t.audio.available) && (
+          <Card title="Not shown, and why">
+            <ul className="space-y-1 text-sm text-ink-soft">
+              {omitted.map(([lane, why]) => <li key={lane}><span className="font-medium text-ink">{lane.replace("_", " ")}:</span> {why}</li>)}
+              {!t.audio.available && <li><span className="font-medium text-ink">Playback:</span> {t.audio.reason}</li>}
+            </ul>
+          </Card>
+        )}
+        <Link to="/coach" className="inline-block text-brand underline">Back to your coach</Link>
+      </div>
+    </div>
+  );
+}
