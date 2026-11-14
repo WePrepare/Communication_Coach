@@ -9,6 +9,7 @@ from __future__ import annotations
 import itertools
 
 from . import speech_shim as sp
+from .detectors import PRESENCE
 from .models import Measure, Turn
 
 MIN_WORDS_FOR_RATES = 10      # EC-17.4: a few words are excluded from pace/filler rates
@@ -112,6 +113,11 @@ def compute_measures(turn: Turn) -> dict[str, Measure]:
     out["run_on_sentences"] = _m("run_on_sentences", len(run_ons), "count", spans=_off(run_ons))
     out["ramble_flag"] = _m("ramble_flag", bool(run_ons), "bool", spans=_off(run_ons))   # FR-17.21
     out["reasons_given"] = _m("reasons_given", len(sp.reason_spans(text)), "count")
+    # Presence flags (detectors.py): "did this habit show up?", never "how much", so a longer answer cannot score higher.
+    # Valid for spoken and typed alike, and for short answers (EC-17.4: "I don't know" still counts for saying so).
+    for name, detect in PRESENCE.items():
+        hits = outside(detect(text), skip)
+        out[name] = _m(name, bool(hits), "bool", spans=_off(hits))
     out["unfinished_ending"] = (_missing("unfinished_ending", "bool", "Cut off by the interviewer.")
                                 if turn.cut_off else _m("unfinished_ending", sp.unfinished(text), "bool"))
     return out

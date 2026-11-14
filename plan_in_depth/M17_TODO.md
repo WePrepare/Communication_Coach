@@ -9,7 +9,7 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 
 | Check | Result |
 |---|---|
-| Backend tests | **97 pass**, 10 of them `@pytest.mark.gate`; ruff clean |
+| Backend tests | **136 pass, 3 skipped**, 20 of them `@pytest.mark.gate`; ruff clean (counted 2026-11-14 against a local Platform_Core 0.43.0; the earlier 97 was not reproduced: 94 + 3 skipped before this change) |
 | Shared counters (`_proposed_core`) | **38 pass**, incl. differential vs the ORIGINAL M06/M20 code on 1,500+ random texts each |
 | Frontend | typecheck clean, **8 tests pass**, `vite build` OK |
 | Mutation sweep (`scripts/mutation_sweep.py`) | **38 of 38** guarding lines, when broken, make a test fail (+4 frontend mutants killed) |
@@ -26,7 +26,7 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 | 4 | Timeline | done — `GET /turns/{id}/timeline`; marks are offsets, `t_ms` derived at read |
 | 5 | Live adapters + patches | done in code; **live M13 never reached** (not running here) — contract test uses the producer's shape from `router.py:362` |
 | 6 | Timeline screen | done — typechecks, builds, tested as HTML; **not seen in a browser** |
-| 7 | Profile + focus | done — 4 of the 15 communication concepts have a measure |
+| 7 | Profile + focus | done — 13 of the 15 communication concepts are profiled: 4 by gap from own best, 9 by presence (`detectors.py`, state `seen`) |
 | 8 | Drills (12 as data), comparison, trends | done |
 | 9 | Drill room | done in code on `@ai/core` voice/turn-taking; **not exercised with a real mic**; no talking face (see gaps) |
 | 10 | Feedback writer | done — rule-4 filter + `llm.py` (real model call path tested with a fake HTTP post only) |
@@ -92,7 +92,7 @@ Also still open from the guide: share the outside M17 spec; owner (E1 vs E2/E3);
 ## Not done / known gaps
 - **FR-17.5** audio playback from a mark (no audio kept). **FR-17.18** M14 floor/interruption evidence (GD_Arena not cloned). **FR-17.19** M12 lane (M12 not built).
 - **Drill room has no talking face** (`TalkingHead`) — voice only; "Hold the floor" needs M11 barge-in persona cut-ins, which the room doesn't do yet.
-- **Only 4 of 15 concepts are profiled** (fillers, pauses, structure/ttfw, run-ons). The rest need transcript-level detectors (clarifying question asked, plan sentence, a number in the result…).
+- **13 of 15 concepts are profiled.** Four by gap from own best (fillers, pauses, structure/ttfw, run-ons); nine by presence flags in `detectors.py` (thinking aloud, trade-offs, "I don't know, but", a number in the result, clarifying question, paraphrase, respectful disagreement, acknowledging feedback, closing question). Presence concepts are only ever `seen` or `untested`: never a gap, never the focus, and not sent to M04 (its state vocabulary is unconfirmed). Still none: `handling_interruptions` (needs M14/M11 barge-in evidence) and `project_storytelling` (needs the STAR rebuild). The phrase lists are English, hand-written and unmeasured: no precision or recall figure exists for them.
 - **Never run**: a real microphone session; the real M13; a real model for feedback; M06/M20 full test suites with the patches applied; the shell mounting `m17Routes`.
 - **Length is not quality**: rates per 100 words are diluted by padding with clean text. Tested only for filler/hedge padding. FR-17.24 mandates per-100w; needs a decision.
 - Concept-state thresholds (0.25 gap, per-measure scales) are starting values; tune on real data.

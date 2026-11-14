@@ -20,6 +20,8 @@ def build_observations(candidate_id: str, profile: Profile, *, practice_consent:
     for st in profile.states:
         if st.state == "untested":                       # nothing missing is ever reported as a weakness
             continue
+        if st.state == "seen":                           # presence evidence only; M04's state vocabulary is unconfirmed
+            continue
         if st.concept not in COMMUNICATION_CONCEPTS:
             raise ValueError(f"{st.concept!r} is not a communication concept; M17 never touches another domain")
         out.append({"candidate_id": candidate_id, "domain": "communication", "concept": f"concept:{st.concept}",

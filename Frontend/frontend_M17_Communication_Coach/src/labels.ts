@@ -47,5 +47,6 @@ export const CONCEPT_LABEL = (c: string): string => c.replace(/_/g, " ");
 export const STATE_WORDS: Record<string, string> = {
   untested: "Not tested yet",
   steady: "Steady",
+  seen: "Showing up in your answers",
   needs_work: "Worth practising",
 };

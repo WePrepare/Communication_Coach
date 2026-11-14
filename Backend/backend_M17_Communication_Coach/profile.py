@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from statistics import mean, median
 
+from .detectors import CONCEPT_PRESENCE
 from .drills import drill_for_concept
 from .models import DISPOSITION, Measure
 
@@ -23,6 +24,8 @@ CONCEPT_MEASURE = {
 #: normal conversation, so only the excess over it counts. Other measures have no documented norm, so none is invented.
 NORMS = {"fillers_per_100w": 6.0}
 BOOL_AS_NUM = {True: 1.0, False: 0.0}
+#: Every concept M17 reports on: four with a gap-from-own-best measure, nine with a presence flag.
+PROFILED = tuple(CONCEPT_MEASURE) + tuple(CONCEPT_PRESENCE)
 
 
 @dataclass(frozen=True)
@@ -36,7 +39,7 @@ class AnswerRecord:
 @dataclass(frozen=True)
 class ConceptState:
     concept: str
-    state: str                  # untested | steady | needs_work
+    state: str                  # untested | steady | needs_work | seen   (``seen``: presence concepts only)
     evidence_count: int
 
 
@@ -98,7 +101,7 @@ def build_profile(history: list[AnswerRecord]) -> Profile:
     spoken = [r for r in history if r.spoken]
     if len(spoken) < MIN_SPOKEN_ANSWERS:
         return Profile(
-            tuple(ConceptState(c, "untested", 0) for c in CONCEPT_MEASURE), None, len(spoken),
+            tuple(ConceptState(c, "untested", 0) for c in PROFILED), None, len(spoken),
             f"Not enough spoken answers yet: {len(spoken)} of {MIN_SPOKEN_ANSWERS}. "
             "Do a first interview or viva and this fills in. Nothing here counts against you.")
     states, gaps = [], []
@@ -114,6 +117,12 @@ def build_profile(history: list[AnswerRecord]) -> Profile:
         worst = max(have, key=lambda p: p[1])[0]
         gaps.append((gap, concept, measure, worst))
         states.append(ConceptState(concept, "needs_work" if gap >= NEEDS_WORK_GAP else "steady", len(have)))
+    # Presence concepts: shown when the habit appeared, otherwise simply untested. Never a gap, never the focus (rule 5):
+    # an answer that did not call for a trade-off or a clarifying question did not fail to give one.
+    for concept, measure in CONCEPT_PRESENCE.items():
+        have = [r for r in spoken if (v := _val(r, measure)) is not None]
+        shown = sum(1 for r in have if _val(r, measure))
+        states.append(ConceptState(concept, "seen" if shown else "untested", shown))
     focus, msg = None, "No clear habit stands out; your answers are close to your own best."
     needing = [g for g in gaps if g[0] >= NEEDS_WORK_GAP]
     if needing:

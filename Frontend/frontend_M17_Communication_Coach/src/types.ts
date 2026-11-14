@@ -47,7 +47,7 @@ export interface Drill {
 
 export interface ConceptState {
   concept: string;
-  state: "untested" | "steady" | "needs_work";
+  state: "untested" | "steady" | "needs_work" | "seen";
   evidence_count: number;
 }
 
