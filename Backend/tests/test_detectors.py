@@ -29,6 +29,8 @@ POSITIVE = {
     "disagrees_respectfully": ("I see your point, but I would still index it. " + NEUTRAL, "i see your point, but"),
     "acknowledges_feedback": ("Thanks for the feedback, that's fair. " + NEUTRAL, "thanks for the feedback"),
     "asks_closing_question": (NEUTRAL + " What does a typical week on the team look like?", "what does a typical"),
+    "tells_project_story": ("At my internship the problem was slow lookups. I built a hash index for it. "
+                            "As a result the page loaded faster. " + NEUTRAL, "the problem was"),
 }
 
 
@@ -87,6 +89,22 @@ def test_a_question_mark_in_sentence_one_is_a_clarifying_move():
     assert present("asks_clarifying_question", "Is the list sorted? " + NEUTRAL).value is True
 
 
+@pytest.mark.parametrize("text", [
+    "I built a hash index for the lookups.",                                       # an action alone
+    "At my internship the problem was slow lookups. I built a hash index.",        # no result
+    "The problem was slow lookups. As a result the page loaded faster.",           # no action
+    "I built it. As a result it was faster.",                                      # no situation
+])
+def test_a_story_needs_a_situation_an_action_and_a_result(text):
+    assert present("tells_project_story", text).value is False
+
+
+def test_the_story_marks_its_situation_action_and_result_in_order():
+    text, _ = POSITIVE["tells_project_story"]
+    m = present("tells_project_story", text)
+    assert [text[s:e].lower() for s, e in m.spans] == ["at my internship", "the problem was", "i built", "as a result"]
+
+
 def test_dont_know_alone_is_not_the_habit_it_needs_a_way_forward():
     assert present("dont_know_next_step", "I don't know. " + NEUTRAL).value is False
     assert present("dont_know_next_step", "I don't know. But I would try it and measure.").value is False  # new sentence
@@ -129,10 +147,10 @@ def state_of(profile, concept):
     return next(s for s in profile.states if s.concept == concept)
 
 
-def test_thirteen_of_fifteen_concepts_are_now_profiled_and_the_gate_still_holds():
-    assert len(PROFILED) == 13
+def test_fourteen_of_fifteen_concepts_are_profiled_and_the_gate_still_holds():
+    assert len(PROFILED) == 14 and "handling_interruptions" not in PROFILED
     p = build_profile([rec(1, POSITIVE["thinks_aloud"][0]), rec(2, NEUTRAL)])         # two answers: below the gate
-    assert len(p.states) == 13 and all(s.state == "untested" and s.evidence_count == 0 for s in p.states)
+    assert len(p.states) == 14 and all(s.state == "untested" and s.evidence_count == 0 for s in p.states)
 
 
 def test_a_habit_shown_is_seen_with_the_count_of_answers_behind_it():

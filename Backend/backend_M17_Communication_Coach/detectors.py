@@ -1,4 +1,4 @@
-"""Transcript-level evidence for the communication concepts that have no rate to count (guide D2, TODO "11 of 15").
+"""Transcript-level evidence for the communication concepts that have no rate to count (guide D2).
 
 These answer "did this habit show up in this answer?", never "how much": every result is a yes/no with the words it came
 from. That is deliberate, and it is what the platform's rules need:
@@ -69,6 +69,15 @@ _QUANT_NUM = re.compile(
 _QUANT_CHANGE = re.compile(
     rf"{_B[0]}(?:reduced|increased|improved|cut|saved|grew|boosted|lowered|raised|dropped)\b[^.?!]{{0,40}}?\bby\s+\d")
 _QUANT_WORD = _alt("doubled", "tripled", "halved", "twice as fast", "twice as many", "cut in half")
+_STORY_SITUATION = _alt("when i was", "at my internship", "during my internship", "in my project", "in my final year project",
+                        "in my college project", "in my capstone", "our team was", "we were working on", "the problem was",
+                        "the situation was", "the challenge was", "at the time")
+_STORY_ACTION = _alt("i built", "i implemented", "i designed", "i decided", "i led", "i wrote", "i created", "i developed",
+                     "i set up", "i proposed", "my role was", "i took ownership", "i refactored", "i optimised",
+                     "i optimized", "i fixed", "i introduced")
+_STORY_RESULT = _alt("as a result", "which led to", "that led to", "this led to", "which reduced", "which improved",
+                     "ended up", "in the end", "the result was", "we shipped", "we launched", "the outcome was",
+                     "so we were able")
 
 
 def thinks_aloud(text: str) -> list[sp.Span]:
@@ -130,6 +139,17 @@ def acknowledges_feedback(text: str) -> list[sp.Span]:
     return _spans(text, _ACKNOWLEDGE, "acknowledge")
 
 
+def tells_project_story(text: str) -> list[sp.Span]:
+    """A situation, an action and a result, all three, in one answer (concept ``project_storytelling``).
+
+    All three or nothing: a lone "I built X" is an action, not a story, and is not marked. Whether the story is a good one,
+    or true, is not judged. The result marks are the words that show it ended somewhere; a figure in it is a separate flag
+    (``quantifies_impact``)."""
+    parts = [_spans(text, p, k) for p, k in
+             ((_STORY_SITUATION, "situation"), (_STORY_ACTION, "action"), (_STORY_RESULT, "result"))]
+    return sorted((s for part in parts for s in part), key=lambda s: (s.start, s.end)) if all(parts) else []
+
+
 def asks_closing_question(text: str) -> list[sp.Span]:
     """Ended by asking something about the role or team (concept ``closing_questions``): the LAST sentence only."""
     sents = sp.sentence_spans(text)
@@ -152,10 +172,11 @@ PRESENCE = {
     "disagrees_respectfully": disagrees_respectfully,
     "acknowledges_feedback": acknowledges_feedback,
     "asks_closing_question": asks_closing_question,
+    "tells_project_story": tells_project_story,
 }
 
 #: concept -> the presence measure that shows it. Two concepts have no honest transcript detector yet:
-#: ``handling_interruptions`` needs M14/M11 barge-in evidence and ``project_storytelling`` needs the STAR rebuild.
+#: ``handling_interruptions`` needs M14/M11 barge-in evidence, so it has no honest transcript detector.
 CONCEPT_PRESENCE = {
     "thinking_aloud": "thinks_aloud",
     "explaining_tradeoffs": "names_tradeoff",
@@ -166,4 +187,5 @@ CONCEPT_PRESENCE = {
     "disagreeing_respectfully": "disagrees_respectfully",
     "receiving_feedback": "acknowledges_feedback",
     "closing_questions": "asks_closing_question",
+    "project_storytelling": "tells_project_story",
 }
