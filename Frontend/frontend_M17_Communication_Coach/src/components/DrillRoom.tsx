@@ -20,7 +20,7 @@ import { Transcript } from "./Transcript";
 const said = (e: unknown): string => (e instanceof ApiError ? e.detail : "Something went wrong. Please try again.");
 
 const VERDICT: Record<string, string> = {
-  better: "better", worse: "worse", same: "the same", not_compared: "not compared", "n/a": "—",
+  better: "better", worse: "worse", same: "the same", not_compared: "not compared", longer_answer: "not comparable: longer answer", "n/a": "—",
 };
 
 function Timer({ limit, running }: { limit: number; running: boolean }) {

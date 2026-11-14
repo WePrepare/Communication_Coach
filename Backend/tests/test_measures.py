@@ -91,3 +91,18 @@ def test_length_is_not_quality_padding_never_improves_a_measure():
     assert padded["fillers_per_100w"].value >= base["fillers_per_100w"].value
     assert padded["hedges_per_100w"].value >= base["hedges_per_100w"].value
     assert padded["word_count"].value > base["word_count"].value
+
+
+@pytest.mark.gate
+def test_length_is_not_quality_clean_padding_is_never_credited_as_better():
+    """The other direction of the padding rule: neutral sentences DILUTE a per-100-word rate, so a longer answer can
+    look cleaner than it was. The comparison must not call that an improvement."""
+    from backend_M17_Communication_Coach.compare import compare
+    ummy = ("Um, a hash map, you know, um, hashes the key. Then, um, it goes to a bucket, you know, and um, lookups "
+            "are constant on average, um, because buckets stay small.")
+    clean = " A tree keeps keys ordered and a hash map does not keep any order at all."
+    base, padded = compute_measures(make_turn(ummy)), compute_measures(make_turn(ummy + clean * 8))
+    assert padded["fillers_per_100w"].value < base["fillers_per_100w"].value        # the dilution is real
+    got = {d.measure: d.verdict for d in compare(base, padded)}
+    assert got["fillers_per_100w"] == "longer_answer"                                # and is not called better
+    assert "better" not in {v for k, v in got.items() if k.endswith("_per_100w")}

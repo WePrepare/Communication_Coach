@@ -323,6 +323,9 @@ def _what_changed(comparison: list[dict], baseline: str | None) -> str:
             return f"{c['label']} went from {_fmt(c['before'])} to {_fmt(c['after'])}."
         if c["verdict"] == "same":
             return f"{c['label']} stayed at {_fmt(c['after'])}."
+        if c["verdict"] == "longer_answer":
+            return (f"{c['label']} is lower, but this answer is longer, so the rate is not a fair comparison. "
+                    "Answer at about the same length to see a real change.")
     return "Nothing could be compared this time: the measures were not available for one of the two answers."
 
 

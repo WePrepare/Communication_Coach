@@ -37,3 +37,12 @@ def test_catalogue_is_data_with_every_drill_reading_measures():
     assert len(CATALOGUE) == 12 and len(BY_ID) == 12            # 10 in D2 + buy-thinking-time + under-the-clock
     assert all(d.measures_read and d.time_limit_s <= 120 for d in CATALOGUE)
     assert drill_for_concept("filler_reduction").id == "pause_dont_fill"
+
+
+def test_a_lower_rate_at_the_same_length_is_still_better_and_a_worse_one_is_still_worse():
+    from backend_M17_Communication_Coach.models import Measure
+    m = lambda f, w: {"fillers_per_100w": Measure("fillers_per_100w", f, "per 100 words"),   # noqa: E731
+                      "word_count": Measure("word_count", w, "words")}
+    assert compare(m(9.0, 100), m(3.0, 110))[0].verdict == "better"
+    assert compare(m(3.0, 100), m(9.0, 300))[0].verdict == "worse"            # longer and still worse: say so
+    assert compare(m(9.0, 100), m(3.0, 300))[0].verdict == "longer_answer"

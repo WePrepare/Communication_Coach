@@ -23,6 +23,8 @@ CONCEPT_MEASURE = {
 #: gap from their own best answers and the habit would be invisible. M06 (`FILLER_RATE`): about six per 100 words is
 #: normal conversation, so only the excess over it counts. Other measures have no documented norm, so none is invented.
 NORMS = {"fillers_per_100w": 6.0}
+#: Length is not quality (guide D9): a very long answer dilutes a per-100-word rate, so it cannot be anyone's "best".
+LONG_ANSWER = 1.5          # times the student's median answer length
 BOOL_AS_NUM = {True: 1.0, False: 0.0}
 #: Every concept M17 reports on: four with a gap-from-own-best measure, nine with a presence flag.
 PROFILED = tuple(CONCEPT_MEASURE) + tuple(CONCEPT_PRESENCE)
@@ -78,6 +80,17 @@ def _quote(rec: AnswerRecord, name: str) -> str:
     return " ".join(rec.text.split()[:14])        # no span (e.g. slow start): the answer's opening
 
 
+def _comparable_length(rec: AnswerRecord, spoken: list[AnswerRecord], measure: str) -> bool:
+    """Only rates per 100 words are length-sensitive; a long answer is left out of the 'own best' for those."""
+    if not measure.endswith("_per_100w"):
+        return True
+    counts = [m.value for r in spoken if (m := r.measures.get("word_count")) and m.value]
+    mine = rec.measures.get("word_count")
+    if not counts or not mine or not mine.value:
+        return True
+    return mine.value <= LONG_ANSWER * median(counts)
+
+
 def articulation_signals(history: list[AnswerRecord]) -> dict:
     """The raw signals M16's articulation-gap rule reads (FR-17.21). Components, not one score."""
     spoken = [r for r in history if r.spoken]
@@ -111,7 +124,8 @@ def build_profile(history: list[AnswerRecord]) -> Profile:
             states.append(ConceptState(concept, "untested", len(have)))
             continue
         vals = [v for _, v in have]
-        gap = (mean(vals) - min(vals)) / scale                      # the guide's rule: distance from their own best
+        best = min(v for r, v in have if _comparable_length(r, spoken, measure))
+        gap = (mean(vals) - best) / scale                           # the guide's rule: distance from their own best
         if measure in NORMS:
             gap = max(gap, (mean(vals) - NORMS[measure]) / scale)   # ...or from the platform's norm, if it has one
         worst = max(have, key=lambda p: p[1])[0]

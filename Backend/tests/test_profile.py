@@ -74,3 +74,14 @@ def test_only_the_excess_over_the_norm_counts_so_a_normal_rate_is_not_flagged():
                         "on average because buckets stay small and the table is resized before it fills up so it works fine.")
     p = build_profile([rec(i, five_per_hundred) for i in range(4)])
     assert p.focus is None
+
+
+@pytest.mark.gate
+def test_a_very_long_clean_answer_does_not_become_the_best_answer_that_flags_the_rest():
+    """Length is not quality: one padded answer has a diluted filler rate; it must not set the bar the others miss."""
+    pad = " A tree keeps keys ordered and a hash map does not keep any order at all."
+    plain = [rec(i, UMMY) for i in range(1, 4)]
+    with_padded = plain + [rec(4, UMMY + pad * 15)]
+    a = next(s for s in build_profile(plain).states if s.concept == "filler_reduction")
+    b = next(s for s in build_profile(with_padded).states if s.concept == "filler_reduction")
+    assert a.state == b.state

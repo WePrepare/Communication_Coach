@@ -8,6 +8,9 @@ from .models import Measure
 LOWER_IS_BETTER = {"fillers_per_100w", "hedges_per_100w", "pauses_over_1500ms", "time_to_first_word_ms",
                    "restarts", "run_on_sentences", "ramble_flag", "unfinished_ending"}
 HIGHER_IS_BETTER = {"reasons_given"}
+#: Length is not quality (guide D9). A rate per 100 words falls when clean sentences are added, so a longer answer
+#: cannot be credited with an improvement in one. Past this ratio of the baseline's length, "better" is withheld.
+LONGER_BY = 1.25
 
 
 @dataclass(frozen=True)
@@ -15,7 +18,7 @@ class Delta:
     measure: str
     before: float | bool | None
     after: float | bool | None
-    verdict: str            # better | worse | same | not_compared | n/a
+    verdict: str            # better | worse | same | not_compared | longer_answer | n/a
 
 
 def compare(baseline: dict[str, Measure], attempt: dict[str, Measure], names=None) -> list[Delta]:
@@ -28,10 +31,17 @@ def compare(baseline: dict[str, Measure], attempt: dict[str, Measure], names=Non
         elif n in LOWER_IS_BETTER or n in HIGHER_IS_BETTER:
             lo = n in LOWER_IS_BETTER
             verdict = "same" if av == bv else ("better" if (av < bv) == lo else "worse")
+            if verdict == "better" and n.endswith("_per_100w") and _longer(baseline, attempt):
+                verdict = "longer_answer"         # a lower rate may just be dilution; say so, claim nothing
             out.append(Delta(n, bv, av, verdict))
         else:
             out.append(Delta(n, bv, av, "n/a"))                   # e.g. pace: no direction claimed
     return out
+
+
+def _longer(baseline: dict[str, Measure], attempt: dict[str, Measure]) -> bool:
+    b, a = baseline.get("word_count"), attempt.get("word_count")
+    return bool(b and a and b.value and a.value and a.value > b.value * LONGER_BY)
 
 
 def trend(points: list[tuple[str, float | None]]) -> list[dict]:

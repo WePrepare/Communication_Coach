@@ -1,6 +1,6 @@
 /** M17 API shapes: what the backend (`router.py`/`coach.py`) returns. Every response carries `disposition: "coaching"`. */
 
-export type Verdict = "better" | "worse" | "same" | "not_compared" | "n/a";
+export type Verdict = "better" | "worse" | "same" | "not_compared" | "longer_answer" | "n/a";
 
 export interface Measure {
   /** null = NOT MEASURED. Never rendered as 0 (platform rule 2). */
