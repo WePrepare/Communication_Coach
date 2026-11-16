@@ -5,9 +5,10 @@ import { Link } from "react-router-dom";
 import { Card, PageHeader, Spinner, candidateIdOf, useSession } from "@ai/core";
 
 import { useProfile, useTrend } from "../api";
-import { CONCEPT_LABEL, LABEL, STATE_WORDS } from "../labels";
+import { CONCEPT_LABEL, LABEL, STATE_WORDS, answersCount, show } from "../labels";
 
 const TRENDED = ["fillers_per_100w", "time_to_first_word_ms", "pace_wpm", "hedges_per_100w", "pauses_over_1500ms", "run_on_sentences"] as const;
+const UNIT: Record<string, string> = { time_to_first_word_ms: "ms", pace_wpm: "wpm" };
 const LOWER_IS_BETTER = new Set(["fillers_per_100w", "time_to_first_word_ms", "hedges_per_100w", "pauses_over_1500ms", "run_on_sentences"]);
 
 function Spark({ segments }: { segments: { version: string; values: number[] }[] }) {
@@ -35,12 +36,12 @@ function TrendCard({ cid, measure }: { cid: string; measure: string }) {
     <li className="rounded-2xl border border-line bg-surface-raised p-3">
       <p className="text-sm font-medium text-ink">{LABEL[measure]}</p>
       {q.isLoading ? <Spinner label="Loading" /> : have.length === 0 ? (
-        <p className="mt-1 text-sm italic text-ink-soft">Not enough measured answers yet. A trend needs three; {q.data?.not_measured ?? 0} answers had nothing to measure here.</p>
+        <p className="mt-1 text-sm italic text-ink-soft">Not enough measured answers yet. A trend needs three; {answersCount(q.data?.not_measured ?? 0)} had nothing to measure here.</p>
       ) : (
         <>
           <Spark segments={segs} />
           <p className="text-sm text-ink-soft">
-            {last![0]} → {last!.at(-1)} {LOWER_IS_BETTER.has(measure) ? "(lower is easier to follow)" : ""}
+            {show(last![0], UNIT[measure])} → {show(last!.at(-1) ?? null, UNIT[measure])} {LOWER_IS_BETTER.has(measure) ? "(lower is easier to follow)" : ""}
             {have.length > 1 && <span> · the counting method changed during this history, so each stretch stands alone</span>}
           </p>
         </>
@@ -61,7 +62,7 @@ export function Progress() {
           <ul className="grid gap-2 sm:grid-cols-2">
             {profile.data?.states.map((s) => (
               <li key={s.concept} className="flex justify-between rounded-xl border border-line px-3 py-2 text-sm">
-                <span className="capitalize text-ink">{CONCEPT_LABEL(s.concept)}</span>
+                <span className="text-ink">{CONCEPT_LABEL(s.concept)}</span>
                 <span className="text-ink-soft">{STATE_WORDS[s.state]}</span>
               </li>
             ))}

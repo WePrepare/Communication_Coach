@@ -43,7 +43,29 @@ export function showMeasure(m: Measure | undefined): string {
   return m ? show(m.value, m.unit) : "not measured";
 }
 
-export const CONCEPT_LABEL = (c: string): string => c.replace(/_/g, " ");
+/** Plain names for the 15 communication concepts. Written out, not derived: "saying_i_dont_know" must read "Saying I don't know". */
+const CONCEPTS: Record<string, string> = {
+  answer_structuring: "Structuring an answer",
+  clarifying_questions: "Asking clarifying questions",
+  thinking_aloud: "Thinking aloud",
+  explaining_tradeoffs: "Explaining trade-offs",
+  summarising_concisely: "Summarising concisely",
+  saying_i_dont_know: "Saying \"I don't know\"",
+  pace_and_pausing: "Pace and pausing",
+  filler_reduction: "Filler words",
+  active_listening: "Active listening",
+  handling_interruptions: "Handling interruptions",
+  quantifying_impact: "Quantifying impact",
+  project_storytelling: "Telling a project story",
+  receiving_feedback: "Receiving feedback",
+  disagreeing_respectfully: "Disagreeing respectfully",
+  closing_questions: "Asking closing questions",
+};
+
+export const CONCEPT_LABEL = (c: string): string => CONCEPTS[c] ?? c.replace(/_/g, " ");
+
+/** "1 answer", "5 answers": a count read aloud should not say "1 answers". */
+export const answersCount = (n: number): string => `${n} answer${n === 1 ? "" : "s"}`;
 
 export const STATE_WORDS: Record<string, string> = {
   untested: "Not tested yet",

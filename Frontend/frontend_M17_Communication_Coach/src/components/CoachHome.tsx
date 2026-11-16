@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button, Card, EmptyState, PageHeader, Spinner, candidateIdOf, useSession } from "@ai/core";
 
 import { useDrills, usePrescriptions, useProfile, useSaveSettings, useSettings, useSkip } from "../api";
-import { CONCEPT_LABEL, STATE_WORDS } from "../labels";
+import { CONCEPT_LABEL, STATE_WORDS, answersCount } from "../labels";
 
 export function CoachHome() {
   const session = useSession();
@@ -75,9 +75,9 @@ export function CoachHome() {
           <ul className="grid gap-2 sm:grid-cols-2">
             {p?.states.map((s) => (
               <li key={s.concept} className="flex items-center justify-between rounded-xl border border-line px-3 py-2 text-sm">
-                <span className="capitalize text-ink">{CONCEPT_LABEL(s.concept)}</span>
+                <span className="text-ink">{CONCEPT_LABEL(s.concept)}</span>
                 <span className="text-ink-soft">
-                  {STATE_WORDS[s.state]}{s.state !== "untested" ? ` · ${s.evidence_count} answers` : ""}
+                  {STATE_WORDS[s.state]}{s.state !== "untested" ? ` · ${answersCount(s.evidence_count)}` : ""}
                 </span>
               </li>
             ))}
