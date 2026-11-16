@@ -175,8 +175,8 @@ PRESENCE = {
     "tells_project_story": tells_project_story,
 }
 
-#: concept -> the presence measure that shows it. Two concepts have no honest transcript detector yet:
-#: ``handling_interruptions`` needs M14/M11 barge-in evidence, so it has no honest transcript detector.
+#: concept -> the presence measure that shows it, read from the transcript. ``handling_interruptions`` has no honest
+#: transcript detector: its evidence is M14's floor report, so it lives in ``EVIDENCE_PRESENCE`` instead.
 CONCEPT_PRESENCE = {
     "thinking_aloud": "thinks_aloud",
     "explaining_tradeoffs": "names_tradeoff",
@@ -188,4 +188,10 @@ CONCEPT_PRESENCE = {
     "receiving_feedback": "acknowledges_feedback",
     "closing_questions": "asks_closing_question",
     "project_storytelling": "tells_project_story",
+}
+
+#: Concepts shown by evidence another module reports, not by words. Same rules as CONCEPT_PRESENCE: only ever seen or
+#: untested, never a gap, never the focus. Being cut in on, or not being, says nothing against the student.
+EVIDENCE_PRESENCE = {
+    "handling_interruptions": "recovered_after_cut_in",
 }

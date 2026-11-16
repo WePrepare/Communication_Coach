@@ -50,6 +50,18 @@ class AnswerIn(BaseModel):
     cut_off: bool = False
     non_english_spans: list[list[int]] | None = None
     m13_evidence: dict[str, Any] | None = None
+    floor: FloorIn | None = None
+
+
+class CutIn(BaseModel):
+    at_ms: int = Field(ge=0)
+    recovered: bool = Field(description="the student got back to their point afterwards")
+
+
+class FloorIn(BaseModel):
+    """From M14 only. Being cut in on is not the student's doing and is never read as a weakness."""
+
+    cut_ins: list[CutIn] = Field(default_factory=list, max_length=50)
 
 
 class TurnIn(AnswerIn):

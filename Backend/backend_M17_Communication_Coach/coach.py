@@ -26,6 +26,7 @@ from .profile import AnswerRecord, build_profile
 from .tables import (
     M17Attempt,
     M17DrillSession,
+    M17Floor,
     M17Mark,
     M17Measure,
     M17Prescription,
@@ -81,12 +82,14 @@ def set_settings(db: Session, candidate_id: str, filler_coaching_off: bool) -> d
 
 # ---------------------------------------------------------------- rows <-> domain
 def turn_from_row(row: M17Turn, db: Session) -> Turn:
+    floor = db.get(M17Floor, row.id)
     return Turn(row.source_module, row.turn_id, row.candidate_id, row.text, modality=row.modality,
                 words=align.from_json(row.words or []), question_end_ms=row.question_end_ms,
                 duration_ms=row.duration_ms, silence_ms=row.silence_ms, cut_off=row.cut_off,
                 fillers_reliable=row.fillers_reliable,
                 non_english_spans=tuple(tuple(x) for x in (row.non_english_spans or [])),
-                filler_coaching_off=get_settings(db, row.candidate_id)["filler_coaching_off"])
+                filler_coaching_off=get_settings(db, row.candidate_id)["filler_coaching_off"],
+                cut_ins=tuple((int(a), bool(b)) for a, b in floor.cut_ins) if floor else None)
 
 
 def _measure_dict(m: Measure) -> dict:
@@ -159,6 +162,10 @@ def ingest(db: Session, reader: Reader, payload: dict[str, Any]) -> tuple[M17Tur
     )
     db.add(row)
     db.flush()
+    if payload.get("floor") is not None:                    # M14's report of who cut in and whether they recovered
+        db.add(M17Floor(turn_pk=row.id, cut_ins=[[int(c["at_ms"]), bool(c["recovered"])]
+                                                 for c in payload["floor"].get("cut_ins", [])]))
+        db.flush()
     _persist(db, row)
     db.commit()
     db.refresh(row)

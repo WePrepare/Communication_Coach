@@ -30,6 +30,9 @@ class Turn:
     fillers_reliable: bool = True            # False when a recogniser deleted um/uh (EC-17.1)
     non_english_spans: tuple[tuple[int, int], ...] = ()  # code-switched spans (EC-17.5)
     filler_coaching_off: bool = False        # per-student switch; no reason stored (EC-17.8)
+    #: Floor evidence from M14 (FR-17.18): ((at_ms, recovered), ...), one per time the student was cut in on. ``None``
+    #: means no one reported it (not the same as "nobody cut in", which is an empty tuple).
+    cut_ins: tuple[tuple[int, bool], ...] | None = None
 
 
 @dataclass(frozen=True)

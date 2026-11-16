@@ -31,6 +31,16 @@ def _missing(name, unit, why):
     return Measure(name, None, unit, why)
 
 
+def _recovered(turn: Turn) -> Measure:
+    """Did the student get back to their point after someone cut in? From M14's floor evidence (FR-17.18). Missing when
+    nobody reported it, nobody cut in, or the answer was typed: there was nothing to recover from, so nothing to say."""
+    if turn.modality != "spoken" or turn.cut_ins is None:
+        return _missing("recovered_after_cut_in", "bool", "No floor evidence for this answer.")
+    if not turn.cut_ins:
+        return _missing("recovered_after_cut_in", "bool", "No one cut in.")
+    return Measure("recovered_after_cut_in", any(ok for _, ok in turn.cut_ins), "bool")
+
+
 def _off(spans):
     return [(s.start, s.end) for s in spans]
 
@@ -118,6 +128,7 @@ def compute_measures(turn: Turn) -> dict[str, Measure]:
     for name, detect in PRESENCE.items():
         hits = outside(detect(text), skip)
         out[name] = _m(name, bool(hits), "bool", spans=_off(hits))
+    out["recovered_after_cut_in"] = _recovered(turn)
     out["unfinished_ending"] = (_missing("unfinished_ending", "bool", "Cut off by the interviewer.")
                                 if turn.cut_off else _m("unfinished_ending", sp.unfinished(text), "bool"))
     return out

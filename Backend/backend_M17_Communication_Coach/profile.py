@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from statistics import mean, median
 
-from .detectors import CONCEPT_PRESENCE
+from .detectors import CONCEPT_PRESENCE, EVIDENCE_PRESENCE
 from .drills import drill_for_concept
 from .models import DISPOSITION, Measure
 
@@ -27,7 +27,7 @@ NORMS = {"fillers_per_100w": 6.0}
 LONG_ANSWER = 1.5          # times the student's median answer length
 BOOL_AS_NUM = {True: 1.0, False: 0.0}
 #: Every concept M17 reports on: four with a gap-from-own-best measure, nine with a presence flag.
-PROFILED = tuple(CONCEPT_MEASURE) + tuple(CONCEPT_PRESENCE)
+PROFILED = tuple(CONCEPT_MEASURE) + tuple(CONCEPT_PRESENCE) + tuple(EVIDENCE_PRESENCE)
 
 
 @dataclass(frozen=True)
@@ -133,7 +133,7 @@ def build_profile(history: list[AnswerRecord]) -> Profile:
         states.append(ConceptState(concept, "needs_work" if gap >= NEEDS_WORK_GAP else "steady", len(have)))
     # Presence concepts: shown when the habit appeared, otherwise simply untested. Never a gap, never the focus (rule 5):
     # an answer that did not call for a trade-off or a clarifying question did not fail to give one.
-    for concept, measure in CONCEPT_PRESENCE.items():
+    for concept, measure in {**CONCEPT_PRESENCE, **EVIDENCE_PRESENCE}.items():
         have = [r for r in spoken if (v := _val(r, measure)) is not None]
         shown = sum(1 for r in have if _val(r, measure))
         states.append(ConceptState(concept, "seen" if shown else "untested", shown))

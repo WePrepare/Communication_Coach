@@ -147,10 +147,10 @@ def state_of(profile, concept):
     return next(s for s in profile.states if s.concept == concept)
 
 
-def test_fourteen_of_fifteen_concepts_are_profiled_and_the_gate_still_holds():
-    assert len(PROFILED) == 14 and "handling_interruptions" not in PROFILED
+def test_all_fifteen_concepts_are_profiled_and_the_gate_still_holds():
+    assert len(PROFILED) == 15 and "handling_interruptions" in PROFILED
     p = build_profile([rec(1, POSITIVE["thinks_aloud"][0]), rec(2, NEUTRAL)])         # two answers: below the gate
-    assert len(p.states) == 14 and all(s.state == "untested" and s.evidence_count == 0 for s in p.states)
+    assert len(p.states) == 15 and all(s.state == "untested" and s.evidence_count == 0 for s in p.states)
 
 
 def test_a_habit_shown_is_seen_with_the_count_of_answers_behind_it():

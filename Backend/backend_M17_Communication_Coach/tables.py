@@ -123,3 +123,12 @@ class M17Prescription(SQLModel, table=True):
     status: str = "open"                            # open | done | skipped
     created_at: datetime = Field(default_factory=utcnow)
     closed_at: datetime | None = None
+
+
+class M17Floor(SQLModel, table=True):
+    """Floor evidence M14 sent with a turn: when the student was cut in on and whether they got back to their point."""
+
+    __tablename__ = "m17_floor"
+
+    turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
+    cut_ins: list = Field(default_factory=list, sa_column=Column(JSON))      # [[at_ms, recovered], ...]
