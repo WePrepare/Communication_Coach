@@ -43,6 +43,7 @@ LABEL = {
     "hedges_per_100w": "Hedges per 100 words", "ramble_flag": "Rambling", "run_on_sentences": "Run-on sentences",
     "reasons_given": "Reasons given", "restarts": "Restarts", "mean_sentence_words": "Words per sentence",
     "unfinished_ending": "Left unfinished", "word_count": "Words", "short_answer": "Short answer",
+    "recovered_after_cut_in": "Got back to your point after being cut in on",
 }
 GENERIC_PROMPT = {
     "answer_first": "Think of a question about something you know well. Say the answer in your very first sentence, then explain.",

@@ -126,3 +126,38 @@ def test_ingesting_the_same_turn_twice_keeps_the_first_floor_report(client):
     again = post(client, "f-5", {"cut_ins": [{"at_ms": 1, "recovered": False}]})
     assert again.json()["created"] is False
     assert again.json()["measures"]["recovered_after_cut_in"]["value"] is True
+
+
+# ---- the "Hold the floor" drill reads the recovery measure ----------------------------------------------------------------
+def attempt(client, cid, sid, floor):
+    body = {"text": TEXT, "words": m11_words(TEXT), "question_end_ms": 1000, "floor": floor}
+    r = client.post(f"/v1/coach/sessions/{sid}/attempts", json=body, headers=student(cid))
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def test_the_floor_drill_reads_recovery_and_compares_it_with_the_last_attempt(client):
+    from backend_M17_Communication_Coach.drills import BY_ID
+    assert "recovered_after_cut_in" in BY_ID["hold_the_floor"].measures_read
+    cid = "floor-hal"
+    first = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "hold_the_floor"},
+                        headers=student(cid)).json()
+    one = attempt(client, cid, first["id"], {"cut_ins": [{"at_ms": 9000, "recovered": False}]})
+    assert one["baseline"] is None and one["comparison"] == []                  # nothing to compare the first time
+    second = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "hold_the_floor"},
+                         headers=student(cid)).json()
+    two = attempt(client, cid, second["id"], {"cut_ins": [{"at_ms": 9000, "recovered": True}]})
+    row = next(c for c in two["comparison"] if c["measure"] == "recovered_after_cut_in")
+    assert (row["before"], row["after"], row["verdict"]) == (False, True, "better")
+    assert row["label"].startswith("Got back to your point")
+    assert two["disposition"] == "coaching" and "score" not in two
+
+
+def test_an_attempt_with_no_cut_in_says_not_compared_never_worse(client):
+    cid = "floor-ida"
+    s1 = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "hold_the_floor"}, headers=student(cid)).json()
+    attempt(client, cid, s1["id"], {"cut_ins": [{"at_ms": 9000, "recovered": True}]})
+    s2 = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "hold_the_floor"}, headers=student(cid)).json()
+    two = attempt(client, cid, s2["id"], {"cut_ins": []})                       # nobody cut in this time
+    row = next(c for c in two["comparison"] if c["measure"] == "recovered_after_cut_in")
+    assert row["verdict"] == "not_compared"                                     # nothing to recover from is not a loss

@@ -46,7 +46,7 @@ CATALOGUE: tuple[Drill, ...] = (
           ("hedges_per_100w", "short_answer"), "beyond_mastery_question"),
     Drill("hold_the_floor", "Hold the floor", ("handling_interruptions",),
           "A persona cuts in mid-answer; recover and finish the thread.", 120,
-          ("unfinished_ending",), "own_turn"),
+          ("recovered_after_cut_in", "unfinished_ending"), "own_turn"),
     Drill("buy_thinking_time", "Buy thinking time", ("pace_and_pausing",),
           "Say out loud what you will do before answering.", 90,
           ("time_to_first_word_ms",), "strong_concept_question"),

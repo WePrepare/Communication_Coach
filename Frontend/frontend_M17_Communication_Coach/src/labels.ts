@@ -13,6 +13,7 @@ export const LABEL: Record<string, string> = {
   mean_sentence_words: "Words per sentence",
   ramble_flag: "Rambling",
   unfinished_ending: "Left unfinished",
+  recovered_after_cut_in: "Got back to your point after being cut in on",
 };
 
 /** The measure order a student reads, most useful first. */
