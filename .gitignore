@@ -7,3 +7,5 @@ __pycache__/
 .ruff_cache/
 *.db
 .env
+*.db-shm
+*.db-wal
