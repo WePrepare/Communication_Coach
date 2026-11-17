@@ -9,3 +9,6 @@ __pycache__/
 .env
 *.db-shm
 *.db-wal
+
+# launch.ps1's PID files
+.run/
