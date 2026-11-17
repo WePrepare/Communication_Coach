@@ -28,6 +28,7 @@ export function CoachHome() {
         eyebrow="Communication coach"
         title="Say it the way you know it"
         subtitle="Short spoken drills on the one habit that costs you most. Counted from your own answers, never judged."
+        actions={<Link to="/coach/card" className="text-sm text-brand underline">Your communication card</Link>}
       />
 
       <div className="mt-6 space-y-6">

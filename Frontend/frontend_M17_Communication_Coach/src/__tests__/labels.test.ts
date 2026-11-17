@@ -27,3 +27,12 @@ describe("counts read aloud", () => {
     expect(answersCount(5)).toBe("5 answers");
   });
 });
+
+describe("the card's words", () => {
+  it("every verdict a comparison can return has plain words, and none of them is a score or a level", async () => {
+    const { VERDICT_WORDS, UNIT_OF } = await import("../labels");
+    for (const v of ["better", "worse", "same", "not_compared", "longer_answer", "n/a"]) expect(VERDICT_WORDS[v], v).toBeTruthy();
+    expect(Object.values(VERDICT_WORDS).join(" ").toLowerCase()).not.toMatch(/score|level|rank|percentile/);
+    expect(UNIT_OF.time_to_first_word_ms).toBe("ms");
+  });
+});

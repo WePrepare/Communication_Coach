@@ -27,6 +27,7 @@ from sqlmodel import Session, select
 
 from . import coach, db
 from .access import enforce_access
+from .card import stage_of
 from .drills import CATALOGUE
 from .tables import M17DrillSession, M17Turn
 from .upstreams import Reader, get_reader
@@ -119,6 +120,12 @@ def profile(candidate_id: str, session: SessionDep) -> dict[str, Any]:
     return coach.profile_view(session, candidate_id)
 
 
+@router.get("/candidates/{candidate_id}/card")
+def card(candidate_id: str, session: SessionDep) -> dict[str, Any]:
+    """Where you started, where you are, what shows up, the path and what is next. No score, no level, no rank."""
+    return coach.card_view(session, candidate_id)
+
+
 @router.get("/candidates/{candidate_id}/trend")
 def trend(candidate_id: str, session: SessionDep, measure: str = Query(...)) -> dict[str, Any]:
     if measure not in coach.LABEL:
@@ -138,7 +145,7 @@ def put_settings(candidate_id: str, body: SettingsIn, session: SessionDep) -> di
 
 @router.get("/drills")
 def drills() -> list[dict[str, Any]]:
-    return [asdict(d) for d in CATALOGUE]
+    return [{**asdict(d), "stage": stage_of(d.id)} for d in CATALOGUE]
 
 
 @router.post("/sessions", status_code=201)

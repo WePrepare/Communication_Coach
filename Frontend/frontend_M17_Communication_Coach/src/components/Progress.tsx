@@ -5,10 +5,9 @@ import { Link } from "react-router-dom";
 import { Card, PageHeader, Spinner, candidateIdOf, useSession } from "@ai/core";
 
 import { useProfile, useTrend } from "../api";
-import { CONCEPT_LABEL, LABEL, STATE_WORDS, answersCount, show } from "../labels";
+import { CONCEPT_LABEL, LABEL, STATE_WORDS, UNIT_OF, answersCount, show } from "../labels";
 
 const TRENDED = ["fillers_per_100w", "time_to_first_word_ms", "pace_wpm", "hedges_per_100w", "pauses_over_1500ms", "run_on_sentences"] as const;
-const UNIT: Record<string, string> = { time_to_first_word_ms: "ms", pace_wpm: "wpm" };
 const LOWER_IS_BETTER = new Set(["fillers_per_100w", "time_to_first_word_ms", "hedges_per_100w", "pauses_over_1500ms", "run_on_sentences"]);
 
 function Spark({ segments }: { segments: { version: string; values: number[] }[] }) {
@@ -41,7 +40,7 @@ function TrendCard({ cid, measure }: { cid: string; measure: string }) {
         <>
           <Spark segments={segs} />
           <p className="text-sm text-ink-soft">
-            {show(last![0], UNIT[measure])} → {show(last!.at(-1) ?? null, UNIT[measure])} {LOWER_IS_BETTER.has(measure) ? "(lower is easier to follow)" : ""}
+            {show(last![0], UNIT_OF[measure])} → {show(last!.at(-1) ?? null, UNIT_OF[measure])} {LOWER_IS_BETTER.has(measure) ? "(lower is easier to follow)" : ""}
             {have.length > 1 && <span> · the counting method changed during this history, so each stretch stands alone</span>}
           </p>
         </>

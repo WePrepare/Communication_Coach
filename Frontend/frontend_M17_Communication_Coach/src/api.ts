@@ -7,6 +7,7 @@ import { api } from "@ai/core";
 import type {
   AttemptBody,
   AttemptResult,
+  CommunicationCard,
   Drill,
   Prescription,
   Prescriptions,
@@ -26,6 +27,7 @@ export const m17Keys = {
   trend: (cid: string, measure: string) => ["m17", "trend", cid, measure] as const,
   prescriptions: (cid: string) => ["m17", "prescriptions", cid] as const,
   settings: (cid: string) => ["m17", "settings", cid] as const,
+  card: (cid: string) => ["m17", "card", cid] as const,
 };
 
 export function useProfile(cid: string | null) {
@@ -102,5 +104,13 @@ export function useSubmitAttempt(cid: string | null) {
     mutationFn: (v: { sessionId: string; body: AttemptBody }) =>
       api.post<AttemptResult>(`${C}/sessions/${v.sessionId}/attempts`, v.body),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["m17"], predicate: (q) => q.queryKey[1] !== "drills" && !!cid }),
+  });
+}
+
+export function useCard(cid: string | null) {
+  return useQuery({
+    queryKey: m17Keys.card(cid ?? ""),
+    queryFn: () => api.get<CommunicationCard>(`${C}/candidates/${cid}/card`),
+    enabled: !!cid,
   });
 }

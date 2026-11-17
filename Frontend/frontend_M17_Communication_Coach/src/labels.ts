@@ -73,3 +73,16 @@ export const STATE_WORDS: Record<string, string> = {
   seen: "Showing up in your answers",
   needs_work: "Worth practising",
 };
+
+/** The unit a measure is shown in. Shared by the progress screen and the card. */
+export const UNIT_OF: Record<string, string> = { time_to_first_word_ms: "ms", pace_wpm: "wpm" };
+
+/** What a before-and-after verdict says, in words. "Better" is only ever said of a measure that fell or rose fairly. */
+export const VERDICT_WORDS: Record<string, string> = {
+  better: "Better",
+  worse: "Went the other way",
+  same: "About the same",
+  not_compared: "Not compared (nothing to count)",
+  longer_answer: "Not comparable: your later answers are longer",
+  "n/a": "—",
+};

@@ -15,6 +15,7 @@ from sqlmodel import Session, col, select
 
 from . import align
 from . import speech_shim as sp
+from .card import build_card
 from .compare import compare, trend
 from .drills import BY_ID
 from .feedback import make_fact, write_feedback
@@ -187,6 +188,11 @@ def profile_view(db: Session, candidate_id: str) -> dict:
     if p.focus is not None and p.focus.drill_id in BY_ID:
         out["focus_drill"] = asdict(BY_ID[p.focus.drill_id])
     return out
+
+
+def card_view(db: Session, candidate_id: str) -> dict:
+    """The communication card: baseline against re-check on the student's own measures, habits, the path, what is next."""
+    return build_card(db, candidate_id, profile_for(db, candidate_id), LABEL, measures_of)
 
 
 def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:

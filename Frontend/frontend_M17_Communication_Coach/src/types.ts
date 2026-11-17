@@ -134,3 +134,43 @@ export interface Trend {
 export interface Settings {
   filler_coaching_off: boolean;
 }
+
+export interface CardWindow {
+  from: string;
+  to: string;
+  answers: number;
+  measures: Record<string, { value: number | null; unit: string; note: string | null }>;
+}
+
+export interface CardChange {
+  measure: string;
+  label: string;
+  before: number | boolean | null;
+  after: number | boolean | null;
+  verdict: Verdict;
+}
+
+export interface CardStage {
+  stage: string;
+  title: string;
+  blurb: string;
+  drills: { id: string; name: string; attempts: number; done: boolean }[];
+}
+
+/** The communication card. No score, level, rank or class average appears anywhere in it. */
+export interface CommunicationCard {
+  candidate_id: string;
+  disposition: "coaching";
+  how_to_read: string;
+  answers: { spoken: number; needed_for_baseline: number; needed_for_recheck: number };
+  baseline: CardWindow | null;
+  latest: CardWindow | null;
+  changes: CardChange[];
+  changes_note: string | null;
+  habits: { seen: string[]; steady: string[] };
+  focus: { concept: string; quote: string; turn_id: string } | null;
+  path: CardStage[];
+  drills_done: number;
+  drills_total: number;
+  next_drill: { id: string; name: string; why: string } | null;
+}
