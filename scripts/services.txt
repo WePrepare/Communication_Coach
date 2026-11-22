@@ -19,5 +19,5 @@
 #==============================================================================
 
 # id    | label   | cwd      | requires                 | command                                                                                 | url                    | health
-m17-api | M17 API | Backend  | .venv\Scripts\python.exe | .venv\Scripts\python.exe -m uvicorn backend_M17_Communication_Coach.app:app --port 8117 | http://127.0.0.1:8117  | /health
+m17-api | M17 API | Backend  | .venv\Scripts\python.exe | set M17_UPSTREAMS=live&& .venv\Scripts\python.exe -m uvicorn backend_M17_Communication_Coach.app:app --port 8117 | http://127.0.0.1:8117  | /health
 m17-web | M17 Web | Frontend | node_modules             | npm run dev                                                                             | http://localhost:5217/ |
