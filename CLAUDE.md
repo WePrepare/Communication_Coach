@@ -1,7 +1,7 @@
 # M17 Communication Coach — Build Guide for Claude Code
 
 > **How to use this file.** Save it as `CLAUDE.md` in the root of the new repo
-> `MNEMOS-PREP/Communication_Coach` (or keep it as `plan_in_depth/M17_Communication_Coach.md` and
+> `WePrepare/Communication_Coach` (or keep it as `plan_in_depth/M17_Communication_Coach.md` and
 > put one line in `CLAUDE.md`: "Read plan_in_depth/M17_Communication_Coach.md first in every session").
 > Then tell Claude Code: **"Follow M17_BUILD_GUIDE.md. Start with Step 0, then do one step at a time and stop after each for my review."**
 
@@ -9,7 +9,7 @@
 
 ## A. Instructions to Claude Code (read first, every session)
 
-You are building **M17 — Communication Coach**, one module of the MNEMOS-PREP AI Interviewer platform.
+You are building **M17 — Communication Coach**, one module of the WePrepare AI Interviewer platform.
 This repo holds ONE module. Work through **Section E (Build steps)** in order. After each step: run the
 checks in Section F, update `plan_in_depth/M17_TODO.md`, commit, and **stop and report** before the next step.
 
@@ -30,8 +30,8 @@ the shipped modules hold for M17. If the user shares that spec, it wins, and thi
 | Backend package | `Backend/backend_M17_Communication_Coach` |
 | Frontend package | `Frontend/frontend_M17_Communication_Coach` (`@ai/m17-communication-coach`), exports `m17Routes` |
 | Tables | prefixed `m17_`; SQLite in dev via `ai_core.db` |
-| Foundation | `Platform_Core` **pinned by tag**, currently `v0.43.1`. Never track `main`. pip: `ai-core @ git+https://github.com/MNEMOS-PREP/Platform_Core@v0.43.1#subdirectory=python` · npm: `@ai/core: github:MNEMOS-PREP/Platform_Core#v0.43.1` |
-| Template | Copy the **shape** of `MNEMOS-PREP/Counselor` (M16): `access.py app.py config.py db.py keys.py llm.py models.py router.py upstreams.py tests/ module.json PORTS.txt dependencies.txt scripts/ start_*.bat plan_in_depth/`, and Frontend `src/routes.tsx`, `src/index.ts`, `src/standalone.tsx`. Read those files; do not guess their contents |
+| Foundation | `Platform_Core` **pinned by tag**, currently `v0.43.1`. Never track `main`. pip: `ai-core @ git+https://github.com/WePrepare/Platform_Core@v0.43.1#subdirectory=python` · npm: `@ai/core: github:WePrepare/Platform_Core#v0.43.1` |
+| Template | Copy the **shape** of `WePrepare/Counselor` (M16): `access.py app.py config.py db.py keys.py llm.py models.py router.py upstreams.py tests/ module.json PORTS.txt dependencies.txt scripts/ start_*.bat plan_in_depth/`, and Frontend `src/routes.tsx`, `src/index.ts`, `src/standalone.tsx`. Read those files; do not guess their contents |
 
 ### The platform's five rules (each must be a test, not a comment)
 1. **Every fact points at the words it came from**: character offsets into a stored transcript. Offsets are the contract; `t_ms` is derived from M11's word alignment at read time.
@@ -328,7 +328,7 @@ Commit messages: imperative, say what changed for a student. Update `plan_in_dep
 
 ## H. Setup checklist (the user does this before Step 0)
 > Note (2026-11-12): `Counselor`, `Mock_Interview_Engine` and `Voice_Engine` have their **code on `main`**; their default branch `todo` holds only plan docs.
-1. Create empty public repo `MNEMOS-PREP/Communication_Coach`.
+1. Create empty public repo `WePrepare/Communication_Coach`.
 2. Clone beside it: `Platform_Core`, `Counselor`, `Mock_Interview_Engine`, `Course_Viva`, `Voice_Engine`, `Evaluation_Engine`, `Memory`, `Platform_Shell`.
 3. Put this file in `Communication_Coach/` as `CLAUDE.md`. Start Claude Code inside `Communication_Coach/` and run `/add-dir ../Counselor ../Platform_Core ../Mock_Interview_Engine ../Course_Viva ../Voice_Engine ../Evaluation_Engine ../Memory`.
 4. Tell Claude Code: "Follow M17_BUILD_GUIDE.md. Start with Step 0."
