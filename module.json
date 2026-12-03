@@ -2,12 +2,12 @@
   "module": "M17",
   "name": "Communication Coach",
   "spec": "CLAUDE.md",
-  "repo": "https://github.com/MNEMOS-PREP/Communication_Coach",
+  "repo": "https://github.com/WePrepare/Communication_Coach",
   "owner": "E1",
   "phase": "3",
   "ports": { "backend": 8117, "frontend": 5217 },
   "core": {
-    "repo": "https://github.com/MNEMOS-PREP/Platform_Core",
+    "repo": "https://github.com/WePrepare/Platform_Core",
     "version": "v0.43.1"
   },
 
@@ -24,7 +24,7 @@
     {
       "module": "M11",
       "name": "Voice & Conversation Engine",
-      "repo": "https://github.com/MNEMOS-PREP/Voice_Engine",
+      "repo": "https://github.com/WePrepare/Voice_Engine",
       "reason": "the words of a spoken answer and when each was said (word timings), and the kept audio",
       "on_missing": "Your answers are still measured from what was typed or written down, but pace, pauses and time to first word cannot be shown until the voice engine is back.",
       "base_url": "http://127.0.0.1:8111",
@@ -34,7 +34,7 @@
     {
       "module": "M13",
       "name": "Evaluation Engine",
-      "repo": "https://github.com/MNEMOS-PREP/Evaluation_Engine",
+      "repo": "https://github.com/WePrepare/Evaluation_Engine",
       "reason": "which key points an answer landed, and the words that show it",
       "on_missing": "Your answer's timeline is shown without the key-point row, and says why.",
       "base_url": "http://127.0.0.1:8113",
@@ -44,7 +44,7 @@
     {
       "module": "M06",
       "name": "Mock Interview Engine",
-      "repo": "https://github.com/MNEMOS-PREP/Mock_Interview_Engine",
+      "repo": "https://github.com/WePrepare/Mock_Interview_Engine",
       "reason": "the interview an answer came from, so a drill can re-use your own questions",
       "on_missing": "You can still practise the drills; 'Re-answer' needs your own earlier interview questions and waits until the interview engine is back.",
       "base_url": "http://127.0.0.1:8106",
@@ -54,7 +54,7 @@
     {
       "module": "M20",
       "name": "Course Viva",
-      "repo": "https://github.com/MNEMOS-PREP/Course_Viva",
+      "repo": "https://github.com/WePrepare/Course_Viva",
       "reason": "the viva an answer came from, so a drill can re-use your own questions",
       "on_missing": "Answers from your vivas are not coached until the viva module is back; interview answers are unaffected.",
       "base_url": "http://127.0.0.1:8120",
@@ -64,7 +64,7 @@
     {
       "module": "M14",
       "name": "Group Discussion Arena",
-      "repo": "https://github.com/MNEMOS-PREP/GD_Arena",
+      "repo": "https://github.com/WePrepare/GD_Arena",
       "reason": "how much of the floor you held and whether you were cut off, for listening and interruption coaching",
       "on_missing": "Listening and interruption coaching is skipped until the discussion arena is back; nothing else changes.",
       "base_url": "http://127.0.0.1:8114",
