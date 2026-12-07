@@ -20,7 +20,7 @@ DEFAULT = Path(os.getenv("M17_SIBLINGS", Path(__file__).resolve().parents[3])) /
 
 
 def load(root: Path) -> list[dict]:
-    rows = json.loads((root / "probe.json").read_text()) + json.loads((root / "confirm.json").read_text())
+    rows = json.loads((root / "probe.json").read_text(encoding="utf-8")) + json.loads((root / "confirm.json").read_text(encoding="utf-8"))
     return [r for r in rows if r["kind"] in ("fillers", "none")]
 
 

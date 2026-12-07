@@ -65,13 +65,13 @@ def test_every_route_is_under_the_coach_noun_or_is_meta():
 
 
 def test_ports_come_from_the_manifest_formula():
-    m = json.loads(Path(config.MODULE_JSON).read_text())
+    m = json.loads(Path(config.MODULE_JSON).read_text(encoding="utf-8"))
     assert m["ports"] == {"backend": 8100 + 17, "frontend": 5200 + 17} and config.PORT == 8117
     assert m["core"]["version"] == "v0.43.1"
 
 
 def test_rule_3_every_upstream_is_optional_and_says_what_a_student_can_do():
-    m = json.loads(Path(config.MODULE_JSON).read_text())
+    m = json.loads(Path(config.MODULE_JSON).read_text(encoding="utf-8"))
     for d in m["depends_on"]:
         assert d["required"] is False and len(d["on_missing"].split()) >= 8, d["module"]
     assert not {"M04", "M16"} & {d["module"] for d in m["depends_on"]}     # private for now (2026-11-12)

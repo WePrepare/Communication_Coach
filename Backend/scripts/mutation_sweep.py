@@ -68,16 +68,16 @@ def main() -> int:
     survived = []
     for label, rel, old, new in MUTANTS:
         path = (P / rel).resolve()
-        original = path.read_text()
+        original = path.read_text(encoding="utf-8")
         if original.count(old) != 1:
             print(f"BAD MUTANT (pattern matches {original.count(old)}x): {label}")
             survived.append(label)
             continue
-        path.write_text(original.replace(old, new))
+        path.write_text(original.replace(old, new), encoding="utf-8")
         try:
             verdict = run_tests()
         finally:
-            path.write_text(original)
+            path.write_text(original, encoding="utf-8")
         print(f"{verdict:9} {label}")
         if verdict == "SURVIVED":
             survived.append(label)

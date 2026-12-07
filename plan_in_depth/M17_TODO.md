@@ -9,7 +9,7 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 
 | Check | Result |
 |---|---|
-| Backend tests | **144 pass, 3 skipped**, 21 of them `@pytest.mark.gate`; ruff clean (counted 2026-11-14 against a local Platform_Core 0.43.0; the earlier 97 was not reproduced: 94 + 3 skipped before this change) |
+| Backend tests | **144 pass, 3 skipped**, 21 of them `@pytest.mark.gate`; ruff clean (counted 2026-11-14 against a local Platform_Core 0.43.0; the earlier 97 was not reproduced: 94 + 3 skipped before this change). 2026-12-07 on Windows: **179 pass**, 27 gate, with M11's filler probe present (the AC-17.6 tests had errored there: its UTF-8 files were read as cp1252) |
 | Shared counters (`_proposed_core`) | **38 pass**, incl. differential vs the ORIGINAL M06/M20 code on 1,500+ random texts each |
 | Frontend | typecheck clean, **8 tests pass**, `vite build` OK |
 | Mutation sweep (`scripts/mutation_sweep.py`) | **38 of 38** guarding lines, when broken, make a test fail (+4 frontend mutants killed) |

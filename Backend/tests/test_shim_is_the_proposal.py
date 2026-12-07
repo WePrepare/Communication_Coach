@@ -6,6 +6,6 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_shim_matches_proposed_core_speech():
-    shim = (ROOT / "Backend/backend_M17_Communication_Coach/speech_shim.py").read_text()
-    proposal = (ROOT / "_proposed_core/ai_core/speech.py").read_text()
+    shim = (ROOT / "Backend/backend_M17_Communication_Coach/speech_shim.py").read_text(encoding="utf-8")
+    proposal = (ROOT / "_proposed_core/ai_core/speech.py").read_text(encoding="utf-8")
     assert shim.endswith(proposal) and shim.startswith("# TEMPORARY VENDORED COPY")

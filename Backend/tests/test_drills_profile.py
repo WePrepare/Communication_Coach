@@ -252,7 +252,7 @@ def test_ac_17_4_observations_are_communication_only_behind_consent_and_never_fo
 
 def test_no_network_call_to_m04_exists_anywhere_in_m17():
     import pathlib
-    src = "\n".join(p.read_text() for p in pathlib.Path(coach.__file__).parent.glob("*.py") if p.name != "speech_shim.py")
+    src = "\n".join(p.read_text(encoding="utf-8") for p in pathlib.Path(coach.__file__).parent.glob("*.py") if p.name != "speech_shim.py")
     assert "8104" not in src.replace('"M04"', "") and "/observations" not in src      # private until connected
     assert Fact                                                                        # (imported only to keep the type honest)
 
