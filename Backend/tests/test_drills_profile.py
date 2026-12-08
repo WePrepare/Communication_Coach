@@ -273,3 +273,17 @@ def test_a_student_cannot_skip_someone_elses_prescription(client):
     assert client.post(f"/v1/coach/candidates/asha/prescriptions/{rx['id']}/skip", headers=me("asha")).status_code == 404
     still = client.get("/v1/coach/candidates/rx-owner/prescriptions", headers=me("rx-owner")).json()
     assert still["adherence"]["open"] == 1 and still["adherence"]["skipped"] == 0
+
+
+# ------------------------------------------------------------------ practice is not evidence
+def test_practice_drills_never_count_toward_the_profile_or_the_trend(client):
+    cid = "p-practice"
+    send(client, cid, "pp-1", UMMY)
+    for _ in range(3):
+        s = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "pause_dont_fill"}, headers=me(cid)).json()
+        client.post(f"/v1/coach/sessions/{s['id']}/attempts", headers=me(cid),
+                    json={"text": CLEAN, "words": words(CLEAN), "question_end_ms": 1000})
+    got = client.get(f"/v1/coach/candidates/{cid}/profile", headers=me(cid)).json()
+    assert got["spoken_answers"] == 1 and got["focus"] is None and "1 of 3" in got["message"]
+    trend = client.get(f"/v1/coach/candidates/{cid}/trend?measure=fillers_per_100w", headers=me(cid)).json()
+    assert trend["answers"] == 1

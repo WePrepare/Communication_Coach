@@ -177,7 +177,7 @@ def ingest(db: Session, reader: Reader, payload: dict[str, Any]) -> tuple[M17Tur
 
 # ---------------------------------------------------------------- reads
 def profile_for(db: Session, candidate_id: str):
-    rows = db.exec(select(M17Turn).where(M17Turn.candidate_id == candidate_id).order_by(col(M17Turn.created_at))).all()
+    rows = _own_turns(db, candidate_id)[::-1]               # interview and viva answers, oldest first; never practice
     return build_profile([AnswerRecord(r.turn_id, r.text, r.modality == "spoken", measures_of(db, r.id)) for r in rows])
 
 
@@ -214,7 +214,7 @@ def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
 
 
 def trend_view(db: Session, candidate_id: str, measure: str) -> dict:
-    rows = db.exec(select(M17Turn).where(M17Turn.candidate_id == candidate_id).order_by(col(M17Turn.created_at))).all()
+    rows = _own_turns(db, candidate_id)[::-1]
     pts, not_measured = [], 0
     for r in rows:
         m = measures_of(db, r.id).get(measure)

@@ -16,6 +16,15 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 | Live wiring | real backend + real Vite dev server: ingest → profile focus → timeline → re-answer comparison all work through `:5217`'s proxy |
 | Patches | M06 and M20 patches `patch --dry-run` clean, compile, and the M20 sender was run against a live M17 (answer landed, timeline built) |
 
+## Fixed 2026-12-09
+- **A shared turn id could open another student's answer** (`?source_module=`): the guard checked the first row, the route served another. Both now keep only answers the caller may see.
+- **Practice drills counted in the profile and the trend**; one interview answer and two read-backs named a focus. Both now read interview, viva and discussion answers only (as the card already did).
+- **The drill room ended a spoken answer at a short silence, and "Stop listening" threw it away.** It now records until "I'm done" (`recording.ts`; sent by itself at 4 minutes) and transcribes the whole answer once.
+- **Coach home said "Not enough spoken answers yet" whenever there was no focus.**
+
+Counted that day: backend 178 pass, 3 skipped (27 gate), ruff clean; frontend typecheck, 19 tests, build; mutation sweep 40 of 40 (36 in the full run, the 4 changed ones run on their own). Seen in a browser with the real backend, a **stand-in M11 and a synthetic microphone**: recording continued through a 5 s silence and the result screen rendered. **Still not tried with a real microphone or the real M11.**
+`scripts/mutation_sweep.py` looks for `.venv/bin/python`, so it does not start on Windows as written.
+
 ## Steps (guide §E)
 | # | Step | State |
 |---|---|---|
@@ -93,15 +102,14 @@ Also still open from the guide: share the outside M17 spec; owner (E1 vs E2/E3);
 - **FR-17.5** audio playback from a mark (no audio kept). **FR-17.18** is half built: `handling_interruptions` is read from a `floor.cut_ins` block M14 would send with a turn; floor share for listening is not. The block shape is MY proposal (GD_Arena not cloned), so it is an ask to M14: send `floor: {cut_ins: [{at_ms, recovered}]}` on `POST /v1/coach/turns`, where `recovered` is whether the student got back to their point. **FR-17.19** M12 lane (M12 not built).
 - **Drill room has no talking face** (`TalkingHead`) — voice only; "Hold the floor" needs M11 barge-in persona cut-ins, which the room doesn't do yet.
 - **All 15 concepts are profiled.** `handling_interruptions` shows only as `seen` from M14's floor report (recovered after a cut-in), never a gap, never the focus. The "Hold the floor" drill now reads `recovered_after_cut_in` and compares it with the last attempt (recovering is "better"; a no-cut-in attempt is "not compared", never "worse"). Still needs the barge-in persona in the drill room, which is not built. Four by gap from own best (fillers, pauses, structure/ttfw, run-ons); ten by presence flags in `detectors.py` and one by M14 evidence (a project story with situation, action and result, thinking aloud, trade-offs, "I don't know, but", a number in the result, clarifying question, paraphrase, respectful disagreement, acknowledging feedback, closing question). Presence concepts are only ever `seen` or `untested`: never a gap, never the focus, and not sent to M04 (its state vocabulary is unconfirmed). Still none: `handling_interruptions` (needs M14/M11 barge-in evidence). The phrase lists are English, hand-written and unmeasured: no precision or recall figure exists for them.
-- **Never run**: a real microphone session; the real M13; a real model for feedback; M06/M20 full test suites with the patches applied; the shell mounting `m17Routes`.
+- **Never run**: a real microphone session; the real M13; a real model for feedback; M06/M20 full test suites with the patches applied; the shell mounting `m17Routes` (the shell's code now does; not run from here).
 - **Length is not quality**: closed for the two places a longer answer could look better. A per-100-word rate (fillers, hedges) falls when clean sentences are added, so `compare` now says `longer_answer` ("not comparable") instead of `better` when the attempt is over 1.25x the baseline's length, and the profile leaves answers over 1.5x the student's median length out of their "own best". Counts (pauses, restarts, run-ons) only rise with padding, so they were never at risk. Still open: FR-17.24 per-100w itself; the 1.25 and 1.5 ratios are starting values.
 - Concept-state thresholds (0.25 gap, per-measure scales) are starting values; tune on real data.
 - AC-17.6 recall for er/ah/hmm and lexical fillers ("you know", "like") is unmeasured (no annotation).
 
 ## Asks (other repos; nothing edited there)
 - **Platform_Core:** ship `_proposed_core/ai_core/speech.py` as `ai_core.speech`; then delete the shim. **M06/M20:** follow `_proposed_core/MIGRATION.md` (two fixes: empty-answer `wpm`/`filler_rate` → `None`).
-- **M06, M20:** apply `patches/M06_send_turns_to_M17.patch`, `patches/M20_send_turns_to_M17.patch` (or build an outbox channel). **M14:** equivalent patch once its repo is available.
+- **M06:** its sender is in (2026-11-22), but sends no `silence_ms` or word timings, so interview answers have no wait or pause values. Please send them. **M20:** apply `patches/M20_send_turns_to_M17.patch` (or build an outbox channel). **M14:** equivalent patch once its repo is available.
 - **M11:** a route returning stored transcript + word timings by turn id (it keeps none), or have each closer send words with the turn.
 - **M13:** expose `key_point_coverage` per key point on the evidence route (CONTRACTS §4 says it does; the route doesn't).
-- **Platform_Shell:** add the `coach` noun → `m17`, and mount `m17Routes` at `/coach`.
 - **Platform_Core CI/docs:** `CLAUDE.md` §H should say code is on `main`; §F uses `.venv/Scripts` (Windows) — Linux is `.venv/bin`.
