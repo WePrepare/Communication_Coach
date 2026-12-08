@@ -23,13 +23,13 @@ from ai_core.identity import Principal
 from ai_core.service import require_service
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from . import coach, db
-from .access import enforce_access
+from .access import enforce_access, turns_named, visible
 from .card import stage_of
 from .drills import CATALOGUE
-from .tables import M17DrillSession, M17Turn
+from .tables import M17DrillSession
 from .upstreams import Reader, get_reader
 
 router = APIRouter(prefix="/v1/coach", tags=["coach"], dependencies=[Depends(enforce_access)])
@@ -103,11 +103,9 @@ def ingest_turn(body: TurnIn, session: SessionDep, reader: ReaderDep) -> dict[st
 
 @router.get("/turns/{turn_id}/timeline")
 def timeline(turn_id: str, session: SessionDep, reader: ReaderDep,
-             source_module: str | None = Query(default=None)) -> dict[str, Any]:
-    q = select(M17Turn).where(M17Turn.turn_id == turn_id)
-    rows = session.exec(q).all()
-    if source_module:
-        rows = [r for r in rows if r.source_module == source_module]
+             source_module: str | None = Query(default=None),
+             principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rows = visible(turns_named(session, turn_id, source_module), principal)      # never another student's twin id
     if not rows:
         raise HTTPException(status_code=404, detail="No stored answer with that id.")
     if len(rows) > 1:

@@ -7,14 +7,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
-import { Button, Card, ErrorNote, PageHeader, Spinner, ApiError, candidateIdOf, useInterviewerVoice, useSession, useTurnTaking } from "@ai/core";
-import type { SpokenTurn } from "@ai/core";
+import { Button, Card, ErrorNote, PageHeader, Spinner, ApiError, candidateIdOf, transcribeOnServer, useInterviewerVoice, useListening, useSession } from "@ai/core";
 
 import { useStartSession, useSubmitAttempt } from "../api";
 import { show } from "../labels";
+import { MAX_RECORDING_MS, attemptBody, cut, heard, quiet, start as startRecording, type Recording } from "../recording";
 import type { AttemptResult, Session } from "../types";
 import { MeasureGrid } from "./MeasureGrid";
 import { Transcript } from "./Transcript";
+
+/** @ai/core's clock, which its microphone times are on. */
+const clockMs = (): number => Math.round(performance.timeOrigin + performance.now());
 
 /** The server's own sentence for a refusal (e.g. "Do an interview first…"), or a plain fallback. */
 const said = (e: unknown): string => (e instanceof ApiError ? e.detail : "Something went wrong. Please try again.");
@@ -50,8 +53,9 @@ export function DrillRoom() {
   const [result, setResult] = useState<AttemptResult | null>(null);
   const [typed, setTyped] = useState("");
   const [listening, setListening] = useState(false);
+  const [writing, setWriting] = useState(false);
   const [heardNothing, setHeardNothing] = useState(false);
-  const listenedAt = useRef(0);
+  const recording = useRef<Recording>(startRecording(0));
   const sitRef = useRef<Session | null>(null);
   sitRef.current = sit;
 
@@ -64,25 +68,49 @@ export function DrillRoom() {
     [submit],
   );
 
-  const onTurn = useCallback(
-    (turn: SpokenTurn) => {
-      setListening(false);
-      if (!turn.text) { setHeardNothing(true); return; }       // the recogniser could not: type it instead
-      send({
-        text: turn.text,
-        words: turn.asr?.words.map((w) => ({ word: w.word, start_ms: w.start_ms, end_ms: w.end_ms })),
-        duration_ms: turn.asr?.duration_ms,
-        silence_ms: Math.max(0, turn.startedAt - listenedAt.current),
-        recogniser: "m11",
-      });
-    },
-    [send],
-  );
-  const turns = useTurnTaking({ enabled: listening, context: () => sitRef.current?.prompt, onTurn });
+  // A silence never ends a drill answer: the student does, with the button.
+  const mic = useListening({
+    enabled: listening,
+    keepAudio: true,
+    config: { releaseMs: 300 },
+    onSpeechStart: (at) => { recording.current = heard(recording.current, at); },
+    onSpeechEnd: (at) => { recording.current = quiet(recording.current, at); },
+  });
+
+  const answerAloud = () => {
+    recording.current = startRecording(clockMs());
+    setHeardNothing(false);
+    setListening(true);
+  };
+
+  const done = () => {
+    const r = recording.current;
+    const span = cut(r, clockMs());
+    const audio = span && mic.audioBetween(span.from, span.to);   // cut BEFORE the microphone is released
+    setListening(false);
+    if (!audio) { setHeardNothing(true); return; }
+    setWriting(true);
+    transcribeOnServer(audio, sitRef.current?.prompt)
+      .then((asr) => {
+        const body = attemptBody(r, asr);
+        if (body) send(body);
+        else setHeardNothing(true);
+      })
+      .catch(() => setHeardNothing(true))                          // the recogniser could not: type it instead
+      .finally(() => setWriting(false));
+  };
+  const doneRef = useRef(done);
+  doneRef.current = done;
+  useEffect(() => {
+    if (!listening) return;
+    const id = window.setTimeout(() => doneRef.current(), MAX_RECORDING_MS);
+    return () => window.clearTimeout(id);
+  }, [listening]);
 
   const begin = () => {
     setResult(null);
     setHeardNothing(false);
+    setListening(false);
     start.mutate(
       { drill_id: drillId, source_turn_id: params.get("turn") ?? undefined },
       { onSuccess: (s) => { setSit(s); voice.speak(s.prompt.split("\n")[0] ?? s.prompt, `drill-${s.id}`); } },
@@ -105,18 +133,19 @@ export function DrillRoom() {
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <Timer limit={sit.time_limit_s} running={listening || typed.length > 0} />
               <Button variant="secondary" size="sm" onClick={() => voice.speak(sit.prompt, `drill-${sit.id}-again`)}>Hear it again</Button>
-              <Button onClick={() => { listenedAt.current = Math.round(performance.timeOrigin + performance.now()); setHeardNothing(false); setListening((v) => !v); }}>
-                {listening ? "Stop listening" : "Answer out loud"}
+              <Button disabled={writing || submit.isPending} onClick={listening ? done : answerAloud}>
+                {listening ? "I'm done" : "Answer out loud"}
               </Button>
-              {listening && <span role="status" className="text-sm text-ink-soft">{turns.speaking ? "Hearing you…" : "Listening…"}</span>}
+              {listening && <span role="status" className="text-sm text-ink-soft">{mic.speaking ? "Hearing you…" : "Listening. Pause as long as you like."}</span>}
             </div>
-            {turns.error && <p className="mt-2 text-sm text-ink-soft">{turns.error} You can type your answer instead.</p>}
+            {mic.error && <p className="mt-2 text-sm text-ink-soft">{mic.error} You can type your answer instead.</p>}
             {heardNothing && <p className="mt-2 text-sm text-ink-soft">I could not hear that. Try again, or type it below.</p>}
             <label className="mt-4 block text-sm text-ink-soft">
               Or type it (typed answers get structure feedback only; pace, pauses and fillers are not measured)
               <textarea className="mt-1 w-full rounded-xl border border-line bg-surface p-2 text-ink" rows={4} value={typed} onChange={(e) => setTyped(e.target.value)} />
             </label>
-            <Button className="mt-2" variant="secondary" disabled={typed.trim().length < 3 || submit.isPending} onClick={() => send({ text: typed.trim() })}>Send typed answer</Button>
+            <Button className="mt-2" variant="secondary" disabled={typed.trim().length < 3 || writing || submit.isPending} onClick={() => { setListening(false); send({ text: typed.trim() }); }}>Send typed answer</Button>
+            {writing && <Spinner label="Writing down your answer" />}
             {submit.isPending && <Spinner label="Counting your answer" />}
             {submit.isError && <ErrorNote message={said(submit.error)} />}
           </Card>

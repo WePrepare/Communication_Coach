@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CONCEPT_LABEL, answersCount } from "../labels";
+import { CONCEPT_LABEL, answersCount, noFocusHeading } from "../labels";
 
 const CONCEPTS = [
   "answer_structuring", "clarifying_questions", "thinking_aloud", "explaining_tradeoffs", "summarising_concisely",
@@ -34,5 +34,17 @@ describe("the card's words", () => {
     for (const v of ["better", "worse", "same", "not_compared", "longer_answer", "n/a"]) expect(VERDICT_WORDS[v], v).toBeTruthy();
     expect(Object.values(VERDICT_WORDS).join(" ").toLowerCase()).not.toMatch(/score|level|rank|percentile/);
     expect(UNIT_OF.time_to_first_word_ms).toBe("ms");
+  });
+});
+
+describe("Coach home with no focus", () => {
+  it("only says there are too few answers when there are too few", () => {
+    expect(noFocusHeading(0)).toEqual({ title: "Not enough spoken answers yet", needsAnswers: true });
+    expect(noFocusHeading(2)).toEqual({ title: "Not enough spoken answers yet", needsAnswers: true });
+    expect(noFocusHeading(3)).toEqual({ title: "No habit stands out", needsAnswers: false });
+  });
+
+  it("claims nothing about the answers when the profile did not load", () => {
+    expect(noFocusHeading(undefined)).toEqual({ title: "Your coach could not load", needsAnswers: false });
   });
 });

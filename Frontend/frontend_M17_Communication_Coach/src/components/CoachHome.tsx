@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button, Card, EmptyState, PageHeader, Spinner, candidateIdOf, useSession } from "@ai/core";
 
 import { useDrills, usePrescriptions, useProfile, useSaveSettings, useSettings, useSkip } from "../api";
-import { CONCEPT_LABEL, STATE_WORDS, answersCount } from "../labels";
+import { CONCEPT_LABEL, STATE_WORDS, answersCount, noFocusHeading } from "../labels";
 
 export function CoachHome() {
   const session = useSession();
@@ -21,6 +21,7 @@ export function CoachHome() {
   if (!cid) return <p className="p-8 text-ink-soft">The coach is for students. Sign in as a student to see yours.</p>;
   if (profile.isLoading) return <div className="p-8"><Spinner label="Loading" /></div>;
   const p = profile.data;
+  const none = noFocusHeading(p?.spoken_answers);
 
   return (
     <div className="mx-auto w-full max-w-5xl px-6 py-6">
@@ -48,10 +49,10 @@ export function CoachHome() {
           </Card>
         ) : (
           <EmptyState
-            title="Not enough spoken answers yet"
-            action={<Link to="/practice" className="text-brand underline">Do a first interview</Link>}
+            title={none.title}
+            action={none.needsAnswers ? <Link to="/practice" className="text-brand underline">Do a first interview</Link> : undefined}
           >
-            {p?.message ?? "Do a first interview or viva and your focus appears here. Nothing here counts against you."}
+            {p?.message ?? "Check that the coach is running, then reload the page."}
           </EmptyState>
         )}
 

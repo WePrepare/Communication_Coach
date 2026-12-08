@@ -86,3 +86,14 @@ export const VERDICT_WORDS: Record<string, string> = {
   longer_answer: "Not comparable: your later answers are longer",
   "n/a": "—",
 };
+
+/** Spoken interview or viva answers the profile needs before it names a focus (the backend's MIN_SPOKEN_ANSWERS). */
+const ANSWERS_NEEDED = 3;
+
+/** The coach home's heading when there is no focus: too few answers is not the same as nothing standing out. */
+export function noFocusHeading(spokenAnswers: number | undefined): { title: string; needsAnswers: boolean } {
+  if (spokenAnswers === undefined) return { title: "Your coach could not load", needsAnswers: false };
+  return spokenAnswers < ANSWERS_NEEDED
+    ? { title: "Not enough spoken answers yet", needsAnswers: true }
+    : { title: "No habit stands out", needsAnswers: false };
+}

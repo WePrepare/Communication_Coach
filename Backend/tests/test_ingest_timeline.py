@@ -241,3 +241,18 @@ def test_align_keeps_repeated_words_in_order_each_on_its_own_characters():
                                   for i, w in enumerate(["a", "hash", "map", "a", "hash", "map"])])
     assert [(w.start, w.end) for w in ws] == [(0, 1), (2, 6), (7, 10), (12, 13), (14, 18), (19, 22)]
     assert [w.t_start_ms for w in ws] == [0, 10, 20, 30, 40, 50]
+
+
+# ------------------------------------------------------------------ one id, two modules
+def test_a_shared_turn_id_never_opens_one_students_answer_to_another(client):
+    for source, cid, text in (("M06", "twin-a", "Mine is about hash maps."), ("M20", "twin-b", "Theirs is about queues.")):
+        client.post("/v1/coach/turns", json={"source_module": source, "turn_id": "t-twin", "candidate_id": cid,
+                                             "text": text}, headers=secret())
+    url = "/v1/coach/turns/t-twin/timeline"
+    assert client.get(url + "?source_module=M20", headers=student("twin-a")).status_code == 403
+    assert client.get(url + "?source_module=M06", headers=student("twin-b")).status_code == 403
+    for cid, text in (("twin-a", "Mine is about hash maps."), ("twin-b", "Theirs is about queues.")):
+        for query in ("", "?source_module=M06" if cid == "twin-a" else "?source_module=M20"):
+            got = client.get(url + query, headers=student(cid))
+            assert got.status_code == 200 and got.json()["text"] == text, (cid, query, got.text)
+    assert client.get(url, headers=student("someone-else")).status_code == 403
