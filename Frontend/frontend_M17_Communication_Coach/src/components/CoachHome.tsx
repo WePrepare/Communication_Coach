@@ -78,9 +78,10 @@ export function CoachHome() {
         )}
 
         <Card title="Your habits" action={<Link to="/coach/progress" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Progress</Link>}>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          {/* Round 3: hairline rows in two columns, not seventeen boxes inside a card. */}
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
             {p?.states.map((s) => (
-              <li key={s.concept} className="flex items-center justify-between rounded-xl border border-line px-3 py-2 text-sm">
+              <li key={s.concept} className="flex items-center justify-between gap-3 border-b border-line py-2.5 text-sm">
                 <span className="text-ink">{CONCEPT_LABEL(s.concept)}</span>
                 <span className="text-ink-soft">
                   {STATE_WORDS[s.state]}{s.state !== "untested" ? ` · ${answersCount(s.evidence_count)}` : ""}
@@ -91,12 +92,19 @@ export function CoachHome() {
         </Card>
 
         <Card title="All drills">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          {/* Round 3: each drill is one row you can click, not a filled card inside a card. */}
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
             {drills.data?.map((d) => (
-              <li key={d.id} className="rounded-2xl border border-line bg-surface-raised p-3">
-                <p className="font-medium text-ink">{d.name} <span className="text-xs font-normal text-ink-soft">· {Math.round(d.time_limit_s / 60 * 10) / 10} min</span></p>
-                <p className="mt-1 text-sm text-ink-soft">{d.instruction}</p>
-                <Link to={`/coach/drill/${d.id}`} className="mt-2 inline-block text-sm font-medium text-brand underline-offset-4 hover:underline">Start</Link>
+              <li key={d.id} className="border-b border-line">
+                <Link to={`/coach/drill/${d.id}`} className="group flex items-start gap-4 py-3.5">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium text-ink group-hover:text-brand">
+                      {d.name} <span className="text-xs font-normal text-ink-soft">· {Math.round(d.time_limit_s / 60 * 10) / 10} min</span>
+                    </span>
+                    <span className="mt-1 block text-sm text-ink-soft">{d.instruction}</span>
+                  </span>
+                  <span className="shrink-0 pt-0.5 text-sm font-medium text-brand">Start →</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -108,7 +116,7 @@ export function CoachHome() {
             checked={settings.data?.filler_coaching_off ?? false}
             onChange={(e) => save.mutate({ filler_coaching_off: e.target.checked })}
           />
-          Turn off filler and restart coaching
+          Don't coach me on filler words ("um", "like")
         </label>
       </div>
     </div>
