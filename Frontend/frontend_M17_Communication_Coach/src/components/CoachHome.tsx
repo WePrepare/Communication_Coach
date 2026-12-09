@@ -29,7 +29,7 @@ export function CoachHome() {
         eyebrow="Communication coach"
         title="Say it the way you know it"
         subtitle="Short spoken drills on the one habit that costs you most. Counted from your own answers, never judged."
-        actions={<Link to="/coach/card" className="text-sm text-brand underline">Your communication card</Link>}
+        actions={<Link to="/coach/card" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Your communication card</Link>}
       />
 
       <div className="mt-6 space-y-6">
@@ -42,7 +42,7 @@ export function CoachHome() {
               {p.focus_drill && (
                 <Button onClick={() => go(`/coach/drill/${p.focus_drill!.id}`)}>Start “{p.focus_drill.name}”</Button>
               )}
-              <Link to={`/coach/answers/${encodeURIComponent(p.focus.turn_id)}`} className="self-center text-brand underline">
+              <Link to={`/coach/answers/${encodeURIComponent(p.focus.turn_id)}`} className="self-center font-medium text-brand underline-offset-4 hover:underline">
                 See that answer
               </Link>
             </div>
@@ -50,9 +50,13 @@ export function CoachHome() {
         ) : (
           <EmptyState
             title={none.title}
-            action={none.needsAnswers ? <Link to="/practice" className="text-brand underline">Do a first interview</Link> : undefined}
+            action={none.needsAnswers ? <Link to="/mock" className="font-medium text-brand underline-offset-4 hover:underline">Start an interview</Link> : undefined}
           >
-            {p?.message ?? "Check that the coach is running, then reload the page."}
+            {/* 2026-12-10: the coach counts answers spoken out loud. "Do a first interview"
+                was said to students with several typed interviews behind them. */}
+            {none.needsAnswers && p
+              ? `The coach listens to answers you say out loud: ${p.spoken_answers ?? 0} of 3 so far. Typed answers don't count here. In your next interview or viva, press the mic and answer aloud. Nothing here counts against you.`
+              : p?.message ?? "Check that the coach is running, then reload the page."}
           </EmptyState>
         )}
 
@@ -73,7 +77,7 @@ export function CoachHome() {
           </Card>
         )}
 
-        <Card title="Your habits" action={<Link to="/coach/progress" className="text-sm text-brand underline">Progress</Link>}>
+        <Card title="Your habits" action={<Link to="/coach/progress" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Progress</Link>}>
           <ul className="grid gap-2 sm:grid-cols-2">
             {p?.states.map((s) => (
               <li key={s.concept} className="flex items-center justify-between rounded-xl border border-line px-3 py-2 text-sm">
@@ -92,7 +96,7 @@ export function CoachHome() {
               <li key={d.id} className="rounded-2xl border border-line bg-surface-raised p-3">
                 <p className="font-medium text-ink">{d.name} <span className="text-xs font-normal text-ink-soft">· {Math.round(d.time_limit_s / 60 * 10) / 10} min</span></p>
                 <p className="mt-1 text-sm text-ink-soft">{d.instruction}</p>
-                <Link to={`/coach/drill/${d.id}`} className="mt-2 inline-block text-sm text-brand underline">Start</Link>
+                <Link to={`/coach/drill/${d.id}`} className="mt-2 inline-block text-sm font-medium text-brand underline-offset-4 hover:underline">Start</Link>
               </li>
             ))}
           </ul>

@@ -61,9 +61,9 @@ export function HowWeMeasure() {
         </Card>
 
         <p className="text-sm text-ink-soft">
-          <Link to="/coach/card" className="text-brand underline">Your card</Link>
+          <Link to="/coach/card" className="font-medium text-brand underline-offset-4 hover:underline">Your card</Link>
           {" · "}
-          <Link to="/coach" className="text-brand underline">Back to your coach</Link>
+          <Link to="/coach" className="font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
         </p>
       </div>
     </div>

@@ -125,9 +125,9 @@ export function CommunicationCard() {
         </Card>
 
         <p className="text-sm text-ink-soft print:hidden">
-          <Link to="/coach/how-we-measure" className="text-brand underline">How we measure, and what we do not</Link>
+          <Link to="/coach/how-we-measure" className="font-medium text-brand underline-offset-4 hover:underline">How we measure, and what we do not</Link>
           {" · "}
-          <Link to="/coach" className="text-brand underline">Back to your coach</Link>
+          <Link to="/coach" className="font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
         </p>
       </div>
     </div>

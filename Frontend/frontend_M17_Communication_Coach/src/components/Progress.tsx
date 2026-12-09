@@ -70,7 +70,7 @@ export function Progress() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {TRENDED.map((m) => <TrendCard key={m} cid={cid} measure={m} />)}
         </ul>
-        <Link to="/coach" className="inline-block text-brand underline">Back to your coach</Link>
+        <Link to="/coach" className="inline-block font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     </div>
   );

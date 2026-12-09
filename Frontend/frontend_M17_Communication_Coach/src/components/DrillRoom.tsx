@@ -190,8 +190,8 @@ function Result({ r, again }: { r: AttemptResult; again: () => void }) {
       <MeasureGrid measures={r.timeline.measures} />
       <div className="flex flex-wrap gap-4">
         <Button onClick={again}>Try again</Button>
-        <Link to={`/coach/answers/${encodeURIComponent(r.timeline.turn_id)}`} className="self-center text-brand underline">Open this answer</Link>
-        <Link to="/coach" className="self-center text-brand underline">Back to your coach</Link>
+        <Link to={`/coach/answers/${encodeURIComponent(r.timeline.turn_id)}`} className="self-center font-medium text-brand underline-offset-4 hover:underline">Open this answer</Link>
+        <Link to="/coach" className="self-center font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     </>
   );
