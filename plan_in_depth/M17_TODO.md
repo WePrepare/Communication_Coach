@@ -23,6 +23,7 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 - **Coach home said "Not enough spoken answers yet" whenever there was no focus.**
 
 Counted that day: backend 178 pass, 3 skipped (27 gate), ruff clean; frontend typecheck, 19 tests, build; mutation sweep 40 of 40 (36 in the full run, the 4 changed ones run on their own). Seen in a browser with the real backend, a **stand-in M11 and a synthetic microphone**: recording continued through a 5 s silence and the result screen rendered. **Still not tried with a real microphone or the real M11.**
+M06 followed up the same day: its sender now carries the wait and word timings (WePrepare/Mock_Interview_Engine#20, merged as #21).
 `scripts/mutation_sweep.py` looks for `.venv/bin/python`, so it does not start on Windows as written.
 
 ## Steps (guide §E)
@@ -60,7 +61,7 @@ Counted that day: backend 178 pass, 3 skipped (27 gate), ruff clean; frontend ty
 
 ## Findings from reading the other modules (Step 0)
 - M11 keeps **no** transcript/word timings after `/voice/transcribe` ("Nothing is kept"); only consented WAV. → M17 stores its own copy.
-- M06 and M20 send **duration and silence, not per-word times** → M17 accepts that shape (pace + wait; pauses need word timings).
+- M06 and M20 sent **duration and silence, not per-word times** → M17 accepts that shape (pace + wait; pauses need word timings). **M06 now sends `silence_ms` and the word timings too** (2026-12-09, WePrepare/Mock_Interview_Engine#21), when one spoken turn is the whole answer; an answer split over several turns still sends neither. M20 still sends only duration and silence.
 - M06 `delivery.py` and M20 `speaking.py` share filler rules; they differ on pace gate, repeats/restarts, hedges, empty answers (see `_proposed_core/MIGRATION.md`).
 - The guide said 13 communication concepts; M04 has **15** (`disagreeing_respectfully`, `closing_questions`).
 - The guide's M13 "key_point_coverage" is not in the evidence drawer route; M17 uses the drawer's verified spans instead.
@@ -109,7 +110,7 @@ Also still open from the guide: share the outside M17 spec; owner (E1 vs E2/E3);
 
 ## Asks (other repos; nothing edited there)
 - **Platform_Core:** ship `_proposed_core/ai_core/speech.py` as `ai_core.speech`; then delete the shim. **M06/M20:** follow `_proposed_core/MIGRATION.md` (two fixes: empty-answer `wpm`/`filler_rate` → `None`).
-- **M06:** its sender is in (2026-11-22), but sends no `silence_ms` or word timings, so interview answers have no wait or pause values. Please send them. **M20:** apply `patches/M20_send_turns_to_M17.patch` (or build an outbox channel). **M14:** equivalent patch once its repo is available.
+- **M06:** done. Its sender is in (2026-11-22) and, since #21 (2026-12-09), carries `silence_ms` and word timings for a one-turn spoken answer, so interview answers get a wait and pauses once that M06 build runs. Not seen end to end with a real microphone. Still open: answers split over several spoken turns send neither. **M20:** apply `patches/M20_send_turns_to_M17.patch` (or build an outbox channel). **M14:** equivalent patch once its repo is available.
 - **M11:** a route returning stored transcript + word timings by turn id (it keeps none), or have each closer send words with the turn.
 - **M13:** expose `key_point_coverage` per key point on the evidence route (CONTRACTS §4 says it does; the route doesn't).
 - **Platform_Core CI/docs:** `CLAUDE.md` §H should say code is on `main`; §F uses `.venv/Scripts` (Windows) — Linux is `.venv/bin`.
