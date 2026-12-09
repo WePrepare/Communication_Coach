@@ -9,7 +9,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { Button, Card, ErrorNote, PageHeader, Spinner, ApiError, candidateIdOf, transcribeOnServer, useInterviewerVoice, useListening, useSession } from "@ai/core";
 
-import { useStartSession, useSubmitAttempt } from "../api";
+import { useDrills, useStartSession, useSubmitAttempt } from "../api";
 import { show } from "../labels";
 import { MAX_RECORDING_MS, attemptBody, cut, heard, quiet, start as startRecording, type Recording } from "../recording";
 import type { AttemptResult, Session } from "../types";
@@ -47,6 +47,8 @@ export function DrillRoom() {
   const [params] = useSearchParams();
   const cid = candidateIdOf(useSession());
   const start = useStartSession(cid);
+  // The drill's own name and instruction before it starts, so the page isn't just "Practise" (2026-12-10).
+  const drill = useDrills().data?.find((d) => d.id === drillId);
   const submit = useSubmitAttempt(cid);
   const voice = useInterviewerVoice(null);
   const [sit, setSit] = useState<Session | null>(null);
@@ -121,7 +123,7 @@ export function DrillRoom() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-6">
-      <PageHeader eyebrow="Drill" title={sit?.drill.name ?? "Practise"} subtitle={sit?.drill.instruction ?? "A short spoken exercise. Nothing here is scored."} />
+      <PageHeader eyebrow="Drill" title={sit?.drill.name ?? drill?.name ?? "Practise"} subtitle={sit?.drill.instruction ?? drill?.instruction ?? "A short spoken exercise. Nothing here is scored."} />
       <div className="mt-6 space-y-6">
         {start.isError && <ErrorNote message={said(start.error)} onRetry={begin} />}
         {!sit && !start.isPending && <Button onClick={begin}>Start</Button>}
