@@ -32,7 +32,7 @@ function TrendCard({ cid, measure }: { cid: string; measure: string }) {
   const have = segs.filter((s) => s.values.length);
   const last = have.at(-1)?.values;
   return (
-    <li className="rounded-2xl border border-line bg-surface-raised p-3">
+    <li className="rounded-xl border border-line p-4">
       <p className="text-sm font-medium text-ink">{LABEL[measure]}</p>
       {q.isLoading ? <Spinner label="Loading" /> : have.length === 0 ? (
         <p className="mt-1 text-sm italic text-ink-soft">Not enough measured answers yet. A trend needs three; {answersCount(q.data?.not_measured ?? 0)} had nothing to measure here.</p>
@@ -58,18 +58,27 @@ export function Progress() {
       <PageHeader eyebrow="Progress" title="Your answers over time" subtitle="Compared only with your own earlier answers. “Not measured” means there was nothing to count, not a low number." />
       <div className="mt-6 space-y-6">
         <Card title="Your habits">
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
             {profile.data?.states.map((s) => (
-              <li key={s.concept} className="flex justify-between rounded-xl border border-line px-3 py-2 text-sm">
+              <li key={s.concept} className="flex justify-between gap-3 border-b border-line py-2.5 text-sm">
                 <span className="text-ink">{CONCEPT_LABEL(s.concept)}</span>
                 <span className="text-ink-soft">{STATE_WORDS[s.state]}</span>
               </li>
             ))}
           </ul>
         </Card>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {TRENDED.map((m) => <TrendCard key={m} cid={cid} measure={m} />)}
-        </ul>
+        {/* Round 3: six cards said the same "not enough answers yet"; until there are three spoken answers it is
+            said once. */}
+        {profile.data && (profile.data.spoken_answers ?? 0) < 3 ? (
+          <p className="text-sm text-ink-soft">
+            Trends for fillers, pace, pauses, hedges, run-on sentences and the time to your first word appear after three
+            answers said out loud; you have {profile.data.spoken_answers ?? 0}. Typed answers don&rsquo;t count here.
+          </p>
+        ) : (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {TRENDED.map((m) => <TrendCard key={m} cid={cid} measure={m} />)}
+          </ul>
+        )}
         <Link to="/coach" className="inline-block font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     </div>
