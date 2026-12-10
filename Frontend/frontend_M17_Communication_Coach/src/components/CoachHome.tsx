@@ -49,8 +49,15 @@ export function CoachHome() {
           </Card>
         ) : (
           <EmptyState
+            icon="mic"
             title={none.title}
-            action={none.needsAnswers ? <Link to="/mock" className="font-medium text-brand underline-offset-4 hover:underline">Start an interview</Link> : undefined}
+            action={
+              none.needsAnswers ? (
+                <Link to="/mock" className="inline-flex h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-hover">
+                  Start an interview
+                </Link>
+              ) : undefined
+            }
           >
             {/* 2026-12-10: the coach counts answers spoken out loud. "Do a first interview"
                 was said to students with several typed interviews behind them. */}

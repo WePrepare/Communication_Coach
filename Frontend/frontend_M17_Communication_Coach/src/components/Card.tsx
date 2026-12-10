@@ -39,7 +39,7 @@ export function CommunicationCard() {
 
         <Card title="Where you started, and where you are" eyebrow="Baseline and re-check">
           {!c.baseline ? (
-            <EmptyState title="Your baseline is not ready yet">{c.changes_note}</EmptyState>
+            <EmptyState icon="mic" title="Your baseline is not ready yet">{c.changes_note}</EmptyState>
           ) : (
             <>
               <p className="text-sm text-ink-soft">
