@@ -1,18 +1,21 @@
-/** /coach — the one focus (a sentence and a quote from the student's own answer), its drill, open prescriptions. */
+/** /coach — the one focus with its evidence (and at most two more), the drills, what was asked of you, your switches. */
 
 import { Link, useNavigate } from "react-router-dom";
 
 import { Button, Card, EmptyState, PageHeader, Spinner, candidateIdOf, useSession } from "@ai/core";
 
-import { useDrills, usePrescriptions, useProfile, useSaveSettings, useSettings, useSkip } from "../api";
-import { CONCEPT_LABEL, STATE_WORDS, answersCount, noFocusHeading } from "../labels";
+import { useCoaching, useDrills, useMoments, usePrescriptions, useProfile, useSaveSettings, useSettings, useSkip } from "../api";
+import { CoachingCards } from "./Coaching";
+import { CONCEPT_LABEL, STATE_WORDS, answersCount, clock, noFocusHeading } from "../labels";
 
 export function CoachHome() {
   const session = useSession();
   const cid = candidateIdOf(session);
   const profile = useProfile(cid);
   const rx = usePrescriptions(cid);
-  const drills = useDrills();
+  const drills = useDrills(cid);
+  const coaching = useCoaching(cid);
+  const moments = useMoments(cid);
   const settings = useSettings(cid);
   const save = useSaveSettings(cid);
   const skip = useSkip(cid);
@@ -22,6 +25,16 @@ export function CoachHome() {
   if (profile.isLoading) return <div className="p-8"><Spinner label="Loading" /></div>;
   const p = profile.data;
   const none = noFocusHeading(p?.spoken_answers);
+
+  if (p?.coaching_off) {
+    return (
+      <div className="mx-auto w-full max-w-3xl px-6 py-6">
+        <EmptyState title="Communication coaching is off" action={<Button onClick={() => save.mutate({ coaching_off: false })}>Turn it on</Button>}>
+          Nothing about how you speak is shown. Your marks elsewhere are not affected.
+        </EmptyState>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-5xl px-6 py-6">
@@ -33,20 +46,8 @@ export function CoachHome() {
       />
 
       <div className="mt-6 space-y-6">
-        {p && p.focus ? (
-          <Card title="Your one focus" eyebrow={CONCEPT_LABEL(p.focus.concept)}>
-            <p className="text-ink">{p.message}</p>
-            <blockquote className="mt-3 border-l-4 border-line pl-4 text-ink-soft">“{p.focus.quote}”</blockquote>
-            <p className="mt-1 text-xs text-ink-soft">From your own answer.</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {p.focus_drill && (
-                <Button onClick={() => go(`/coach/drill/${p.focus_drill!.id}`)}>Start “{p.focus_drill.name}”</Button>
-              )}
-              <Link to={`/coach/answers/${encodeURIComponent(p.focus.turn_id)}`} className="self-center font-medium text-brand underline-offset-4 hover:underline">
-                See that answer
-              </Link>
-            </div>
-          </Card>
+        {coaching.data && coaching.data.items.length > 0 ? (
+          <CoachingCards coaching={coaching.data} />
         ) : (
           <EmptyState
             title={none.title}
@@ -56,8 +57,23 @@ export function CoachHome() {
                 was said to students with several typed interviews behind them. */}
             {none.needsAnswers && p
               ? `The coach listens to answers you say out loud: ${p.spoken_answers ?? 0} of 3 so far. Typed answers don't count here. In your next interview or viva, press the mic and answer aloud. Nothing here counts against you.`
-              : p?.message ?? "Check that the coach is running, then reload the page."}
+              : coaching.data?.message ?? p?.message ?? "Check that the coach is running, then reload the page."}
           </EmptyState>
+        )}
+
+        {moments.data && moments.data.moments.length > 0 && (
+          <Card title="Your moments" action={<Link to="/coach/drill/hear_yourself" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Practise these</Link>}>
+            <ul className="divide-y divide-line">
+              {moments.data.moments.map((m) => (
+                <li key={`${m.turn_id}-${m.t_start_ms}`} className="py-2">
+                  <Link to={`/coach/answers/${encodeURIComponent(m.turn_id)}`} className="text-ink hover:text-brand">
+                    <span className="mr-2 font-mono text-xs text-ink-soft">{clock(m.t_start_ms)}</span>“{m.caption}”
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-ink-soft">{moments.data.audio.reason}</p>
+          </Card>
         )}
 
         {rx.data && rx.data.open.length > 0 && (
@@ -110,14 +126,24 @@ export function CoachHome() {
           </ul>
         </Card>
 
-        <label className="flex items-center gap-2 text-sm text-ink-soft">
-          <input
-            type="checkbox"
-            checked={settings.data?.filler_coaching_off ?? false}
-            onChange={(e) => save.mutate({ filler_coaching_off: e.target.checked })}
-          />
-          Don't coach me on filler words ("um", "like")
-        </label>
+        <fieldset className="space-y-2 text-sm text-ink-soft">
+          <legend className="sr-only">Your settings</legend>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={settings.data?.filler_coaching_off ?? false}
+              onChange={(e) => save.mutate({ filler_coaching_off: e.target.checked })}
+            />
+            <span>
+              Don't measure or coach how fluently I speak: fillers, restarts, pauses, pace or how quickly I start. No reason
+              needed, none is stored, and staff cannot see this setting.
+            </span>
+          </label>
+          <button type="button" className="font-medium text-brand underline-offset-4 hover:underline" onClick={() => save.mutate({ coaching_off: true })}>
+            Turn communication coaching off
+          </button>
+        </fieldset>
       </div>
     </div>
   );

@@ -8,17 +8,28 @@ from __future__ import annotations
 
 from ai_core.evidence import normalise_quote, sha256_hex
 
+#: M13 rubrics run 0-4 and call 3 "adequate". Only this yes/no is kept: M17 stores and serves no score (rule 5).
+ADEQUATE = 3.0
+
+
+def content_adequate(payload: dict) -> bool | None:
+    got = [v for d in payload.get("dimensions", []) if d.get("dimension_key") != "communication"
+           for v in [d.get("calibrated_score", d.get("credited_score"))] if isinstance(v, (int, float))]
+    return sum(got) / len(got) >= ADEQUATE if got else None
+
 
 def adapt_evidence(payload: dict | None, text: str) -> dict | None:
     """``{"key_points": [...], "missed": [...]}`` or ``{"omitted_reason": ...}``; None when M13 said nothing."""
     if not payload:
         return None
+    adequate = content_adequate(payload)
+    known = {} if adequate is None else {"adequate": adequate}
     mine = sha256_hex(text)
     artifact = next((a for a in payload.get("artifacts", [])
                      if a.get("intact") and a.get("checksum") == mine and a.get("text") == text), None)
     if artifact is None:
         return {"omitted_reason": "This answer was scored on a different text than the one shown, "
-                                  "so its key points are not drawn on these words."}
+                                  "so its key points are not drawn on these words.", **known}
     seen, points, missed = set(), [], []
     for dim in payload.get("dimensions", []):
         missed += [m for m in dim.get("missing_key_points") or [] if m not in missed]
@@ -32,5 +43,5 @@ def adapt_evidence(payload: dict | None, text: str) -> dict | None:
             seen.add((s, e))
             points.append({"start": s, "end": e, "label": dim.get("dimension_key"), "covered": True})
     if not points:
-        return {"omitted_reason": "M13 scored this answer but pinned no verified words to it.", "missed": missed}
-    return {"key_points": sorted(points, key=lambda p: p["start"]), "missed": missed}
+        return {"omitted_reason": "M13 scored this answer but pinned no verified words to it.", "missed": missed, **known}
+    return {"key_points": sorted(points, key=lambda p: p["start"]), "missed": missed, **known}

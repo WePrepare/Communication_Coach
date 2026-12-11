@@ -9,7 +9,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { Button, Card, ErrorNote, PageHeader, Spinner, ApiError, candidateIdOf, transcribeOnServer, useInterviewerVoice, useListening, useSession } from "@ai/core";
 
-import { useDrills, useStartSession, useSubmitAttempt } from "../api";
+import { useDrills, usePhrases, useStartSession, useSubmitAttempt } from "../api";
 import { show } from "../labels";
 import { MAX_RECORDING_MS, attemptBody, cut, heard, quiet, start as startRecording, type Recording } from "../recording";
 import type { AttemptResult, Session } from "../types";
@@ -48,7 +48,11 @@ export function DrillRoom() {
   const cid = candidateIdOf(useSession());
   const start = useStartSession(cid);
   // The drill's own name and instruction before it starts, so the page isn't just "Practise" (2026-12-10).
-  const drill = useDrills().data?.find((d) => d.id === drillId);
+  const drill = useDrills(cid).data?.find((d) => d.id === drillId);
+  const phrases = usePhrases(drillId === "buy_thinking_time");
+  // A quiet marker, in drills only and off unless asked for (never in an interview: this is not an interview room).
+  const [nudge, setNudge] = useState(false);
+  const [long, setLong] = useState(false);
   const submit = useSubmitAttempt(cid);
   const voice = useInterviewerVoice(null);
   const [sit, setSit] = useState<Session | null>(null);
@@ -109,6 +113,13 @@ export function DrillRoom() {
     return () => window.clearTimeout(id);
   }, [listening]);
 
+  useEffect(() => {
+    setLong(false);
+    if (!listening || !nudge) return;
+    const id = window.setTimeout(() => setLong(true), 90_000);
+    return () => window.clearTimeout(id);
+  }, [listening, nudge]);
+
   const begin = () => {
     setResult(null);
     setHeardNothing(false);
@@ -132,6 +143,14 @@ export function DrillRoom() {
         {sit && !result && (
           <Card title={sit.prompt_source === "own_turn" ? "From your own interview" : "Your prompt"}>
             <p className="whitespace-pre-wrap text-lg text-ink">{sit.prompt}</p>
+            {sit.drill.steps.length > 0 && (
+              <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-ink-soft">{sit.drill.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            )}
+            {phrases.data && (
+              <ul className="mt-3 space-y-1 text-sm text-ink">
+                {phrases.data.map((p) => <li key={p.move}><span className="text-ink-soft">{p.move}:</span> “{p.say}”</li>)}
+              </ul>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <Timer limit={sit.time_limit_s} running={listening || typed.length > 0} />
               <Button variant="secondary" size="sm" onClick={() => voice.speak(sit.prompt, `drill-${sit.id}-again`)}>Hear it again</Button>
@@ -140,6 +159,11 @@ export function DrillRoom() {
               </Button>
               {listening && <span role="status" className="text-sm text-ink-soft">{mic.speaking ? "Hearing you…" : "Listening. Pause as long as you like."}</span>}
             </div>
+            <label className="mt-2 flex items-center gap-2 text-sm text-ink-soft">
+              <input type="checkbox" checked={nudge} onChange={(e) => setNudge(e.target.checked)} />
+              Tell me quietly when I pass 90 seconds
+            </label>
+            {long && <p role="status" className="text-sm text-ink-soft">You've been going 90 seconds.</p>}
             {mic.error && <p className="mt-2 text-sm text-ink-soft">{mic.error} You can type your answer instead.</p>}
             {heardNothing && <p className="mt-2 text-sm text-ink-soft">I could not hear that. Try again, or type it below.</p>}
             <label className="mt-4 block text-sm text-ink-soft">

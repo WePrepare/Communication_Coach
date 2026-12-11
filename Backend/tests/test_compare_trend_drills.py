@@ -34,8 +34,9 @@ def test_trend_needs_three_and_keeps_last_five_and_drops_none():
 
 
 def test_catalogue_is_data_with_every_drill_reading_measures():
-    assert len(CATALOGUE) == 12 and len(BY_ID) == 12            # 10 in D2 + buy-thinking-time + under-the-clock
-    assert all(d.measures_read and d.time_limit_s <= 120 for d in CATALOGUE)
+    assert len(CATALOGUE) == 19 and len(BY_ID) == 19            # the guide's 12 + 7 from the plan
+    assert all(d.time_limit_s <= 600 for d in CATALOGUE)       # plan: nothing over ten minutes
+    assert [d.id for d in CATALOGUE if not d.measures_read] == ["emphasis"]   # stress is not measured (needs M12)
     assert drill_for_concept("filler_reduction").id == "pause_dont_fill"
 
 

@@ -13,6 +13,7 @@ class Drill:
     time_limit_s: int
     measures_read: tuple[str, ...]
     prompt_source: str
+    steps: tuple[str, ...] = ()
 
 
 CATALOGUE: tuple[Drill, ...] = (
@@ -53,8 +54,50 @@ CATALOGUE: tuple[Drill, ...] = (
     Drill("under_the_clock", "Under the clock", ("pace_and_pausing",),
           "Timed answers at rising pressure.", 60,
           ("time_to_first_word_ms", "fillers_per_100w"), "own_turn"),
+    Drill("hear_yourself", "Hear yourself", ("filler_reduction",),
+          "Read your own three busiest filler moments, then say each one again cleanly.", 120,
+          ("fillers_per_100w",), "own_turn",
+          ("Read the three moments below. Just notice; there is nothing to fix yet.",
+           "Say the same ideas again, leaving a silent beat where a filler was.")),
+    Drill("three_sentences", "Answer in three sentences", ("summarising_concisely",),
+          "Answer the same question in three sentences. Do it three times.", 60,
+          ("sentence_count", "word_count", "run_on_sentences"), "own_turn",
+          ("Sentence one: the answer.", "Sentence two: the reason.", "Sentence three: one example. Then stop.")),
+    Drill("star_rebuild", "STAR rebuild", ("project_storytelling",),
+          "Your own story, put in order: situation, task, action, result. Then record it again.", 60,
+          ("states_result", "run_on_sentences"), "own_turn",
+          ("Read your story in order.", "Fill in any blank in your own words.", "Record it again in 60 seconds.")),
+    Drill("signpost", "Signpost it", ("answer_structuring",),
+          "Open by saying what is coming, such as \"I'll give you the what, then the why\".", 90,
+          ("signposts",), "own_turn", ("First sentence: say the shape of your answer.", "Then follow it.")),
+    Drill("i_not_we", "I, not we", ("project_storytelling",),
+          "Retell your own team story with your part made clear.", 120,
+          ("ownership_share",), "own_turn", ("Name what the team was doing once.", "Then say what you did, as \"I\".")),
+    Drill("emphasis", "Emphasis", ("summarising_concisely",),
+          "Pick the three words that carry your meaning and stress them when you record.", 90,
+          (), "own_turn", ("Pick three words.", "Record, leaning on them.",
+                           "The coach does not measure stress yet; judge this one yourself.")),
+    Drill("explain_simply", "Explain it to a 12-year-old", ("summarising_concisely",),
+          "Explain a concept you know with no jargon at all.", 120,
+          ("mean_sentence_words", "run_on_sentences"), "strong_concept_question",
+          ("Use words a twelve-year-old knows.", "If you need a term, say what it means.")),
 )
 BY_ID = {d.id: d for d in CATALOGUE}
+
+
+#: Switched off together with fluency coaching (plan §6.5): never offered, never started, never listed as asked.
+FLUENCY_DRILLS = frozenset({"pause_dont_fill", "buy_thinking_time", "under_the_clock", "hear_yourself"})
+FLUENCY_CONCEPTS = frozenset({"filler_reduction", "pace_and_pausing"})
+
+#: Plan §6.8: six honest ways to buy thinking time.
+RECOVERY_PHRASES = (
+    ("Restate the question", "So you're asking how I'd handle this if the input changes."),
+    ("Frame the approach", "There are two ways to look at this. Let me take the simpler one first."),
+    ("Name the constraint", "Before I answer, is memory a constraint here?"),
+    ("Think aloud honestly", "Let me think about the edge cases for a second."),
+    ("Structure the answer", "I'll give you the what, then the why."),
+    ("Reset honestly", "I want to give you a better answer than the one I started. Can I restart?"),
+)
 
 
 def drill_for_concept(concept: str) -> Drill | None:

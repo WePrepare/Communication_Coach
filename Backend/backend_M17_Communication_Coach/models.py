@@ -29,7 +29,10 @@ class Turn:
     cut_off: bool = False                    # interviewer cut the student off (EC-17.6)
     fillers_reliable: bool = True            # False when a recogniser deleted um/uh (EC-17.1)
     non_english_spans: tuple[tuple[int, int], ...] = ()  # code-switched spans (EC-17.5)
-    filler_coaching_off: bool = False        # per-student switch; no reason stored (EC-17.8)
+    #: The per-student fluency switch (EC-17.8; plan §6.5). On: fillers, restarts, repeats, pauses, pace and the wait
+    #: before starting are not measured, shown, coached or explained. No reason is asked or stored.
+    filler_coaching_off: bool = False
+    fillers_disputed: bool = False           # the student said this count was wrong (plan EC-17.10)
     #: Floor evidence from M14 (FR-17.18): ((at_ms, recovered), ...), one per time the student was cut in on. ``None``
     #: means no one reported it (not the same as "nobody cut in", which is an empty tuple).
     cut_ins: tuple[tuple[int, bool], ...] | None = None
@@ -53,6 +56,7 @@ class Mark:
     surface: str                             # text[start:end] at read time
     t_ms: int | None = None                  # derived from word alignment at read time
     label: str | None = None
+    t_end_ms: int | None = None
 
 
 @dataclass(frozen=True)
@@ -62,3 +66,7 @@ class Timeline:
     lanes: dict[str, tuple[Mark, ...]]
     omitted: dict[str, str] = field(default_factory=dict)   # lane -> reason a student can read
     disposition: str = DISPOSITION
+    duration_ms: int | None = None
+    lead_time_ms: int | None = None           # silence before the first word
+    best_content_moment_ms: int | None = None
+    attention_risk_ms: int | None = None

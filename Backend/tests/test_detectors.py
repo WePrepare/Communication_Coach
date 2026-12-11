@@ -31,6 +31,8 @@ POSITIVE = {
     "asks_closing_question": (NEUTRAL + " What does a typical week on the team look like?", "what does a typical"),
     "tells_project_story": ("At my internship the problem was slow lookups. I built a hash index for it. "
                             "As a result the page loaded faster. " + NEUTRAL, "the problem was"),
+    "signposts": ("I'll give you the what, then the why. " + NEUTRAL, "i'll give you"),
+    "states_result": (NEUTRAL + " In the end the page loaded faster.", "in the end"),
 }
 
 
@@ -56,7 +58,7 @@ def test_a_plain_technical_answer_shows_none_of_them(name):
 
 def test_every_presence_detector_has_a_test_and_a_concept():
     assert set(d.PRESENCE) == set(POSITIVE)
-    assert set(d.CONCEPT_PRESENCE.values()) == set(d.PRESENCE)
+    assert set(d.CONCEPT_PRESENCE.values()) == set(d.PRESENCE) - {"signposts", "states_result"}   # drill-only flags
 
 
 @pytest.mark.gate

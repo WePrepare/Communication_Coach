@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from .models import Measure
 
 LOWER_IS_BETTER = {"fillers_per_100w", "hedges_per_100w", "pauses_over_1500ms", "time_to_first_word_ms",
-                   "restarts", "run_on_sentences", "ramble_flag", "unfinished_ending"}
-HIGHER_IS_BETTER = {"reasons_given", "recovered_after_cut_in"}
+                   "restarts", "run_on_sentences", "ramble_flag", "unfinished_ending", "sentence_count"}
+HIGHER_IS_BETTER = {"reasons_given", "recovered_after_cut_in", "signposts", "states_result", "ownership_share"}
 #: Length is not quality (guide D9). A rate per 100 words falls when clean sentences are added, so a longer answer
 #: cannot be credited with an improvement in one. Past this ratio of the baseline's length, "better" is withheld.
 LONGER_BY = 1.25
@@ -23,7 +23,7 @@ class Delta:
 
 def compare(baseline: dict[str, Measure], attempt: dict[str, Measure], names=None) -> list[Delta]:
     out = []
-    for n in names or sorted(set(baseline) & set(attempt)):
+    for n in (names if names is not None else sorted(set(baseline) & set(attempt))):
         b, a = baseline.get(n), attempt.get(n)
         bv, av = (b.value if b else None), (a.value if a else None)
         if bv is None or av is None:
