@@ -52,7 +52,7 @@ export function CoachHome() {
             title={none.title}
             action={none.needsAnswers ? <Link to="/practice" className="text-brand underline">Do a first interview</Link> : undefined}
           >
-            {p?.message ?? "Check that the coach is running, then reload the page."}
+            {p?.message ?? "The coach isn't available right now. Try reloading in a moment."}
           </EmptyState>
         )}
 
