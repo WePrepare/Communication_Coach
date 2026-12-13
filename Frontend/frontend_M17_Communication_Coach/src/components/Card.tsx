@@ -39,7 +39,7 @@ export function CommunicationCard() {
 
         <Card title="Where you started, and where you are" eyebrow="Baseline and re-check">
           {!c.baseline ? (
-            <EmptyState title="Your baseline is not ready yet">{c.changes_note}</EmptyState>
+            <EmptyState icon="mic" title="Your baseline is not ready yet">{c.changes_note}</EmptyState>
           ) : (
             <>
               <p className="text-sm text-ink-soft">
@@ -125,9 +125,9 @@ export function CommunicationCard() {
         </Card>
 
         <p className="text-sm text-ink-soft print:hidden">
-          <Link to="/coach/how-we-measure" className="text-brand underline">How we measure, and what we do not</Link>
+          <Link to="/coach/how-we-measure" className="font-medium text-brand underline-offset-4 hover:underline">How we measure, and what we do not</Link>
           {" · "}
-          <Link to="/coach" className="text-brand underline">Back to your coach</Link>
+          <Link to="/coach" className="font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
         </p>
       </div>
     </div>

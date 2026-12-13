@@ -29,7 +29,7 @@ export function CoachHome() {
         eyebrow="Communication coach"
         title="Say it the way you know it"
         subtitle="Short spoken drills on the one habit that costs you most. Counted from your own answers, never judged."
-        actions={<Link to="/coach/card" className="text-sm text-brand underline">Your communication card</Link>}
+        actions={<Link to="/coach/card" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Your communication card</Link>}
       />
 
       <div className="mt-6 space-y-6">
@@ -42,17 +42,28 @@ export function CoachHome() {
               {p.focus_drill && (
                 <Button onClick={() => go(`/coach/drill/${p.focus_drill!.id}`)}>Start “{p.focus_drill.name}”</Button>
               )}
-              <Link to={`/coach/answers/${encodeURIComponent(p.focus.turn_id)}`} className="self-center text-brand underline">
+              <Link to={`/coach/answers/${encodeURIComponent(p.focus.turn_id)}`} className="self-center font-medium text-brand underline-offset-4 hover:underline">
                 See that answer
               </Link>
             </div>
           </Card>
         ) : (
           <EmptyState
+            icon="mic"
             title={none.title}
-            action={none.needsAnswers ? <Link to="/practice" className="text-brand underline">Do a first interview</Link> : undefined}
+            action={
+              none.needsAnswers ? (
+                <Link to="/mock" className="inline-flex h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-hover">
+                  Start an interview
+                </Link>
+              ) : undefined
+            }
           >
-            {p?.message ?? "The coach isn't available right now. Try reloading in a moment."}
+            {/* 2026-12-10: the coach counts answers spoken out loud. "Do a first interview"
+                was said to students with several typed interviews behind them. */}
+            {none.needsAnswers && p
+              ? `The coach listens to answers you say out loud: ${p.spoken_answers ?? 0} of 3 so far. Typed answers don't count here. In your next interview or viva, press the mic and answer aloud. Nothing here counts against you.`
+              : p?.message ?? "The coach isn't available right now. Try reloading in a moment."}
           </EmptyState>
         )}
 
@@ -73,10 +84,11 @@ export function CoachHome() {
           </Card>
         )}
 
-        <Card title="Your habits" action={<Link to="/coach/progress" className="text-sm text-brand underline">Progress</Link>}>
-          <ul className="grid gap-2 sm:grid-cols-2">
+        <Card title="Your habits" action={<Link to="/coach/progress" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Progress</Link>}>
+          {/* Round 3: hairline rows in two columns, not seventeen boxes inside a card. */}
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
             {p?.states.map((s) => (
-              <li key={s.concept} className="flex items-center justify-between rounded-xl border border-line px-3 py-2 text-sm">
+              <li key={s.concept} className="flex items-center justify-between gap-3 border-b border-line py-2.5 text-sm">
                 <span className="text-ink">{CONCEPT_LABEL(s.concept)}</span>
                 <span className="text-ink-soft">
                   {STATE_WORDS[s.state]}{s.state !== "untested" ? ` · ${answersCount(s.evidence_count)}` : ""}
@@ -87,12 +99,19 @@ export function CoachHome() {
         </Card>
 
         <Card title="All drills">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          {/* Round 3: each drill is one row you can click, not a filled card inside a card. */}
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
             {drills.data?.map((d) => (
-              <li key={d.id} className="rounded-2xl border border-line bg-surface-raised p-3">
-                <p className="font-medium text-ink">{d.name} <span className="text-xs font-normal text-ink-soft">· {Math.round(d.time_limit_s / 60 * 10) / 10} min</span></p>
-                <p className="mt-1 text-sm text-ink-soft">{d.instruction}</p>
-                <Link to={`/coach/drill/${d.id}`} className="mt-2 inline-block text-sm text-brand underline">Start</Link>
+              <li key={d.id} className="border-b border-line">
+                <Link to={`/coach/drill/${d.id}`} className="group flex items-start gap-4 py-3.5">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium text-ink group-hover:text-brand">
+                      {d.name} <span className="text-xs font-normal text-ink-soft">· {Math.round(d.time_limit_s / 60 * 10) / 10} min</span>
+                    </span>
+                    <span className="mt-1 block text-sm text-ink-soft">{d.instruction}</span>
+                  </span>
+                  <span className="shrink-0 pt-0.5 text-sm font-medium text-brand">Start →</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -104,7 +123,7 @@ export function CoachHome() {
             checked={settings.data?.filler_coaching_off ?? false}
             onChange={(e) => save.mutate({ filler_coaching_off: e.target.checked })}
           />
-          Turn off filler and restart coaching
+          Don't coach me on filler words ("um", "like")
         </label>
       </div>
     </div>

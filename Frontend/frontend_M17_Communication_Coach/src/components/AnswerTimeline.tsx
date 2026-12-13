@@ -17,7 +17,7 @@ export function AnswerTimeline() {
     return (
       <div className="mx-auto max-w-3xl p-8">
         <ErrorNote message="That answer is not here, or it is not yours." />
-        <Link to="/coach" className="mt-4 inline-block text-brand underline">Back to your coach</Link>
+        <Link to="/coach" className="mt-4 inline-block font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     );
   }
@@ -56,7 +56,7 @@ export function AnswerTimeline() {
             </ul>
           </Card>
         )}
-        <Link to="/coach" className="inline-block text-brand underline">Back to your coach</Link>
+        <Link to="/coach" className="inline-block font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     </div>
   );
