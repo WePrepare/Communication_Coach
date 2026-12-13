@@ -61,13 +61,15 @@ Only you can do this: the built-in browser pane has no microphone.
   cap (12 empty replies, 5 cut off). Fixed in `llm.py` (cap 2000, tolerant parse).
 - [x] Third run 2026-12-13 (fixed `llm.py`, `--delay 3`): INCONCLUSIVE by 3 sets. No token-limit failures at all, but sets 88 to 100
   (13 in a row, after 87 clean calls) all got HTTP 429: the provider's quota ran out mid-run.
-- [ ] Finish the audit without paying for 100 calls again: once the provider's limit has reset, ask again for ONLY the failed sets
-  and merge them into the earlier record (it is never overwritten; the merged result is written beside it):
-  `.venv\Scripts\python scripts\measure_feedback.py --retry-failed feedback.json`  (add `--dry-run` first to see which sets).
-  The summary then says "merged run" and prints the 429 kind (per-minute or per-day). If it is per-day, wait for the reset or
-  use another key; the script no longer retries a wait longer than 90 s. Paste the merged summary into the TODO with the model id,
-  the date and the seed (17).
-- [ ] Read the soft hints and the cut lines in `feedback.json`; decide whether any rule needs widening.
+- [x] Fourth run 2026-12-13, **PASS** (`--retry-failed feedback.json --delay 3`: 13 calls, not 100; the earlier file is never
+  overwritten, the merged result is written beside it as `feedback.merged.json`). 11 of the 13 failed sets answered; sets 99 and 100
+  hit a per-day HTTP 429 again, so 2 of 100 sets are unmeasured (2%, under the 10% limit). Merged: 236 raw lines, the filter cut 3,
+  233 shown, **0 hard problems**, 7 soft hints. Recorded in the TODO's gates table, row 17.5.
+- [ ] Optional: fill the 2 missing sets once the provider's daily limit has reset:
+  `.venv\Scripts\python scripts\measure_feedback.py --retry-failed feedback.merged.json`  (add `--dry-run` first to see which sets).
+  If a 429 says "per-day", wait for the reset or use another key; the script no longer retries a wait longer than 90 s.
+- [ ] Read the 3 lines the filter cut in `feedback.merged.json` and decide whether any rule needs widening. (The 7 soft hints were
+  read: benign wording; "track your fluency" is about pace, not accent, so it stays a hint.)
 - Limits to state when you report it: synthetic values, one model on one day, temperature 0.3 as in production.
 
 ## 4. M06 and M20 suites with the patches
