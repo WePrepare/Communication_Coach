@@ -55,7 +55,7 @@ def test_one_student_cannot_read_another_and_nobody_is_not_let_in(client):
 
 def test_drill_catalogue_is_served(client):
     got = client.get("/v1/coach/drills", headers=student(RIYA)).json()
-    assert len(got) == 12 and {"pause_dont_fill", "re_answer"} <= {d["id"] for d in got}
+    assert len(got) == 19 and {"pause_dont_fill", "re_answer"} <= {d["id"] for d in got}
 
 
 def test_every_route_is_under_the_coach_noun_or_is_meta():

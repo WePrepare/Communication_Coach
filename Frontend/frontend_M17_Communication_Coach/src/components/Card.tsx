@@ -25,6 +25,10 @@ export function CommunicationCard() {
   }
   const c = card.data;
 
+  if (c.coaching_off) {
+    return <div className="mx-auto max-w-3xl p-8"><EmptyState title="Communication coaching is off" action={<Link to="/coach">Back to your coach</Link>}>{c.changes_note}</EmptyState></div>;
+  }
+
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-6 print:max-w-none print:px-0">
       <PageHeader
@@ -76,7 +80,9 @@ export function CommunicationCard() {
 
         <Card title="What shows up in your answers">
           {c.habits.seen.length === 0 && c.habits.steady.length === 0 ? (
-            <p className="text-ink-soft">Nothing is claimed until you have three spoken answers.</p>
+            <p className="text-ink-soft">
+              {c.baseline ? "No habit is showing up as steady yet." : "Nothing is claimed until you have three spoken answers."}
+            </p>
           ) : (
             <ul className="space-y-1 text-ink">
               {c.habits.seen.map((h) => <li key={h}>{CONCEPT_LABEL(h)}: showing up in your answers</li>)}

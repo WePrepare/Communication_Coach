@@ -11,12 +11,13 @@ export interface Measure {
 
 export interface Mark {
   lane: string;
-  kind: "word" | "pause" | "filler" | "hedge" | "restart" | "key_point";
+  kind: "word" | "pause" | "filler" | "filler_cluster" | "hedge" | "restart" | "repetition" | "key_point";
   start: number;
   end: number;
   surface: string;
   t_ms: number | null;
   label: string | null;
+  t_end_ms?: number | null;
 }
 
 export interface Timeline {
@@ -32,6 +33,13 @@ export interface Timeline {
   measures: Record<string, Measure>;
   missed_key_points: string[];
   audio: { available: boolean; reason: string };
+  duration_ms: number | null;
+  lead_time_ms: number | null;
+  best_content_moment_ms: number | null;
+  attention_risk_ms: number | null;
+  attention_note: string | null;
+  mic_note: string | null;
+  coaching_off: boolean;
   disposition: "coaching";
 }
 
@@ -43,6 +51,7 @@ export interface Drill {
   time_limit_s: number;
   measures_read: string[];
   prompt_source: string;
+  steps: string[];
 }
 
 export interface ConceptState {
@@ -68,6 +77,7 @@ export interface Profile {
   spoken_answers: number;
   message: string;
   articulation_signals: Record<string, number | null>;
+  coaching_off: boolean;
   disposition: "coaching";
 }
 
@@ -132,7 +142,9 @@ export interface Trend {
 }
 
 export interface Settings {
+  /** The fluency switch: fillers, restarts, pauses, pace and the wait before starting. */
   filler_coaching_off: boolean;
+  coaching_off: boolean;
 }
 
 export interface CardWindow {
@@ -161,6 +173,7 @@ export interface CardStage {
 export interface CommunicationCard {
   candidate_id: string;
   disposition: "coaching";
+  coaching_off: boolean;
   how_to_read: string;
   answers: { spoken: number; needed_for_baseline: number; needed_for_recheck: number };
   baseline: CardWindow | null;
@@ -173,4 +186,59 @@ export interface CommunicationCard {
   drills_done: number;
   drills_total: number;
   next_drill: { id: string; name: string; why: string } | null;
+}
+
+export interface CoachEvidence {
+  kind: "transcript_span";
+  turn_id: string;
+  source_module: string;
+  span: [number, number];
+  t_start_ms: number | null;
+  t_end_ms: number | null;
+  clip_uri: string | null;
+  /** The student's own words. */
+  caption: string;
+}
+
+export interface CoachingItem {
+  rank: "primary" | "secondary";
+  signal: string;
+  concept: string;
+  observation: string;
+  why_it_matters: string;
+  action: string;
+  evidence: CoachEvidence[];
+  drill_id: string;
+  estimated_minutes: number;
+  baseline_comparison: { usual: number; latest: number; measure: string } | null;
+  plateau: boolean;
+}
+
+export interface Coaching {
+  items: CoachingItem[];
+  message: string;
+  english_is_not_the_issue: boolean;
+  coaching_off: boolean;
+}
+
+export interface Moments {
+  moments: { turn_id: string; caption: string; t_start_ms: number; fillers: number }[];
+  audio: { available: boolean; reason: string };
+}
+
+export interface StarRebuild {
+  story: boolean;
+  message?: string;
+  segments: { start: number; end: number; text: string; part: string | null }[];
+  components?: Record<string, string | null> | null;
+  missing?: string[];
+  prompts?: Record<string, string>;
+  verified?: boolean;
+  your_result: string | null;
+  original_text: string;
+}
+
+export interface Phrase {
+  move: string;
+  say: string;
 }

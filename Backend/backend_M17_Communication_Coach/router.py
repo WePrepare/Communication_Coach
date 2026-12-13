@@ -5,7 +5,13 @@ routes one origin by the first segment after /v1, and ``coach`` collides with no
     GET  /v1/coach/turns/{turn_id}/timeline                words, delivery, key points    (the answer's owner)
     GET  /v1/coach/candidates/{id}/profile                 state per concept + the focus
     GET  /v1/coach/candidates/{id}/trend?measure=          one measure over time, version-scoped
-    GET/PUT /v1/coach/candidates/{id}/settings             per-student switch (no reason stored)
+    GET/PUT /v1/coach/candidates/{id}/settings             per-student switches, the student only (no reason stored)
+    GET  /v1/coach/candidates/{id}/coaching?session_id=    1 primary + at most 2 secondary items, with evidence
+    GET  /v1/coach/candidates/{id}/moments                 the busiest filler moments ("hear yourself")
+    GET  /v1/coach/candidates/{id}/drills                  the catalogue as offered to this student
+    GET  /v1/coach/turns/{turn_id}/star-rebuild            their story reordered; POST .../result fills the blank
+    POST /v1/coach/turns/{turn_id}/dispute-fillers         "that count is wrong"
+    GET  /v1/coach/phrases                                 ways to buy thinking time
     GET  /v1/coach/drills                                  the catalogue
     POST /v1/coach/sessions                                start a drill (candidate in the body)
     POST /v1/coach/sessions/{session_id}/attempts          submit an attempt -> timeline + comparison + feedback
@@ -28,7 +34,7 @@ from sqlmodel import Session
 from . import coach, db
 from .access import enforce_access, turns_named, visible
 from .card import stage_of
-from .drills import CATALOGUE
+from .drills import CATALOGUE, FLUENCY_DRILLS, RECOVERY_PHRASES
 from .tables import M17DrillSession
 from .upstreams import Reader, get_reader
 
@@ -51,6 +57,7 @@ class AnswerIn(BaseModel):
     cut_off: bool = False
     non_english_spans: list[list[int]] | None = None
     m13_evidence: dict[str, Any] | None = None
+    session_id: str | None = Field(default=None, max_length=200, description="the interview or viva it came from")
     floor: FloorIn | None = None
 
 
@@ -86,7 +93,27 @@ class PrescriptionIn(BaseModel):
 
 
 class SettingsIn(BaseModel):
-    filler_coaching_off: bool
+    filler_coaching_off: bool | None = None
+    coaching_off: bool | None = None
+
+
+class StarResultIn(BaseModel):
+    text: str = Field(min_length=1, max_length=600)
+
+
+def _own(principal: Principal | None, candidate_id: str) -> None:
+    """The student alone. Their switches are never visible to staff (plan §6.5), and only they may dispute or add."""
+    if principal is None or not principal.is_self(candidate_id):
+        raise HTTPException(status_code=403, detail="Only the student themself can do this.")
+
+
+def _one_turn(session: Session, turn_id: str, source_module: str | None, principal: Principal | None):
+    rows = visible(turns_named(session, turn_id, source_module), principal)      # never another student's twin id
+    if not rows:
+        raise HTTPException(status_code=404, detail="No stored answer with that id.")
+    if len(rows) > 1:
+        raise HTTPException(status_code=409, detail="Several modules sent that id; add ?source_module=.")
+    return rows[0]
 
 
 @router.post("/turns", dependencies=[Depends(require_service)], status_code=201)
@@ -105,12 +132,54 @@ def ingest_turn(body: TurnIn, session: SessionDep, reader: ReaderDep) -> dict[st
 def timeline(turn_id: str, session: SessionDep, reader: ReaderDep,
              source_module: str | None = Query(default=None),
              principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
-    rows = visible(turns_named(session, turn_id, source_module), principal)      # never another student's twin id
-    if not rows:
-        raise HTTPException(status_code=404, detail="No stored answer with that id.")
-    if len(rows) > 1:
-        raise HTTPException(status_code=409, detail="Several modules sent that id; add ?source_module=.")
-    return coach.timeline_view(session, reader, rows[0])
+    return coach.timeline_view(session, reader, _one_turn(session, turn_id, source_module, principal))
+
+
+@router.get("/turns/{turn_id}/star-rebuild")
+def star_rebuild(turn_id: str, session: SessionDep, source_module: str | None = Query(default=None),
+                 principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    return coach.star_view(session, _one_turn(session, turn_id, source_module, principal))
+
+
+@router.post("/turns/{turn_id}/star-rebuild/result")
+def star_result(turn_id: str, body: StarResultIn, session: SessionDep, source_module: str | None = Query(default=None),
+                principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    row = _one_turn(session, turn_id, source_module, principal)
+    _own(principal, row.candidate_id)
+    return coach.set_star_result(session, row, body.text.strip())
+
+
+@router.post("/turns/{turn_id}/dispute-fillers")
+def dispute(turn_id: str, session: SessionDep, reader: ReaderDep, source_module: str | None = Query(default=None),
+            principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    row = _one_turn(session, turn_id, source_module, principal)
+    _own(principal, row.candidate_id)
+    return coach.dispute_fillers(session, reader, row)
+
+
+@router.get("/candidates/{candidate_id}/coaching")
+def coaching(candidate_id: str, session: SessionDep, session_id: str | None = Query(default=None)) -> dict[str, Any]:
+    return coach.coaching_view(session, candidate_id, session_id)
+
+
+@router.get("/candidates/{candidate_id}/moments")
+def moments(candidate_id: str, session: SessionDep) -> dict[str, Any]:
+    return coach.moments_view(session, candidate_id)
+
+
+@router.get("/candidates/{candidate_id}/drills")
+def my_drills(candidate_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    """The catalogue as offered to this student."""
+    if coach.opted_out(session, candidate_id):
+        return []
+    quiet = coach.fluency_off(session, candidate_id)
+    return [{**coach.drill_view(d.id, quiet), "stage": stage_of(d.id)} for d in CATALOGUE
+            if not (quiet and d.id in FLUENCY_DRILLS)]
+
+
+@router.get("/phrases")
+def phrases() -> list[dict[str, str]]:
+    return [{"move": a, "say": b} for a, b in RECOVERY_PHRASES]
 
 
 @router.get("/candidates/{candidate_id}/profile")
@@ -128,17 +197,24 @@ def card(candidate_id: str, session: SessionDep) -> dict[str, Any]:
 def trend(candidate_id: str, session: SessionDep, measure: str = Query(...)) -> dict[str, Any]:
     if measure not in coach.LABEL:
         raise HTTPException(status_code=404, detail=f"No such measure. Try one of: {', '.join(sorted(coach.LABEL))}.")
-    return coach.trend_view(session, candidate_id, measure)
+    got = coach.trend_view(session, candidate_id, measure)
+    if got is None:
+        raise HTTPException(status_code=404, detail="No such measure.")
+    return got
 
 
 @router.get("/candidates/{candidate_id}/settings")
-def get_settings(candidate_id: str, session: SessionDep) -> dict[str, Any]:
+def get_settings(candidate_id: str, session: SessionDep,
+                 principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    _own(principal, candidate_id)
     return coach.get_settings(session, candidate_id)
 
 
 @router.put("/candidates/{candidate_id}/settings")
-def put_settings(candidate_id: str, body: SettingsIn, session: SessionDep) -> dict[str, Any]:
-    return coach.set_settings(session, candidate_id, body.filler_coaching_off)
+def put_settings(candidate_id: str, body: SettingsIn, session: SessionDep,
+                 principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    _own(principal, candidate_id)
+    return coach.set_settings(session, candidate_id, body.filler_coaching_off, body.coaching_off)
 
 
 @router.get("/drills")
@@ -156,7 +232,7 @@ def start_session(body: SessionIn, session: SessionDep,
         raise HTTPException(status_code=404, detail="No such drill.") from None
     except coach.NotAllowed as exc:
         raise HTTPException(status_code=424, detail=str(exc)) from None
-    return coach.session_view(s)
+    return coach.session_view(s, coach.fluency_off(session, body.candidate_id))
 
 
 @router.post("/sessions/{session_id}/attempts", status_code=201)

@@ -146,9 +146,9 @@ def test_ec_17_8_switch_turns_off_filler_coaching_and_stores_no_reason(client):
     assert before["measures"]["fillers_per_100w"]["value"] is not None
     got = client.put("/v1/coach/candidates/switch-kid/settings", json={"filler_coaching_off": True},
                      headers=student("switch-kid")).json()
-    assert got == {"filler_coaching_off": True}                                    # nothing else, in particular no reason
+    assert got == {"filler_coaching_off": True, "coaching_off": False}             # nothing else, in particular no reason
     after = client.get("/v1/coach/turns/t-sw/timeline", headers=student("switch-kid")).json()
-    assert after["measures"]["fillers_per_100w"]["value"] is None and after["measures"]["restarts"]["value"] is None
+    assert "fillers_per_100w" not in after["measures"] and "restarts" not in after["measures"]
     assert not any(m["kind"] in ("filler", "restart") for m in after["lanes"]["delivery"])
 
 

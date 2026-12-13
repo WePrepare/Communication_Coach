@@ -161,6 +161,26 @@ def asks_closing_question(text: str) -> list[sp.Span]:
     return []
 
 
+_SIGNPOST = _alt("i'll give you", "i will give you", "i'll explain", "i will explain", "two things", "three things",
+                 "two parts", "three parts", "two ways", "three ways", "first the", "i'll start with", "i will start with",
+                 "let me cover", "i'll cover")
+_RESULT_WORDS = _alt("as a result", "which led to", "that led to", "this led to", "which reduced", "which improved",
+                     "ended up", "in the end", "the result was", "the outcome was", "we shipped", "we launched",
+                     "we finished", "i finished", "i shipped", "eventually")
+
+
+def signposts(text: str) -> list[sp.Span]:
+    """Said what was coming, in the first two sentences."""
+    first = sp.sentence_spans(text)[:2]
+    return [s for s in _spans(text, _SIGNPOST, "signpost") if any(a.start <= s.start < a.end for a in first)]
+
+
+def states_result(text: str) -> list[sp.Span]:
+    """Said how it turned out."""
+    return sorted(_spans(text, _RESULT_WORDS, "result") + [s for s in quantifies_impact(text)],
+                  key=lambda s: (s.start, s.end))
+
+
 #: measure name -> detector. Every one is a presence flag over the answer's own words.
 PRESENCE = {
     "thinks_aloud": thinks_aloud,
@@ -173,6 +193,8 @@ PRESENCE = {
     "acknowledges_feedback": acknowledges_feedback,
     "asks_closing_question": asks_closing_question,
     "tells_project_story": tells_project_story,
+    "signposts": signposts,
+    "states_result": states_result,
 }
 
 #: concept -> the presence measure that shows it, read from the transcript. ``handling_interruptions`` has no honest

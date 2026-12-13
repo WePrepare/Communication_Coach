@@ -7,13 +7,17 @@ import { api } from "@ai/core";
 import type {
   AttemptBody,
   AttemptResult,
+  Coaching,
   CommunicationCard,
   Drill,
+  Moments,
+  Phrase,
   Prescription,
   Prescriptions,
   Profile,
   Session,
   Settings,
+  StarRebuild,
   Timeline,
   Trend,
 } from "./types";
@@ -22,7 +26,11 @@ const C = "/v1/coach";
 
 export const m17Keys = {
   profile: (cid: string) => ["m17", "profile", cid] as const,
-  drills: ["m17", "drills"] as const,
+  drills: (cid: string) => ["m17", "drills", cid] as const,
+  coaching: (cid: string) => ["m17", "coaching", cid] as const,
+  moments: (cid: string) => ["m17", "moments", cid] as const,
+  star: (turnId: string) => ["m17", "star", turnId] as const,
+  phrases: ["m17", "phrases"] as const,
   timeline: (turnId: string) => ["m17", "timeline", turnId] as const,
   trend: (cid: string, measure: string) => ["m17", "trend", cid, measure] as const,
   prescriptions: (cid: string) => ["m17", "prescriptions", cid] as const,
@@ -38,8 +46,58 @@ export function useProfile(cid: string | null) {
   });
 }
 
-export function useDrills() {
-  return useQuery({ queryKey: m17Keys.drills, queryFn: () => api.get<Drill[]>(`${C}/drills`), staleTime: Infinity });
+/** The catalogue as offered to this student: their switches take drills out of it. */
+export function useDrills(cid: string | null) {
+  return useQuery({
+    queryKey: m17Keys.drills(cid ?? ""),
+    queryFn: () => api.get<Drill[]>(`${C}/candidates/${cid}/drills`),
+    enabled: !!cid,
+  });
+}
+
+export function useCoaching(cid: string | null) {
+  return useQuery({
+    queryKey: m17Keys.coaching(cid ?? ""),
+    queryFn: () => api.get<Coaching>(`${C}/candidates/${cid}/coaching`),
+    enabled: !!cid,
+  });
+}
+
+export function useMoments(cid: string | null) {
+  return useQuery({
+    queryKey: m17Keys.moments(cid ?? ""),
+    queryFn: () => api.get<Moments>(`${C}/candidates/${cid}/moments`),
+    enabled: !!cid,
+  });
+}
+
+export function usePhrases(enabled: boolean) {
+  return useQuery({ queryKey: m17Keys.phrases, queryFn: () => api.get<Phrase[]>(`${C}/phrases`), enabled, staleTime: Infinity });
+}
+
+export function useStar(turnId: string | undefined) {
+  return useQuery({
+    queryKey: m17Keys.star(turnId ?? ""),
+    queryFn: () => api.get<StarRebuild>(`${C}/turns/${encodeURIComponent(turnId ?? "")}/star-rebuild`),
+    enabled: !!turnId,
+    retry: false,
+  });
+}
+
+export function useSaveResult(turnId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (text: string) => api.post<StarRebuild>(`${C}/turns/${encodeURIComponent(turnId)}/star-rebuild/result`, { text }),
+    onSuccess: (data) => qc.setQueryData(m17Keys.star(turnId), data),
+  });
+}
+
+export function useDispute(turnId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post<Timeline>(`${C}/turns/${encodeURIComponent(turnId)}/dispute-fillers`, {}),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["m17"] }),
+  });
 }
 
 export function useTimeline(turnId: string | undefined) {
@@ -54,6 +112,7 @@ export function useTimeline(turnId: string | undefined) {
 export function useTrend(cid: string | null, measure: string) {
   return useQuery({
     queryKey: m17Keys.trend(cid ?? "", measure),
+    retry: false,
     queryFn: () => api.get<Trend>(`${C}/candidates/${cid}/trend?measure=${encodeURIComponent(measure)}`),
     enabled: !!cid,
   });
@@ -86,7 +145,7 @@ export function useSettings(cid: string | null) {
 export function useSaveSettings(cid: string | null) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: Settings) => api.put<Settings>(`${C}/candidates/${cid}/settings`, body),
+    mutationFn: (body: Partial<Settings>) => api.put<Settings>(`${C}/candidates/${cid}/settings`, body),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["m17"] }),
   });
 }

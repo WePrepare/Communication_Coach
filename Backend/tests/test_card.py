@@ -16,7 +16,7 @@ UMMY = ("Um, a hash map, um, hashes the key, you know, to a bucket, and, um, loo
 LONG_CLEAN = CLEAN + " A tree keeps keys in order and a hash map does not keep any order at all." * 8
 
 
-def words(text, ms=400, start=2000):
+def words(text, ms=450, start=2000):   # 450: CLEAN lasts over the 8 s an answer needs to count
     t, out = start, []
     for m in re.finditer(r"[A-Za-z']+", text):
         out.append({"word": m.group(), "start_ms": t, "end_ms": t + ms})
@@ -69,7 +69,7 @@ def test_a_new_student_gets_an_honest_card_with_the_whole_path_and_a_first_drill
     assert "baseline appears after 3 spoken answers; you have 0" in c["changes_note"]
     assert c["answers"] == {"spoken": 0, "needed_for_baseline": 3, "needed_for_recheck": 6}
     assert [s["stage"] for s in c["path"]] == ["foundation", "intermediate", "advanced"]
-    assert c["drills_done"] == 0 and c["drills_total"] == len(CATALOGUE) == 12
+    assert c["drills_done"] == 0 and c["drills_total"] == len(CATALOGUE) == 19
     assert c["next_drill"]["id"] == "answer_first" and c["focus"] is None
     assert c["disposition"] == "coaching"
 

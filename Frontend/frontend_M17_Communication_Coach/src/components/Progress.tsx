@@ -31,6 +31,7 @@ function TrendCard({ cid, measure }: { cid: string; measure: string }) {
   const segs = q.data?.segments ?? [];
   const have = segs.filter((s) => s.values.length);
   const last = have.at(-1)?.values;
+  if (q.isError) return null;                  // not a measure this student is shown
   return (
     <li className="rounded-xl border border-line p-4">
       <p className="text-sm font-medium text-ink">{LABEL[measure]}</p>
