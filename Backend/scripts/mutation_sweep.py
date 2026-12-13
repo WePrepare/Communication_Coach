@@ -1,7 +1,10 @@
 """Step 13: break each guarding line on purpose and confirm a test FAILS. Always restores the file.
 
-    .venv/bin/python scripts/mutation_sweep.py          # prints KILLED / SURVIVED per mutant
-A SURVIVED line means a rule or gate whose guard no test notices: fix the test, not this list.
+    .venv/bin/python scripts/mutation_sweep.py              # Linux / macOS
+    .venv\\Scripts\\python scripts\\mutation_sweep.py          # Windows
+prints KILLED / SURVIVED per mutant. A SURVIVED line means a rule or gate whose guard no test
+notices: fix the test, not this list. Each file is restored byte for byte (line endings included),
+even if the sweep is interrupted. Run it on a clean tree and touch nothing in Backend/ while it runs.
 """
 from __future__ import annotations
 
@@ -11,7 +14,18 @@ from pathlib import Path
 
 B = Path(__file__).resolve().parents[1]
 P = B / "backend_M17_Communication_Coach"
-PY = str(B / ".venv/bin/python")
+
+
+def _venv_python() -> str:
+    """The project venv's interpreter on either platform; the running one if there is no venv."""
+    for rel in (".venv/Scripts/python.exe", ".venv/bin/python"):
+        candidate = B / rel
+        if candidate.exists():
+            return str(candidate)
+    return sys.executable
+
+
+PY = _venv_python()
 
 # (rule/gate, file, exact old text, replacement)
 MUTANTS = [
@@ -78,7 +92,10 @@ MUTANTS = [
 
 
 def run_tests() -> str:
-    r = subprocess.run([PY, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"], cwd=B, capture_output=True, text=True)
+    r = subprocess.run(
+        [PY, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"],
+        cwd=B, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
     return "SURVIVED" if r.returncode == 0 else "KILLED"
 
 
@@ -89,16 +106,22 @@ def main() -> int:
     survived = []
     for label, rel, old, new in MUTANTS:
         path = (P / rel).resolve()
-        original = path.read_text(encoding="utf-8")
-        if original.count(old) != 1:
-            print(f"BAD MUTANT (pattern matches {original.count(old)}x): {label}")
+        raw = path.read_bytes()                       # restored from these exact bytes
+        text = raw.decode("utf-8")
+        crlf = "\r\n" in text                         # patterns are written with \n
+        text = text.replace("\r\n", "\n")
+        if text.count(old) != 1:
+            print(f"BAD MUTANT (pattern matches {text.count(old)}x): {label}")
             survived.append(label)
             continue
-        path.write_text(original.replace(old, new), encoding="utf-8")
+        mutated = text.replace(old, new)
+        if crlf:
+            mutated = mutated.replace("\n", "\r\n")
+        path.write_bytes(mutated.encode("utf-8"))
         try:
             verdict = run_tests()
         finally:
-            path.write_text(original, encoding="utf-8")
+            path.write_bytes(raw)
         print(f"{verdict:9} {label}")
         if verdict == "SURVIVED":
             survived.append(label)

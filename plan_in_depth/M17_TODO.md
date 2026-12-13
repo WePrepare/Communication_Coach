@@ -12,11 +12,11 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 | Backend tests | **144 pass, 3 skipped**, 21 of them `@pytest.mark.gate`; ruff clean (counted 2026-11-14 against a local Platform_Core 0.43.0; the earlier 97 was not reproduced: 94 + 3 skipped before this change). 2026-12-07 on Windows: **179 pass**, 27 gate, with M11's filler probe present (the AC-17.6 tests had errored there: its UTF-8 files were read as cp1252) |
 | Shared counters (`_proposed_core`) | **38 pass**, incl. differential vs the ORIGINAL M06/M20 code on 1,500+ random texts each |
 | Frontend | typecheck clean, **8 tests pass**, `vite build` OK |
-| Mutation sweep (`scripts/mutation_sweep.py`) | **38 of 38** guarding lines, when broken, make a test fail (+4 frontend mutants killed) |
+| Mutation sweep (`scripts/mutation_sweep.py`) | **59 of 59** guarding lines, when broken, make a test fail (counted 2026-12-13 on Windows, after the merge of `feat/m17-spec`; the earlier 38 predate the spec branch). The frontend's 4 mutants were not re-run |
 | Live wiring | real backend + real Vite dev server: ingest → profile focus → timeline → re-answer comparison all work through `:5217`'s proxy |
 | Patches | M06 and M20 patches `patch --dry-run` clean, compile, and the M20 sender was run against a live M17 (answer landed, timeline built) |
 
-Counted 2026-12-13 on Windows, on `feat/m17-spec` + `dec-10-ui` merged into `main` (PR #8): backend **217 pass, 3 skipped**, ruff clean; frontend typecheck clean, **25 tests pass**, `vite build` OK. Not re-run on that date: the mutation sweep (it looks for `.venv/bin/python`, so it does not start on Windows as written), a browser, a real microphone, the real M11/M13.
+Counted 2026-12-13 on Windows, on `feat/m17-spec` + `dec-10-ui` merged into `main` (PR #8): backend **217 pass, 3 skipped** (228 pass after the AC-17.5 script's 11 tests were added), ruff clean; frontend typecheck clean, **25 tests pass**, `vite build` OK. Not run on that date: a browser, a real microphone, the real M11/M13. The mutation sweep was run later the same day (row above). Next: [`M17_LIVE_RUN_CHECKLIST.md`](M17_LIVE_RUN_CHECKLIST.md).
 
 ## The plan on `todo` (found and built 2026-12-10)
 The original M17 spec is on this repo's `todo` branch. The build guide was written without it. Its §-numbers and
@@ -70,7 +70,7 @@ timeline, STAR rebuild drill (typed), progress, card, both switches.
 
 Counted that day: backend 178 pass, 3 skipped (27 gate), ruff clean; frontend typecheck, 19 tests, build; mutation sweep 40 of 40 (36 in the full run, the 4 changed ones run on their own). Seen in a browser with the real backend, a **stand-in M11 and a synthetic microphone**: recording continued through a 5 s silence and the result screen rendered. **Still not tried with a real microphone or the real M11.**
 M06 followed up the same day: its sender now carries the wait and word timings (WePrepare/Mock_Interview_Engine#20, merged as #21).
-`scripts/mutation_sweep.py` looks for `.venv/bin/python`, so it does not start on Windows as written.
+`scripts/mutation_sweep.py` now runs on Windows too (2026-12-13): it finds `.venv/Scripts/python.exe`, and restores each file byte for byte, line endings included.
 
 ## Steps (guide §E)
 | # | Step | State |
@@ -97,7 +97,7 @@ M06 followed up the same day: its sender now carries the wait and word timings (
 | 17.2 no typed pace/pause/filler | **pass** (schema + payload; stored nulls, not zeros) |
 | 17.3 strangers refused | **pass** (`assert_refuses_strangers` + `assert_service_only`; also body-scoped, turn-id and session-id owners) |
 | 17.4 M04 only `communication` | **pass for the builder** (never sent) |
-| 17.5 feedback lines | filter-level pass on 120 fixed lines; **the real AC (100 MODEL lines) not run** — no model key here |
+| 17.5 feedback lines | filter-level pass on 120 fixed lines. **The real AC (100 MODEL lines) is not run yet**: `scripts/measure_feedback.py` is written and tested with fake models (11 tests; the audit was shown to catch a broken filter), but it has never been run against a real model because that needs a key in the owner's environment. See `M17_LIVE_RUN_CHECKLIST.md` §3 |
 | 17.6 filler accuracy | **measured**: on M11's annotated probe (`Voice_Engine/research/fillers`, 97 true fillers, M11's production prompt) precision **0.985** (65/66), recall **0.670** (65/97 = Whisper's ceiling, M11's own "two in three"); **0 invented** on 20 clean clips; M17's um/uh count equals M11's on all 200 clips. Limits: one American speaker, count-level match, only um/uh (the corpus annotates filled pauses only) |
 | 17.7 pace vs hand count | **not measurable**: no clips with hand counts or durations. Pace = words / duration, unit-tested |
 | 17.8 / 17.9 | pilot metrics; need real students |
