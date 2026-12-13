@@ -55,7 +55,9 @@ Only you can do this: the built-in browser pane has no microphone.
   **Gate:** zero HARD problems among shown lines (accent word, no citation, a number the facts lack).
   The SOFT hints it lists ("sounds", "twice", "%") do not fail the gate: read them.
   Exit code 0 PASS · 1 FAIL · 2 no model configured · 3 INCONCLUSIVE (under 100 lines, or over 10% of calls failed).
-- [ ] Run it with your key set; paste the summary into the TODO with the model id, the date and the seed (17).
+- [x] First run 2026-12-13: INCONCLUSIVE (18% of calls failed; see the TODO's AC-17.5 row). Run again with `--delay 2` to stay under
+  the rate limit; the summary now names what each failed reply looked like (code fence, cut off at the token limit, prose...).
+- [ ] A run that finishes with under 10% failed calls, summary pasted into the TODO with the model id, the date and the seed (17).
 - [ ] Read the soft hints and the cut lines in `feedback.json`; decide whether any rule needs widening.
 - Limits to state when you report it: synthetic values, one model on one day, temperature 0.3 as in production.
 
