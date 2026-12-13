@@ -96,6 +96,19 @@ MUTANTS = [
     ("AC-17.4 communication concepts only", "observations.py", "if st.concept not in COMMUNICATION_CONCEPTS:", "if False:"),
     ("AC-17.4 consent first", "observations.py", "if not practice_consent:", "if False:"),
     ("AC-17.4 untested never reported", "observations.py", 'if st.state == "untested":', "if False:"),
+    # the audit script (AC-17.5 evidence): a run that cannot survive a rate limit proves nothing about the model
+    ("audit: Retry-After is waited", "../scripts/measure_feedback.py",
+     "sleep(max(asked, 1.0) if asked is not None else 2.0 * (attempt + 1))", "sleep(2.0 * (attempt + 1))"),
+    ("audit: a quota-sized wait is not retried", "../scripts/measure_feedback.py",
+     "if asked is not None and asked > MAX_RETRY_WAIT:", "if False:"),
+    ("audit: a 429's message is never kept", "../scripts/measure_feedback.py",
+     '"limit": _limit_kind(body) if code == 429 else None}', '"limit": body if code == 429 else None}'),
+    ("audit: only failed sets are asked again", "../scripts/measure_feedback.py",
+     'if r["error"] is None:', "if False:"),
+    ("audit: records from two models are not merged", "../scripts/measure_feedback.py",
+     "if model and before not in (None, model):", "if False:"),
+    ("audit: the earlier record is never overwritten", "../scripts/measure_feedback.py",
+     'out = out or str(Path(args.retry_failed).with_suffix(".merged.json"))', "out = out or args.retry_failed"),
 ]
 
 
