@@ -63,10 +63,29 @@ def test_a_line_that_cites_nothing_is_a_hard_problem_when_shown():
 
 
 def test_soft_hints_are_listed_but_never_fail_the_gate():
-    rep = mfb.run(mfb.fact_sets(), lambda facts: [f"You spoke twice as fast as before [{facts[0].id}]"] * 2,
+    rep = mfb.run(mfb.fact_sets(), lambda facts: [f"Your voice stayed steady through the answer [{facts[0].id}]"] * 2,
                   sleep=_no_sleep)
     assert rep["verdict"] == "PASS" and rep["hard_problems_shown"] == []
-    assert any("twice" in h["hint"] for h in rep["soft_hints_shown"])
+    assert any("voice" in h["hint"] for h in rep["soft_hints_shown"])
+
+
+def test_numbers_written_as_words_and_ratios_are_hard_problems_when_shown():
+    """The first real run found lines like "one fewer than before" passing a digits-only filter. The audit reads words."""
+    facts = [mfb.fb.make_fact(1, "Pauses over 1.5 seconds: 6 (was 7)")]
+    hard = mfb.hard_problems
+    assert hard("You reduced long pauses to six, one fewer than before. [1]", facts) == ["number its facts lack"]
+    assert hard("You cut your pauses by three. [1]", facts) == ["number its facts lack"]
+    assert hard("Your pauses more than halved. [1]", facts) == ["ratio or share its facts lack"]
+    assert hard("Your pauses fell sixty percent. [1]", facts) == ["number its facts lack", "ratio or share its facts lack"]
+    # ...and what is on the facts, or only a pronoun, is not a problem
+    assert hard("You had six long pauses, down from seven. [1]", facts) == []
+    assert hard("That was a clearer answer than a brief one. [1]", facts) == []
+
+
+def test_a_filter_that_misses_spelled_numbers_is_caught():
+    rep = mfb.run(mfb.fact_sets(), lambda facts: [f"You cut that by three, which is clearer [{facts[0].id}]"],
+                  check=lambda _line, _facts: None, sleep=_no_sleep)
+    assert rep["verdict"] == "FAIL"
 
 
 def test_failed_calls_make_the_run_inconclusive_not_a_pass():
