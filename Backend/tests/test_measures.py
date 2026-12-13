@@ -74,8 +74,8 @@ def test_ec_17_6_cut_off_not_marked_unfinished():
 
 def test_ec_17_8_filler_switch_off_stores_no_reason():
     m = compute_measures(make_turn(ANSWER, filler_coaching_off=True))
-    assert m["fillers_per_100w"].value is None and m["restarts"].value is None
-    assert "stutter" not in (m["fillers_per_100w"].note or "").lower()
+    assert not {"fillers_per_100w", "restarts"} & set(m)                       # removed, not explained
+    assert "switched off" not in " ".join(x.note or "" for x in m.values()).lower()
 
 
 def test_ramble_flag_on_run_on_sentence():

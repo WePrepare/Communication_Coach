@@ -3,7 +3,8 @@
 Where a student who knows the answer learns to say it. It lays each spoken answer on a timeline (words, pauses, fillers,
 key points), finds the one habit that costs the student most, and gives short spoken drills for it. Everything it reports
 is **counted in code** from the student's own transcript and timing; a model only phrases feedback, and only from numbered
-facts. Nothing it produces is a score. Spec and rules: [`CLAUDE.md`](CLAUDE.md). Status and open decisions:
+facts. Nothing it produces is a score. It coaches one thing first and at most two more, each quoting the student,
+and rebuilds a rambling story in their own words (the plan is on the `todo` branch). Spec and rules: [`CLAUDE.md`](CLAUDE.md). Status and open decisions:
 [`plan_in_depth/M17_TODO.md`](plan_in_depth/M17_TODO.md).
 
 Runs **on its own** (every other module is optional): API `:8117`, web `:5217`, route noun `coach` → `/v1/coach/...`.

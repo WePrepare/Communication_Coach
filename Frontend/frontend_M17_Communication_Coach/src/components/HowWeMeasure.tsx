@@ -21,6 +21,8 @@ export function HowWeMeasure() {
             <li>How long you waited before you started, how fast you spoke, and where you paused for over a second and a half.</li>
             <li>Filler words and hedges per 100 words, restarts, and run-on sentences.</li>
             <li>Whether you opened with the answer, gave reasons, and rambled.</li>
+            <li>Whether a story you told says how it turned out, and how often you say "I" against "we".</li>
+            <li>Where an answer goes over what you already said. The line for "most panels start to disengage" is general interview guidance, not a measurement of your panel.</li>
             <li>Habits that show up: thinking aloud, naming a trade-off, saying "I don't know, but...", a number in the result, asking a question.</li>
           </ul>
           <p className="mt-3 text-sm text-ink-soft">
@@ -61,9 +63,9 @@ export function HowWeMeasure() {
         </Card>
 
         <p className="text-sm text-ink-soft">
-          <Link to="/coach/card" className="text-brand underline">Your card</Link>
+          <Link to="/coach/card" className="font-medium text-brand underline-offset-4 hover:underline">Your card</Link>
           {" · "}
-          <Link to="/coach" className="text-brand underline">Back to your coach</Link>
+          <Link to="/coach" className="font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
         </p>
       </div>
     </div>

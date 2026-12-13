@@ -9,6 +9,7 @@ const WORDS: Record<string, string> = {
   filler: "filler (um, uh, you know…)",
   hedge: "hedge (I think, maybe…)",
   restart: "restart or repeat",
+  repetition: "going over what you already said",
   key_point: "key point you landed",
   pause: "pause over 1.5 s",
 };
@@ -20,7 +21,7 @@ interface Piece {
 }
 
 export function pieces(text: string, marks: Mark[]): Piece[] {
-  const styled = marks.filter((m) => m.kind !== "word" && m.kind !== "pause");
+  const styled = marks.filter((m) => m.kind !== "word" && m.kind !== "pause" && m.kind !== "filler_cluster");
   const pauses = new Set(marks.filter((m) => m.kind === "pause").map((m) => m.start));
   const cuts = new Set<number>([0, text.length]);
   for (const m of styled) {
@@ -62,7 +63,7 @@ export function Transcript({ text, marks }: { text: string; marks: Mark[] }) {
         ))}
       </p>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft" aria-label="What the marks mean">
-        {(["filler", "hedge", "restart", "key_point", "pause"] as const)
+        {(["filler", "hedge", "restart", "repetition", "key_point", "pause"] as const)
           .filter((k) => present.has(k))
           .map((k) => (
             <li key={k} className="flex items-center gap-1.5">

@@ -17,7 +17,7 @@ UMMY = ("A hash map hashes the key. Um, um, then it goes to a bucket, you know, 
         "lookup is constant, um, on average, you know, because buckets stay small.")
 
 
-def words(text, ms=400, start=2000):
+def words(text, ms=450, start=2000):   # 450: CLEAN lasts over the 8 s an answer needs to count
     import re
     t, out = start, []
     for m in re.finditer(r"[A-Za-z']+", text):

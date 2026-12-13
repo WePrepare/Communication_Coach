@@ -17,7 +17,8 @@ from typing import Any
 from sqlmodel import Session, col, select
 
 from .compare import compare
-from .drills import BY_ID, CATALOGUE
+from .drills import BY_ID, CATALOGUE, FLUENCY_DRILLS
+from .leverage import MIN_MS
 from .models import DISPOSITION, Measure
 from .tables import M17Attempt, M17DrillSession, M17Turn
 
@@ -35,11 +36,13 @@ UNITS = {"time_to_first_word_ms": "ms", "pace_wpm": "wpm", "fillers_per_100w": "
 #: drill can be started at any time.
 STAGES = (
     ("foundation", "Foundation", "The basics of saying it clearly: answer first, keep it short, leave silent beats, buy "
-     "thinking time.", ("answer_first", "sixty_seconds", "pause_dont_fill", "buy_thinking_time")),
+     "thinking time.", ("answer_first", "sixty_seconds", "pause_dont_fill", "buy_thinking_time", "hear_yourself",
+                         "three_sentences", "signpost")),
     ("intermediate", "Building", "Thinking out loud, weighing options, asking before answering, saying you do not know "
-     "and what you would do.", ("clarify_first", "think_aloud", "trade_off", "i_dont_know_but", "re_answer")),
+     "and what you would do.", ("clarify_first", "think_aloud", "trade_off", "i_dont_know_but", "re_answer", "star_rebuild",
+                              "i_not_we", "explain_simply")),
     ("advanced", "Under pressure", "Telling a project story with numbers, holding your thread when cut in on, and "
-     "answering against a clock.", ("tell_the_project", "hold_the_floor", "under_the_clock")),
+     "answering against a clock.", ("tell_the_project", "hold_the_floor", "under_the_clock", "emphasis")),
 )
 STAGE_OF = {d: key for key, _, _, ds in STAGES for d in ds}
 
@@ -55,10 +58,15 @@ def _real_answers(db: Session, candidate_id: str) -> list[M17Turn]:
     """Spoken interview and viva answers, oldest first. Practice drills (source M17) are not the baseline."""
     rows = db.exec(select(M17Turn).where(M17Turn.candidate_id == candidate_id, M17Turn.source_module != "M17",
                                          M17Turn.modality == "spoken").order_by(col(M17Turn.created_at))).all()
-    return list(rows)
+    return [r for r in rows if _length_ms(r) is None or _length_ms(r) >= MIN_MS]      # too short to analyse
 
 
-def _window(db: Session, rows: list[M17Turn], measures_of) -> dict[str, Measure]:
+def _length_ms(row: M17Turn) -> int | None:
+    timed = [w for w in row.words or [] if w.get("a") is not None and w.get("b") is not None]
+    return timed[-1]["b"] - timed[0]["a"] if len(timed) >= 2 else row.duration_ms
+
+
+def _window(db: Session, rows: list[M17Turn], measures_of, hidden: frozenset[str] = frozenset()) -> dict[str, Measure]:
     """One typical value per measure over a window of answers: the middle value, so one odd answer cannot swing it."""
     per: dict[str, list[float]] = {}
     for r in rows:
@@ -67,6 +75,8 @@ def _window(db: Session, rows: list[M17Turn], measures_of) -> dict[str, Measure]
                 per.setdefault(name, []).append(float(m.value))
     out: dict[str, Measure] = {}
     for name in (*CARD_MEASURES, "word_count"):
+        if name in hidden:
+            continue
         vals = per.get(name)
         if vals:
             v = median(vals)
@@ -85,7 +95,8 @@ def _describe(rows: list[M17Turn], measures: dict[str, Measure]) -> dict[str, An
             "measures": {k: {"value": m.value, "unit": m.unit, "note": m.note} for k, m in measures.items()}}
 
 
-def build_card(db: Session, candidate_id: str, profile, labels: dict[str, str], measures_of) -> dict[str, Any]:
+def build_card(db: Session, candidate_id: str, profile, labels: dict[str, str], measures_of,
+               hidden: frozenset[str] = frozenset()) -> dict[str, Any]:
     answers = _real_answers(db, candidate_id)
     n = len(answers)
     out: dict[str, Any] = {
@@ -99,7 +110,7 @@ def build_card(db: Session, candidate_id: str, profile, labels: dict[str, str], 
                                "Nothing here counts against you.")
     else:
         first = answers[:BASELINE_ANSWERS]
-        base = _window(db, first, measures_of)
+        base = _window(db, first, measures_of, hidden)
         out["baseline"] = _describe(first, base)
         if n < BASELINE_ANSWERS + RECHECK_ANSWERS:
             more = BASELINE_ANSWERS + RECHECK_ANSWERS - n
@@ -107,9 +118,9 @@ def build_card(db: Session, candidate_id: str, profile, labels: dict[str, str], 
                                    "so it compares different answers from your baseline.")
         else:
             last = answers[-RECHECK_ANSWERS:]
-            now = _window(db, last, measures_of)
+            now = _window(db, last, measures_of, hidden)
             out["latest"] = _describe(last, now)
-            deltas = compare(base, now, list(CARD_MEASURES))
+            deltas = compare(base, now, [m for m in CARD_MEASURES if m not in hidden])
             out["changes"] = [{"measure": d.measure, "label": labels.get(d.measure, d.measure), "before": d.before,
                                "after": d.after, "verdict": d.verdict} for d in deltas]
             if any(c["verdict"] == "longer_answer" for c in out["changes"]):
@@ -127,25 +138,28 @@ def build_card(db: Session, candidate_id: str, profile, labels: dict[str, str], 
                             .join(M17Attempt, M17Attempt.session_id == M17DrillSession.id)
                             .where(M17Attempt.candidate_id == candidate_id)).all():
         tried[drill_id] = tried.get(drill_id, 0) + 1
+    off = FLUENCY_DRILLS if hidden else frozenset()
     path = []
     for key, title, blurb, ids in STAGES:
+        ids = [d for d in ids if d not in off]
         path.append({"stage": key, "title": title, "blurb": blurb,
                      "drills": [{"id": d, "name": BY_ID[d].name, "attempts": tried.get(d, 0), "done": tried.get(d, 0) > 0}
                                 for d in ids]})
-    done = sum(1 for d in CATALOGUE if tried.get(d.id))
+    offered = [d for d in CATALOGUE if d.id not in off]
+    done = sum(1 for d in offered if tried.get(d.id))
     out["path"] = path
-    out["drills_done"], out["drills_total"] = done, len(CATALOGUE)
-    out["next_drill"] = _next_drill(profile, tried)
+    out["drills_done"], out["drills_total"] = done, len(offered)
+    out["next_drill"] = _next_drill(profile, tried, off)
     return out
 
 
-def _next_drill(profile, tried: dict[str, int]) -> dict[str, Any] | None:
+def _next_drill(profile, tried: dict[str, int], off: frozenset[str]) -> dict[str, Any] | None:
     """The focus drill if there is one, else the first drill on the path not tried yet, else nothing (everything tried)."""
-    if profile.focus and profile.focus.drill_id in BY_ID:
+    if profile.focus and profile.focus.drill_id in BY_ID and profile.focus.drill_id not in off:
         d = BY_ID[profile.focus.drill_id]
         return {"id": d.id, "name": d.name, "why": "It targets the one habit that stands out in your answers."}
     for _, _, _, ids in STAGES:
         for d in ids:
-            if not tried.get(d):
+            if not tried.get(d) and d not in off:
                 return {"id": d, "name": BY_ID[d].name, "why": "The next one on the path you have not tried yet."}
     return None

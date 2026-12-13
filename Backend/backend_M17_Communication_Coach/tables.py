@@ -132,3 +132,53 @@ class M17Floor(SQLModel, table=True):
 
     turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
     cut_ins: list = Field(default_factory=list, sa_column=Column(JSON))      # [[at_ms, recovered], ...]
+
+
+class M17TurnMeta(SQLModel, table=True):
+    """Which sitting an answer belongs to, and how sure the recogniser was. A table of its own so an existing database
+    gains it without a migration."""
+
+    __tablename__ = "m17_turn_meta"
+
+    turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
+    session_id: str | None = None
+    asr_confidence: float | None = None
+
+
+class M17OptOut(SQLModel, table=True):
+    """A row means the student turned communication coaching off (plan EC-17.12). No reason."""
+
+    __tablename__ = "m17_opt_out"
+
+    candidate_id: str = Field(primary_key=True)
+
+
+class M17Dispute(SQLModel, table=True):
+    """The student said this answer's filler count was wrong: it is left out, and the row flags the detector."""
+
+    __tablename__ = "m17_dispute"
+
+    turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class M17Coached(SQLModel, table=True):
+    """The primary item of each sitting, so it is not repeated blindly and a plateau can be seen (plan EC-17.13)."""
+
+    __tablename__ = "m17_coached"
+    __table_args__ = (UniqueConstraint("candidate_id", "session_key", name="uq_m17_coached"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    candidate_id: str = Field(index=True)
+    session_key: str
+    signal: str
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class M17StarResult(SQLModel, table=True):
+    """The result a student typed into a blank. Their words, kept beside the answer, never part of it or measured."""
+
+    __tablename__ = "m17_star_result"
+
+    turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
+    text: str

@@ -2,22 +2,25 @@
 
 import { Link, useParams } from "react-router-dom";
 
-import { Card, ErrorNote, PageHeader, Spinner } from "@ai/core";
+import { Button, Card, ErrorNote, PageHeader, Spinner } from "@ai/core";
 
-import { useTimeline } from "../api";
+import { useDispute, useTimeline } from "../api";
+import { StarRebuild } from "./StarRebuild";
+import { TimeChart } from "./TimeChart";
 import { MeasureGrid } from "./MeasureGrid";
 import { Transcript } from "./Transcript";
 
 export function AnswerTimeline() {
   const { turnId } = useParams();
   const q = useTimeline(turnId);
+  const dispute = useDispute(turnId ?? "");
 
   if (q.isLoading) return <div className="p-8"><Spinner label="Loading your answer" /></div>;
   if (q.isError || !q.data) {
     return (
       <div className="mx-auto max-w-3xl p-8">
         <ErrorNote message="That answer is not here, or it is not yours." />
-        <Link to="/coach" className="mt-4 inline-block text-brand underline">Back to your coach</Link>
+        <Link to="/coach" className="mt-4 inline-block font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     );
   }
@@ -36,9 +39,19 @@ export function AnswerTimeline() {
         }
       />
       <div className="mt-6 space-y-6">
+        {t.mic_note && <p className="rounded-xl border border-line px-4 py-3 text-ink">{t.mic_note}</p>}
+        {t.duration_ms !== null && !t.coaching_off && (
+          <Card title="On one timeline" eyebrow="Content above, delivery below"><TimeChart timeline={t} /></Card>
+        )}
         <Card title="What you said">
           <Transcript text={t.text} marks={marks} />
+          {marks.some((m) => m.kind === "filler") && (
+            <Button className="mt-3" size="sm" variant="ghost" disabled={dispute.isPending} onClick={() => dispute.mutate()}>
+              The filler count is wrong: leave this answer out
+            </Button>
+          )}
         </Card>
+        {!t.coaching_off && <StarRebuild turnId={t.turn_id} />}
         {t.missed_key_points.length > 0 && (
           <Card title="Key points not reached">
             <ul className="list-disc pl-5 text-sm text-ink">{t.missed_key_points.map((m) => <li key={m}>{m}</li>)}</ul>
@@ -56,7 +69,7 @@ export function AnswerTimeline() {
             </ul>
           </Card>
         )}
-        <Link to="/coach" className="inline-block text-brand underline">Back to your coach</Link>
+        <Link to="/coach" className="inline-block font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
       </div>
     </div>
   );

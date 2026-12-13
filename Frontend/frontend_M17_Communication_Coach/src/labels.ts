@@ -14,7 +14,14 @@ export const LABEL: Record<string, string> = {
   ramble_flag: "Rambling",
   unfinished_ending: "Left unfinished",
   recovered_after_cut_in: "Got back to your point after being cut in on",
+  sentence_count: "Sentences",
+  signposts: "Said what was coming",
+  states_result: "Said how it turned out",
+  ownership_share: "Share of I (against we)",
 };
+
+/** Minutes and seconds into an answer. */
+export const clock = (ms: number): string => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
 /** The measure order a student reads, most useful first. */
 export const SHOWN = [

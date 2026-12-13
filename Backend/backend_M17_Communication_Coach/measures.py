@@ -10,12 +10,16 @@ import itertools
 
 from . import speech_shim as sp
 from .detectors import PRESENCE
+from .leverage import ownership_share
 from .models import Measure, Turn
 
 MIN_WORDS_FOR_RATES = 10      # EC-17.4: a few words are excluded from pace/filler rates
 PAUSE_MS = 1500               # pauses > 1.5 s (spec section C)
 SPEECH_ONLY = ("pace_wpm", "time_to_first_word_ms", "pauses_over_1500ms",
                "fillers_per_100w", "restarts")
+#: What the fluency switch removes altogether. Removed, not nulled: a "switched off" note would explain the gap to
+#: whoever is looking.
+FLUENCY = SPEECH_ONLY
 
 
 def outside(spans, skip):
@@ -39,6 +43,12 @@ def _recovered(turn: Turn) -> Measure:
     if not turn.cut_ins:
         return _missing("recovered_after_cut_in", "bool", "No one cut in.")
     return Measure("recovered_after_cut_in", any(ok for _, ok in turn.cut_ins), "bool")
+
+
+def _mostly_other(turn: Turn) -> bool:
+    """An answer mostly in another language: a rate over its English scraps would mean nothing (plan EC-17.6)."""
+    covered = sum(max(0, b - a) for a, b in turn.non_english_spans)
+    return covered > len(turn.text) / 2
 
 
 def _off(spans):
@@ -89,25 +99,26 @@ def compute_measures(turn: Turn) -> dict[str, Measure]:
             out["pauses_over_1500ms"] = _missing("pauses_over_1500ms", "count",
                                                  "Pauses need word timings, and this answer was sent without them.")
         # fillers and restarts
-        if turn.filler_coaching_off:
+        if turn.fillers_disputed:
             out["fillers_per_100w"] = _missing("fillers_per_100w", "per 100 words",
-                                               "Filler coaching is switched off.")
-            out["restarts"] = _missing("restarts", "count", "Restart coaching is switched off.")
+                                               "You said this count was wrong, so this answer is left out.")
+        elif _mostly_other(turn):
+            out["fillers_per_100w"] = _missing("fillers_per_100w", "per 100 words",
+                                               "Mostly not in English, so fillers are not counted.")
+        elif not turn.fillers_reliable:
+            out["fillers_per_100w"] = _missing(
+                "fillers_per_100w", "per 100 words",
+                "This recogniser deletes um/uh, so fillers cannot be counted.")
+        elif short:
+            out["fillers_per_100w"] = _missing("fillers_per_100w", "per 100 words",
+                                               "Too few words for a rate.")
         else:
-            if not turn.fillers_reliable:
-                out["fillers_per_100w"] = _missing(
-                    "fillers_per_100w", "per 100 words",
-                    "This recogniser deletes um/uh, so fillers cannot be counted.")
-            elif short:
-                out["fillers_per_100w"] = _missing("fillers_per_100w", "per 100 words",
-                                                   "Too few words for a rate.")
-            else:
-                f = outside(sp.filler_spans(text), skip)
-                out["fillers_per_100w"] = _m("fillers_per_100w", round(sp.per_100(len(f), n), 2),
-                                             "per 100 words",
-                                             note="minimum: recognisers drop some um/uh", spans=_off(f))
-            r = outside(sp.repeat_spans(text) + sp.restart_spans(text), skip)
-            out["restarts"] = _m("restarts", len(r), "count", spans=_off(sorted(r, key=lambda s: s.start)))
+            f = outside(sp.filler_spans(text), skip)
+            out["fillers_per_100w"] = _m("fillers_per_100w", round(sp.per_100(len(f), n), 2),
+                                         "per 100 words",
+                                         note="minimum: recognisers drop some um/uh", spans=_off(f))
+        r = outside(sp.repeat_spans(text) + sp.restart_spans(text), skip)
+        out["restarts"] = _m("restarts", len(r), "count", spans=_off(sorted(r, key=lambda s: s.start)))
 
     # --- text-level measures: valid for spoken and typed ---
     h = outside(sp.hedge_spans(text), skip)
@@ -129,6 +140,12 @@ def compute_measures(turn: Turn) -> dict[str, Measure]:
         hits = outside(detect(text), skip)
         out[name] = _m(name, bool(hits), "bool", spans=_off(hits))
     out["recovered_after_cut_in"] = _recovered(turn)
+    share = ownership_share(text)
+    out["ownership_share"] = (_m("ownership_share", share, "share") if share is not None
+                              else _missing("ownership_share", "share", "Neither I nor we was said."))
     out["unfinished_ending"] = (_missing("unfinished_ending", "bool", "Cut off by the interviewer.")
                                 if turn.cut_off else _m("unfinished_ending", sp.unfinished(text), "bool"))
+    if turn.filler_coaching_off:
+        for name in FLUENCY:
+            del out[name]
     return out

@@ -317,7 +317,9 @@ Commit messages: imperative, say what changed for a student. Update `plan_in_dep
 ---
 
 ## G. Open decisions (record the user's answers in the TODO; do not decide them yourself)
-- [ ] Share/merge the existing M17 spec with this guide.
+- [x] Share/merge the existing M17 spec with this guide. **Found 2026-12-10** on this repo's `todo` branch
+  (`plan_in_depth/M17_Communication_Coach.md`, 27 Aug). It is built into the module; where it and this guide differ,
+  the stricter rule was kept. The differences are listed in `plan_in_depth/M17_TODO.md` ("The plan on `todo`").
 - [x] Does M11 keep word timings after a session? **No** (checked in code, 2026-11-12: `/voice/transcribe` says "Nothing is kept"). **Decision (recommended, accepted):** M17 stores its own copy of the transcript + word timings at ingest.
 - [ ] Audio retention: how long, under which consent? **Undecided.** Direction: object storage (S3 or similar) later. Until then audio sits behind `audio_store.py`, which keeps nothing by default.
 - [x] M17 before M12, or together? **M17 first, on audio + text alone** (M12 is not built). The module is built **independent first**; integration comes after it is finished.

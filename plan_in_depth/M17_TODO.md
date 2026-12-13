@@ -16,6 +16,50 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 | Live wiring | real backend + real Vite dev server: ingest → profile focus → timeline → re-answer comparison all work through `:5217`'s proxy |
 | Patches | M06 and M20 patches `patch --dry-run` clean, compile, and the M20 sender was run against a live M17 (answer landed, timeline built) |
 
+## The plan on `todo` (found and built 2026-12-10)
+The original M17 spec is on this repo's `todo` branch. The build guide was written without it. Its §-numbers and
+FR/AC/EC numbers are **its own** and do not match the guide's; below they are marked "plan".
+
+Run on Linux that day: backend **220 pass**, ruff clean; frontend typecheck, **25 tests**, build; mutation sweep
+**59 of 59**. Real backend + Vite, seeded demo answers, driven in headless Brave with no console errors: home, answer
+timeline, STAR rebuild drill (typed), progress, card, both switches.
+
+| Plan | State |
+|---|---|
+| FR-17.1/2, AC-17.1/2: 1 primary + 2 secondary items, each quoting the student | built (`leverage.py`, `GET .../coaching`) |
+| FR-17.3 + §6.1: filler clusters, repetition, best moment, drift marker, time chart + table | built; `strong_close`/`tangent` segments not (no honest definition) |
+| FR-17.4 "hear your moments" | **text only**: three captioned windows with times. No audio is kept, so no clip |
+| FR-17.5/6, AC-17.5, §6.4: STAR rebuild | built without a model (own clauses reordered), overlap check, blank for what is missing |
+| FR-17.7/8: the nine drills | built (19 drills in all). `emphasis` counts nothing (needs M12) |
+| FR-17.9, 17.14 | already there |
+| FR-17.10, AC-17.3: no accent coaching; Indian English forms | built, gate test |
+| FR-17.11, AC-17.4, §6.5: the switch | widened to the plan's full list; removed without explanation; student-only |
+| FR-17.12, §6.6: nudges | **90-second marker only**. Live pace bar and filler tally wait for a verbatim live transcript (M12) |
+| FR-17.13: own baselines, typical ranges before | built; ranges only where M06 documents one (fillers 6, pace 190) |
+| FR-17.15: "your English is fine" | built; needs M11 word confidence and M13 scores, else never said |
+| FR-17.16 vernacular | **not built** (plan §15: confirm demand with the placement cell first) |
+| FR-17.17: recovery phrases | built (`GET /v1/coach/phrases`, shown in "Buy thinking time") |
+| EC-17.4, 5, 8, 10, 11, 12, 13 | built and tested |
+| EC-17.6 Hindi answer | no filler rate. The plan's Hindi filler list is **not** built (the guide says code-switching is never a filler) |
+| EC-17.9 bad mic | a microphone note below 0.72 confidence; intelligibility is **never** coached (needs a human reviewer) |
+| AC-17.6..17.11 | pilot and fairness-corpus figures: not measurable without students or the 30-answer corpus |
+
+### Choices made where the two differ (all changeable)
+1. API stays under `/v1/coach` (plan says `/v1/coaching`, `/v1/drills`: the shell routes by one noun).
+2. The profile's focus **is** the primary coaching item, so there is one focus, ranked by the plan's leverage table.
+3. The guide's gate of 3 spoken answers is kept; the plan says 3 sessions.
+4. One switch, not two: the old filler switch now also removes pauses, pace and the wait. Same stored column.
+5. Opting out hides everything but answers are still stored, so turning it on again loses nothing. **Owner to confirm.**
+6. The drift marker uses the plan's softer wording ("start to disengage"), plan §15 decision 1.
+7. `signal` weights, the 0.2 repetition rate and the STAR phrase rules are starting values, **unmeasured**.
+
+### Still needs you
+- Audio store and retention (blocks real clips and tap-to-play).
+- A verbatim live transcript (M12) for the live nudges; M12 for emphasis/monotone.
+- **M06/M20 asks:** send `session_id` with each turn (without it, a sitting is one module on one day), and keep each
+  word's `confidence` (without it the English notice and the mic note never appear). **M13:** nothing new.
+- The branch is built on the unmerged `dec-10-ui` UI branch, so merge that first or together.
+
 ## Fixed 2026-12-09
 - **A shared turn id could open another student's answer** (`?source_module=`): the guard checked the first row, the route served another. Both now keep only answers the caller may see.
 - **Practice drills counted in the profile and the trend**; one interview answer and two read-backs named a focus. Both now read interview, viva and discussion answers only (as the card already did).
@@ -97,7 +141,7 @@ Also still open from the guide: share the outside M17 spec; owner (E1 vs E2/E3);
 ## Verified vs NOT verified (honest summary)
 **Verified (run, with counts above):** backend 175 tests (27 gates) + ruff; shared counters 38 tests incl. differential vs original M06/M20 code; frontend typecheck, 12 tests, build; mutation sweep 38/38; live backend + Vite proxy flow; M20 sender against a live M17; AC-17.6 on M11's annotated clips; AC-17.10 latency locally.
 **Added 2026-11-18, from the Wexl English research (`M17_Wexl_English_Research.md`):** the communication card (`card.py`, `GET /v1/coach/candidates/{id}/card`, `/coach/card`): baseline (first 3 spoken interview or viva answers) against re-check (latest 3, once they do not overlap), habits seen, the one focus, a three-stage path over the 12 drills with progress and a next drill, printable, no score/level/rank (a gate test scans for them); `/drills` now returns each drill's `stage`; a `/coach/how-we-measure` page. Backend 175 tests (27 gates), frontend 12 tests. Looked at in the real site on a scratch database. **Not built from that research:** voice privacy notice, participation-only college view, pace and by-accent accuracy, grammar/vocabulary/pronunciation. **Seen in a browser (2026-11-16):** the real API and web app, a demo student seeded with 5 answers through the service route: the coach home (focus, habits, drills), an answer timeline with its marks on the student's own words, the drill room (prompt, timer, typed fallback, an attempt returning a comparison) and the progress screen all rendered with honest "not measured" wording. Defects found and fixed there: concept names read "Saying I Dont Know" (now written out for all 15), "1 answers" (now "1 answer"), and trend values showed raw milliseconds (now "1.0 s"). **NOT verified:** real M13 / M11 / M14 services; a real microphone (the pane has none: only the typed path was driven); a real model writing feedback (AC-17.5 real 100-line gate); M06/M20 full test suites with the patches; shell mounting `m17Routes`; AC-17.7, AC-17.12 (no clips); pilot gates AC-17.8/17.9; the 0.25 gap threshold and measure scales are starting values.
-**Not built:** FR-17.5 playback, FR-17.19 (M12), the listening half of FR-17.18 (floor share), talking face and barge-in persona in the drill room, M04 outbox.
+**Not built (guide):** FR-17.5 playback, FR-17.19 (M12), the listening half of FR-17.18 (floor share), talking face and barge-in persona in the drill room, M04 outbox.
 
 ## Not done / known gaps
 - **FR-17.5** audio playback from a mark (no audio kept). **FR-17.18** is half built: `handling_interruptions` is read from a `floor.cut_ins` block M14 would send with a turn; floor share for listening is not. The block shape is MY proposal (GD_Arena not cloned), so it is an ask to M14: send `floor: {cut_ins: [{at_ms, recovered}]}` on `POST /v1/coach/turns`, where `recovered` is whether the student got back to their point. **FR-17.19** M12 lane (M12 not built).

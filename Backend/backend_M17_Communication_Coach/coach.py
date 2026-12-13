@@ -6,34 +6,40 @@ compared (FR-17.27)."""
 from __future__ import annotations
 
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from typing import Any
 
 from ai_core.evidence import sha256_hex
 from ai_core.timeutil import utcnow
 from sqlmodel import Session, col, select
 
-from . import align
+from . import align, leverage, star
 from . import speech_shim as sp
 from .card import build_card
 from .compare import compare, trend
-from .drills import BY_ID
+from .drills import BY_ID, FLUENCY_DRILLS
 from .feedback import make_fact, write_feedback
 from .llm import build_writer
 from .m13 import adapt_evidence
-from .measures import compute_measures
+from .measures import FLUENCY, compute_measures
 from .models import DISPOSITION, Measure, Turn
+from .moments import ATTENTION_NOTE, CLIP_MS
 from .profile import AnswerRecord, build_profile
 from .tables import (
     M17Attempt,
+    M17Coached,
+    M17Dispute,
     M17DrillSession,
     M17Floor,
     M17Mark,
     M17Measure,
+    M17OptOut,
     M17Prescription,
     M17ProfileState,
     M17Setting,
+    M17StarResult,
     M17Turn,
+    M17TurnMeta,
 )
 from .timeline import build_timeline
 from .upstreams import Reader
@@ -44,8 +50,17 @@ LABEL = {
     "hedges_per_100w": "Hedges per 100 words", "ramble_flag": "Rambling", "run_on_sentences": "Run-on sentences",
     "reasons_given": "Reasons given", "restarts": "Restarts", "mean_sentence_words": "Words per sentence",
     "unfinished_ending": "Left unfinished", "word_count": "Words", "short_answer": "Short answer",
-    "recovered_after_cut_in": "Got back to your point after being cut in on",
+    "recovered_after_cut_in": "Got back to your point after being cut in on", "sentence_count": "Sentences",
+    "signposts": "Said what was coming", "states_result": "Said how it turned out",
+    "ownership_share": "Share of I (against we)",
 }
+MIC_NOTE = ("The recogniser was unsure of much of this answer. That is usually the microphone or the room: try a headset "
+            "or somewhere quieter. It says nothing about how you speak.")
+LOW_CONFIDENCE = 0.72
+NO_AUDIO = "No recording is kept, so this shows your words rather than playing them."
+THATS_NORMAL = (" That is normal: speaking on the spot is where habits live, and your trend is built from interview "
+                "answers, not drills.")
+OFF_MESSAGE = "Communication coaching is off. Turn it on whenever you like."
 GENERIC_PROMPT = {
     "answer_first": "Think of a question about something you know well. Say the answer in your very first sentence, then explain.",
     "sixty_seconds": "Explain one concept you know well, in 60 seconds. Pick it yourself.",
@@ -70,13 +85,31 @@ class NotAllowed(Exception):
 # ---------------------------------------------------------------- settings
 def get_settings(db: Session, candidate_id: str) -> dict:
     row = db.get(M17Setting, candidate_id)
-    return {"filler_coaching_off": bool(row and row.filler_coaching_off)}      # no reason is ever stored
+    return {"filler_coaching_off": bool(row and row.filler_coaching_off),      # no reason is ever stored
+            "coaching_off": opted_out(db, candidate_id)}
 
 
-def set_settings(db: Session, candidate_id: str, filler_coaching_off: bool) -> dict:
-    row = db.get(M17Setting, candidate_id) or M17Setting(candidate_id=candidate_id)
-    row.filler_coaching_off = filler_coaching_off
-    db.add(row)
+def opted_out(db: Session, candidate_id: str) -> bool:
+    return db.get(M17OptOut, candidate_id) is not None
+
+
+def fluency_off(db: Session, candidate_id: str) -> bool:
+    row = db.get(M17Setting, candidate_id)
+    return bool(row and row.filler_coaching_off)
+
+
+def set_settings(db: Session, candidate_id: str, filler_coaching_off: bool | None = None,
+                 coaching_off: bool | None = None) -> dict:
+    if filler_coaching_off is not None:
+        row = db.get(M17Setting, candidate_id) or M17Setting(candidate_id=candidate_id)
+        row.filler_coaching_off = filler_coaching_off
+        db.add(row)
+    if coaching_off is not None:
+        out = db.get(M17OptOut, candidate_id)
+        if coaching_off and out is None:
+            db.add(M17OptOut(candidate_id=candidate_id))
+        elif not coaching_off and out is not None:
+            db.delete(out)
     db.commit()
     recompute_candidate(db, candidate_id)
     return get_settings(db, candidate_id)
@@ -90,7 +123,8 @@ def turn_from_row(row: M17Turn, db: Session) -> Turn:
                 duration_ms=row.duration_ms, silence_ms=row.silence_ms, cut_off=row.cut_off,
                 fillers_reliable=row.fillers_reliable,
                 non_english_spans=tuple(tuple(x) for x in (row.non_english_spans or [])),
-                filler_coaching_off=get_settings(db, row.candidate_id)["filler_coaching_off"],
+                filler_coaching_off=fluency_off(db, row.candidate_id),
+                fillers_disputed=db.get(M17Dispute, row.id) is not None,
                 cut_ins=tuple((int(a), bool(b)) for a, b in floor.cut_ins) if floor else None)
 
 
@@ -126,7 +160,11 @@ def recompute_candidate(db: Session, candidate_id: str) -> None:
 
 
 def _save_states(db: Session, candidate_id: str) -> None:
-    for st in profile_for(db, candidate_id).states:
+    states = profile_for(db, candidate_id).states
+    for old in db.exec(select(M17ProfileState).where(M17ProfileState.candidate_id == candidate_id)).all():
+        if old.concept not in {s.concept for s in states}:
+            db.delete(old)
+    for st in states:
         row = db.exec(select(M17ProfileState).where(M17ProfileState.candidate_id == candidate_id,
                                                     M17ProfileState.concept == st.concept)).first() \
             or M17ProfileState(candidate_id=candidate_id, concept=st.concept, state=st.state)
@@ -168,31 +206,168 @@ def ingest(db: Session, reader: Reader, payload: dict[str, Any]) -> tuple[M17Tur
         db.add(M17Floor(turn_pk=row.id, cut_ins=[[int(c["at_ms"]), bool(c["recovered"])]
                                                  for c in payload["floor"].get("cut_ins", [])]))
         db.flush()
+    heard = [float(w["confidence"]) for w in m11_words or [] if isinstance(w.get("confidence"), (int, float))]
+    sitting = payload.get("session_id")
+    if sitting or heard:
+        db.add(M17TurnMeta(turn_pk=row.id, session_id=sitting,
+                           asr_confidence=round(sum(heard) / len(heard), 3) if heard else None))
+        db.flush()
     _persist(db, row)
     db.commit()
     db.refresh(row)
     _save_states(db, cid)
+    if source != "M17" and not opted_out(db, cid):          # drills are practice, not a sitting
+        _log_coached(db, cid, sitting or f"{source}:{row.created_at.date().isoformat()}")
     return row, True
 
 
+def _logged(db: Session, candidate_id: str) -> list[M17Coached]:
+    """The primary item of each sitting, newest first."""
+    return list(db.exec(select(M17Coached).where(M17Coached.candidate_id == candidate_id)
+                        .order_by(col(M17Coached.created_at).desc(), col(M17Coached.id).desc())).all())
+
+
+def _earlier(db: Session, candidate_id: str) -> tuple[str, ...]:
+    return tuple(r.signal for r in _logged(db, candidate_id)[1:])
+
+
+def _log_coached(db: Session, candidate_id: str, key: str) -> None:
+    rows = _logged(db, candidate_id)
+    ranked = leverage.rank(history_for(db, candidate_id), tuple(r.signal for r in rows if r.session_key != key))
+    if not ranked:
+        return
+    row = next((r for r in rows if r.session_key == key), None) or M17Coached(
+        candidate_id=candidate_id, session_key=key, signal=ranked[0].signal)
+    row.signal = ranked[0].signal
+    db.add(row)
+    db.commit()
+
+
 # ---------------------------------------------------------------- reads
-def profile_for(db: Session, candidate_id: str):
+def history_for(db: Session, candidate_id: str, session_id: str | None = None) -> list[AnswerRecord]:
     rows = _own_turns(db, candidate_id)[::-1]               # interview and viva answers, oldest first; never practice
-    return build_profile([AnswerRecord(r.turn_id, r.text, r.modality == "spoken", measures_of(db, r.id)) for r in rows])
+    out = []
+    for r in rows:
+        meta = db.get(M17TurnMeta, r.id)
+        if session_id is not None and (meta is None or meta.session_id != session_id):
+            continue
+        words = align.from_json(r.words or [])
+        timed = [w for w in words if w.t_start_ms is not None and w.t_end_ms is not None]
+        out.append(AnswerRecord(
+            r.turn_id, r.text, r.modality == "spoken", measures_of(db, r.id), r.source_module,
+            timed[-1].t_end_ms - timed[0].t_start_ms if len(timed) >= 2 else r.duration_ms, words,
+            meta.asr_confidence if meta else None, (r.evaluation or {}).get("adequate")))
+    return out
+
+
+def profile_for(db: Session, candidate_id: str):
+    return build_profile(history_for(db, candidate_id), _earlier(db, candidate_id), fluency_off(db, candidate_id))
 
 
 def profile_view(db: Session, candidate_id: str) -> dict:
     p = profile_for(db, candidate_id)
     out = asdict(p)
-    out.update(candidate_id=candidate_id, disposition=DISPOSITION)
+    out.update(candidate_id=candidate_id, disposition=DISPOSITION, coaching_off=False,
+               baselines=leverage.baselines(history_for(db, candidate_id)))
+    if opted_out(db, candidate_id):
+        out.update(states=[], focus=None, message=OFF_MESSAGE, articulation_signals={}, baselines={}, coaching_off=True)
+        return out
     if p.focus is not None and p.focus.drill_id in BY_ID:
-        out["focus_drill"] = asdict(BY_ID[p.focus.drill_id])
+        out["focus_drill"] = drill_view(p.focus.drill_id, fluency_off(db, candidate_id))
     return out
 
 
 def card_view(db: Session, candidate_id: str) -> dict:
     """The communication card: baseline against re-check on the student's own measures, habits, the path, what is next."""
-    return build_card(db, candidate_id, profile_for(db, candidate_id), LABEL, measures_of)
+    hidden = frozenset(FLUENCY) if fluency_off(db, candidate_id) else frozenset()
+    out = build_card(db, candidate_id, profile_for(db, candidate_id), LABEL, measures_of, hidden)
+    out["coaching_off"] = opted_out(db, candidate_id)
+    if out["coaching_off"]:
+        out.update(baseline=None, latest=None, changes=[], changes_note=OFF_MESSAGE, habits={"seen": [], "steady": []},
+                   focus=None, path=[], drills_done=0, drills_total=0, next_drill=None)
+    return out
+
+
+def coaching_view(db: Session, candidate_id: str, session_id: str | None = None) -> dict:
+    """At most one primary and two secondary items, each quoting the student (plan §6.2, FR-17.1/2)."""
+    base = {"candidate_id": candidate_id, "session_id": session_id, "items": [], "english_is_not_the_issue": False,
+            "disposition": DISPOSITION, "coaching_off": opted_out(db, candidate_id)}
+    if base["coaching_off"]:
+        return {**base, "message": OFF_MESSAGE}
+    history = history_for(db, candidate_id)
+    logged = tuple(r.signal for r in _logged(db, candidate_id))
+    ranked = leverage.rank(history, logged[1:])
+    if session_id is not None:                              # one sitting: only what that sitting's answers show
+        mine = {r.turn_id for r in history_for(db, candidate_id, session_id)}
+        ranked = [replace(s, answers=a) for s in ranked if (a := tuple(r for r in s.answers if r.turn_id in mine))]
+    items = leverage.items(history, ranked, logged, lambda d: max(1, round(BY_ID[d].time_limit_s / 60)))
+    spoken = sum(1 for r in history if r.spoken)
+    if items:
+        message = "One thing to work on, and at most two more."
+    elif spoken < leverage.MIN_ANSWERS:
+        message = f"Nothing is claimed below {leverage.MIN_ANSWERS} spoken answers; you have {spoken}."
+    else:                                                   # never manufacture a problem (plan EC-17.4)
+        message = ("Nothing stands out. If you want a finer edge, try how you stress key words or how you close an answer.")
+    fine = leverage.english_is_not_the_issue(history, ranked) and bool(items)
+    return {**base, "items": items, "message": message, "english_is_not_the_issue": fine,
+            "plateau": bool(items and items[0]["plateau"])}
+
+
+def moments_view(db: Session, candidate_id: str) -> dict:
+    """"Hear your moments" (plan FR-17.4): the three busiest six-second filler windows in recent answers."""
+    found: list[dict] = []
+    if not (opted_out(db, candidate_id) or fluency_off(db, candidate_id)):
+        for r in history_for(db, candidate_id)[-10:]:
+            m = r.measures.get("fillers_per_100w")
+            if not r.spoken or m is None or m.value is None:
+                continue
+            hits = []
+            for a, _ in m.spans:
+                w = next((w for w in r.words if w.end > a and w.t_start_ms is not None), None)
+                if w:
+                    hits.append(w.t_start_ms)
+            best = None
+            for t in hits:
+                n = sum(1 for u in hits if t <= u < t + CLIP_MS)
+                if best is None or n > best[0]:
+                    best = (n, t)
+            if best is None:
+                continue
+            start = max(0, best[1] - 500)
+            inside = [w for w in r.words if w.t_start_ms is not None and start <= w.t_start_ms < start + CLIP_MS]
+            a, b = inside[0].start, inside[-1].end
+            found.append({"turn_id": r.turn_id, "source_module": r.source_module, "t_start_ms": start,
+                          "t_end_ms": start + CLIP_MS, "span": [a, b], "caption": r.text[a:b], "fillers": best[0],
+                          "clip_uri": None})
+    found.sort(key=lambda x: -x["fillers"])
+    return {"candidate_id": candidate_id, "moments": found[:3], "audio": {"available": False, "reason": NO_AUDIO},
+            "disposition": DISPOSITION}
+
+
+def star_view(db: Session, row: M17Turn) -> dict:
+    mine = db.get(M17StarResult, row.id)
+    out = star.rebuild(row.text)
+    return {**out, "turn_id": row.turn_id, "original_text": row.text, "your_result": mine.text if mine else None,
+            "disposition": DISPOSITION}
+
+
+def set_star_result(db: Session, row: M17Turn, text: str) -> dict:
+    mine = db.get(M17StarResult, row.id) or M17StarResult(turn_pk=row.id, text=text)
+    mine.text = text
+    db.add(mine)
+    db.commit()
+    return star_view(db, row)
+
+
+def dispute_fillers(db: Session, reader: Reader, row: M17Turn) -> dict:
+    """Plan EC-17.10: the answer leaves every filler baseline; the row is the flag against the detector."""
+    if db.get(M17Dispute, row.id) is None:
+        db.add(M17Dispute(turn_pk=row.id))
+        db.commit()
+        _persist(db, row)
+        db.commit()
+        _save_states(db, row.candidate_id)
+    return timeline_view(db, reader, row)
 
 
 def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
@@ -201,6 +376,8 @@ def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
     if not evaluation:                                      # not sent at ingest: ask M13 now (it may have scored since)
         evaluation = adapt_evidence(reader.evidence(row.turn_id, row.candidate_id), row.text)
     tl = build_timeline(turn, evaluation)
+    meta = db.get(M17TurnMeta, row.id)
+    off = opted_out(db, row.candidate_id)
     return {
         "turn_id": row.turn_id, "source_module": row.source_module, "candidate_id": row.candidate_id,
         "modality": row.modality, "text": row.text, "question": row.question,
@@ -210,11 +387,22 @@ def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
         "missed_key_points": (evaluation or {}).get("missed", []),
         # FR-17.5 / EC-17.3: playback needs a kept recording AND consent; neither is wired yet, and every mark still resolves in text.
         "audio": {"available": False, "reason": "No recording is kept for this answer."},
+        "duration_ms": tl.duration_ms, "lead_time_ms": tl.lead_time_ms,
+        "best_content_moment_ms": tl.best_content_moment_ms, "attention_risk_ms": tl.attention_risk_ms,
+        "attention_note": ATTENTION_NOTE if tl.attention_risk_ms is not None else None,
+        # A bad microphone is a microphone problem, never coaching (plan EC-17.9).
+        "mic_note": MIC_NOTE if meta and meta.asr_confidence is not None and meta.asr_confidence < LOW_CONFIDENCE else None,
+        "coaching_off": off,
+        **({"lanes": {}, "omitted": {}, "measures": {}, "missed_key_points": [], "mic_note": None,
+            "attention_note": None, "best_content_moment_ms": None, "attention_risk_ms": None,
+            "lead_time_ms": None} if off else {}),
     }
 
 
-def trend_view(db: Session, candidate_id: str, measure: str) -> dict:
-    rows = _own_turns(db, candidate_id)[::-1]
+def trend_view(db: Session, candidate_id: str, measure: str) -> dict | None:
+    if measure in FLUENCY and fluency_off(db, candidate_id):
+        return None
+    rows = [] if opted_out(db, candidate_id) else _own_turns(db, candidate_id)[::-1]
     pts, not_measured = [], 0
     for r in rows:
         m = measures_of(db, r.id).get(measure)
@@ -239,6 +427,10 @@ def start_session(db: Session, candidate_id: str, drill_id: str, source_turn_id:
     drill = BY_ID.get(drill_id)
     if drill is None:
         raise KeyError(drill_id)
+    if opted_out(db, candidate_id):
+        raise NotAllowed(OFF_MESSAGE)
+    if drill_id in FLUENCY_DRILLS and fluency_off(db, candidate_id):
+        raise NotAllowed("That drill is not offered with your settings.")
     turns, src = _own_turns(db, candidate_id), None
     if source_turn_id is not None:
         src = next((t for t in turns if t.turn_id == source_turn_id), None)
@@ -254,6 +446,29 @@ def start_session(db: Session, candidate_id: str, drill_id: str, source_turn_id:
         if src is None:
             raise NotAllowed("This drill reads back one of your own spoken answers. Answer something out loud first.")
         prompt, source = "Read your earlier answer back, and leave a silent beat where you said um or uh:\n\n" + src.text, "own_turn"
+    elif drill.id == "hear_yourself":
+        found = moments_view(db, candidate_id)["moments"]
+        if not found:
+            raise NotAllowed("This drill uses your own filler moments, and there are none to show yet.")
+        src = next(t for t in turns if t.turn_id == found[0]["turn_id"])
+        prompt, source = "Your busiest moments:\n\n" + "\n".join(f"“{m['caption']}”" for m in found), "own_turn"
+    elif drill.id in ("star_rebuild", "i_not_we"):
+        src = src or next((t for t in turns if star.is_story(t.text)), None)
+        if src is None:
+            raise NotAllowed("This drill uses a story of your own. Tell one in an interview first, and it will be here.")
+        if drill.id == "i_not_we":
+            prompt, source = "Retell this with your own part clear:\n\n" + src.text, "own_turn"
+        else:
+            built = star.rebuild(src.text)
+            parts = built.get("components") or {}
+            mine = db.get(M17StarResult, src.id)
+            lines = [f"{p.upper()}: {parts.get(p) or (mine.text if p == 'result' and mine else '[ ' + star.PROMPTS[p] + ' ]')}"
+                     for p in star.PARTS] if parts else [src.text]
+            prompt, source = "Record your story in this order:\n\n" + "\n".join(lines), "own_turn"
+    elif drill.id in ("three_sentences", "signpost", "emphasis"):
+        src = src or next((t for t in turns if t.question), None)
+        prompt = src.question if src and src.question else "Take a question about something you know well."
+        source = "own_turn" if src and src.question else "student_choice"
     elif drill.id == "under_the_clock":
         src = src or next((t for t in turns if t.question), None)
         prompt, source = (src.question if src and src.question else "Answer any question you know well, against the clock."), \
@@ -279,9 +494,16 @@ def start_session(db: Session, candidate_id: str, drill_id: str, source_turn_id:
     return session
 
 
-def session_view(s: M17DrillSession) -> dict:
-    d = BY_ID[s.drill_id]
-    return {"id": str(s.id), "drill": asdict(d), "prompt": s.prompt, "prompt_source": s.prompt_source,
+def drill_view(drill_id: str, fluency_off_: bool) -> dict:
+    """A drill as shown to one student: with the switch on, it does not list a fluency measure among what it reads."""
+    d = asdict(BY_ID[drill_id])
+    if fluency_off_:
+        d["measures_read"] = tuple(m for m in d["measures_read"] if m not in FLUENCY)
+    return d
+
+
+def session_view(s: M17DrillSession, fluency_off_: bool = False) -> dict:
+    return {"id": str(s.id), "drill": drill_view(s.drill_id, fluency_off_), "prompt": s.prompt, "prompt_source": s.prompt_source,
             "time_limit_s": s.time_limit_s, "has_baseline": s.source_turn_pk is not None, "disposition": DISPOSITION}
 
 
@@ -334,7 +556,8 @@ def _what_changed(comparison: list[dict], baseline: str | None) -> str:
         return "This is your first attempt at this, so there is nothing to compare it with yet."
     for c in comparison:
         if c["verdict"] in ("better", "worse"):
-            return f"{c['label']} went from {_fmt(c['before'])} to {_fmt(c['after'])}."
+            said = f"{c['label']} went from {_fmt(c['before'])} to {_fmt(c['after'])}."
+            return said + (THATS_NORMAL if c["verdict"] == "worse" else "")
         if c["verdict"] == "same":
             return f"{c['label']} stayed at {_fmt(c['after'])}."
         if c["verdict"] == "longer_answer":
@@ -380,6 +603,10 @@ def skip_prescription(db: Session, candidate_id: str, rx_id: str) -> M17Prescrip
 def prescriptions_view(db: Session, candidate_id: str) -> dict:
     rows = db.exec(select(M17Prescription).where(M17Prescription.candidate_id == candidate_id)
                    .order_by(col(M17Prescription.created_at).desc())).all()
+    if opted_out(db, candidate_id):
+        rows = []
+    elif fluency_off(db, candidate_id):
+        rows = [r for r in rows if r.drill_id not in FLUENCY_DRILLS]
     count = lambda s: sum(1 for r in rows if r.status == s)   # noqa: E731
     return {"open": [_rx(r) for r in rows if r.status == "open"], "all": [_rx(r) for r in rows],
             "adherence": {"open": count("open"), "done": count("done"), "skipped": count("skipped")},

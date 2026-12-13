@@ -25,6 +25,10 @@ export function CommunicationCard() {
   }
   const c = card.data;
 
+  if (c.coaching_off) {
+    return <div className="mx-auto max-w-3xl p-8"><EmptyState title="Communication coaching is off" action={<Link to="/coach">Back to your coach</Link>}>{c.changes_note}</EmptyState></div>;
+  }
+
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-6 print:max-w-none print:px-0">
       <PageHeader
@@ -39,7 +43,7 @@ export function CommunicationCard() {
 
         <Card title="Where you started, and where you are" eyebrow="Baseline and re-check">
           {!c.baseline ? (
-            <EmptyState title="Your baseline is not ready yet">{c.changes_note}</EmptyState>
+            <EmptyState icon="mic" title="Your baseline is not ready yet">{c.changes_note}</EmptyState>
           ) : (
             <>
               <p className="text-sm text-ink-soft">
@@ -76,7 +80,9 @@ export function CommunicationCard() {
 
         <Card title="What shows up in your answers">
           {c.habits.seen.length === 0 && c.habits.steady.length === 0 ? (
-            <p className="text-ink-soft">Nothing is claimed until you have three spoken answers.</p>
+            <p className="text-ink-soft">
+              {c.baseline ? "No habit is showing up as steady yet." : "Nothing is claimed until you have three spoken answers."}
+            </p>
           ) : (
             <ul className="space-y-1 text-ink">
               {c.habits.seen.map((h) => <li key={h}>{CONCEPT_LABEL(h)}: showing up in your answers</li>)}
@@ -125,9 +131,9 @@ export function CommunicationCard() {
         </Card>
 
         <p className="text-sm text-ink-soft print:hidden">
-          <Link to="/coach/how-we-measure" className="text-brand underline">How we measure, and what we do not</Link>
+          <Link to="/coach/how-we-measure" className="font-medium text-brand underline-offset-4 hover:underline">How we measure, and what we do not</Link>
           {" · "}
-          <Link to="/coach" className="text-brand underline">Back to your coach</Link>
+          <Link to="/coach" className="font-medium text-brand underline-offset-4 hover:underline">Back to your coach</Link>
         </p>
       </div>
     </div>
