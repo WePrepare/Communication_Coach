@@ -59,8 +59,14 @@ Only you can do this: the built-in browser pane has no microphone.
   the rate limit; the summary now names what each failed reply looked like (code fence, cut off at the token limit, prose...).
 - [x] Second run 2026-12-13: INCONCLUSIVE again (19% failed), but it named the cause: the reasoning model ran out of its 600-token
   cap (12 empty replies, 5 cut off). Fixed in `llm.py` (cap 2000, tolerant parse).
-- [ ] A run that finishes with under 10% failed calls, with the fixed `llm.py`, summary pasted into the TODO with the model id,
-  the date and the seed (17). If 429s remain, use `--delay 3`.
+- [x] Third run 2026-12-13 (fixed `llm.py`, `--delay 3`): INCONCLUSIVE by 3 sets. No token-limit failures at all, but sets 88 to 100
+  (13 in a row, after 87 clean calls) all got HTTP 429: the provider's quota ran out mid-run.
+- [ ] Finish the audit without paying for 100 calls again: once the provider's limit has reset, ask again for ONLY the failed sets
+  and merge them into the earlier record (it is never overwritten; the merged result is written beside it):
+  `.venv\Scripts\python scripts\measure_feedback.py --retry-failed feedback.json`  (add `--dry-run` first to see which sets).
+  The summary then says "merged run" and prints the 429 kind (per-minute or per-day). If it is per-day, wait for the reset or
+  use another key; the script no longer retries a wait longer than 90 s. Paste the merged summary into the TODO with the model id,
+  the date and the seed (17).
 - [ ] Read the soft hints and the cut lines in `feedback.json`; decide whether any rule needs widening.
 - Limits to state when you report it: synthetic values, one model on one day, temperature 0.3 as in production.
 
