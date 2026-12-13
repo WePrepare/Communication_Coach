@@ -20,6 +20,56 @@ def test_rule_4_cuts(line, reason):
     assert check_line(line, FACTS) == reason
 
 
+CUT = "states a number its facts lack"
+PAUSES = [make_fact(1, "Pauses over 1.5 seconds: 6 (was 7)"), make_fact(2, "Restarts: 2 (was 5)"),
+          make_fact(3, "Rambling: no (was yes)")]
+
+
+@pytest.mark.parametrize("line,reason", [
+    # A number spelled out is a number: it must be in the facts the line cites, exactly as digits must.
+    ("You had six long pauses this time, down from seven. [1]", None),
+    ("Restarts fell from five to two. [2]", None),
+    ("Restarts fell from five to three. [2]", CUT),
+    ("You reduced long pauses to six, one fewer than before. [1]", CUT),     # a difference the facts do not hold
+    ("You cut your restarts by three. [2]", CUT),
+    ("You had six long pauses, one more than the five restarts. [1]", CUT),
+    # A derived quantity (a ratio, a share) is a number the facts lack, whatever it is written as.
+    ("Your restarts more than halved. [2]", CUT),
+    ("You paused half as often. [1]", CUT),
+    ("Restarts are twice as rare now. [2]", CUT),
+    ("Restarts fell by a fifth. [2]", None),                                 # not a number word: not our business
+    ("Restarts fell sixty percent. [2]", CUT),
+    # "one" is also a pronoun and a determiner: those are not numbers.
+    ("Your answer was thorough rather than a brief one. [3]", None),
+    ("That is one habit worth keeping. [3]", None),
+    ("Your first sentence now states the result. [3]", None),
+])
+def test_rule_4_reads_numbers_written_as_words(line, reason):
+    assert check_line(line, PAUSES) == reason
+
+
+@pytest.mark.parametrize("facts,line,reason", [
+    ([make_fact(1, "Reasons given: 3 (was 1)")], "You gave three reasons, up from one. [1]", None),
+    ([make_fact(1, "Reasons given: 3 (was 1)")], "You gave two reasons, up from one. [1]", CUT),
+    ([make_fact(1, "Reasons given: 3 (was 1)")], "You gave one reason this time. [1]", None),     # 1 is in the facts
+    ([make_fact(1, "Reasons given: 3 (was 2)")], "You gave one reason this time. [1]", CUT),
+    ([make_fact(1, "Pace (words per minute): 96 (was 140)")], "Your pace was ninety-six words per minute. [1]", None),
+    ([make_fact(1, "Pace (words per minute): 96 (was 140)")], "Your pace was ninety‑six words per minute. [1]", None),
+    ([make_fact(1, "Pace (words per minute): 96 (was 140)")], "Your pace was ninety-five words per minute. [1]", CUT),
+    ([make_fact(1, "Pace (words per minute): 96 (was 140)")],
+     "Your pace was a hundred and forty words per minute before. [1]", None),
+    ([make_fact(1, "Pace (words per minute): 96 (was 140)")],
+     "Your pace was a hundred and fifty words per minute before. [1]", CUT),
+    # "and" joins two number words only after "hundred": "seven and five" is two numbers, not twelve
+    ([make_fact(1, "Restarts: 7 (was 5)")], "Both seven and five appear in your restarts. [1]", None),
+    ([make_fact(1, "Restarts: 7 (was 5)")], "Both seven and six appear in your restarts. [1]", CUT),
+    ([make_fact(1, "Hedges per 100 words: 3 (was 8)")], "Hedges fell from eight to three per hundred words. [1]", None),
+    ([make_fact(1, "Hedges per 100 words: 3 (was 8)")], "Hedges fell from eight to four per hundred words. [1]", CUT),
+])
+def test_rule_4_reads_compound_and_counted_numbers(facts, line, reason):
+    assert check_line(line, facts) == reason
+
+
 def test_model_off_gives_numbers_only():
     assert write_feedback(FACTS) == ["Fillers per 100 words: 7.4 (was 11.1) [1]", "Time to first word: 6200 ms [2]"]
 

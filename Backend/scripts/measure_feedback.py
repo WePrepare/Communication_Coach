@@ -7,9 +7,10 @@ The suite only tests the filter on fixed lines. This script asks the real feedba
   SHOWN  what a student would actually see, audited by a SECOND checker written here, not by `check_line`.
          "Zero bad lines shown" is true by construction if the audit reuses the filter, so this one does not.
 
-HARD problems among shown lines fail the gate (accent word, no citation, a number the cited facts lack).
-SOFT hints (loose accent words such as "sounds", derived numbers such as "twice", "%") never fail it; they are listed
-so a person can read them. The fact sets are synthetic: same shapes and labels `coach.py` builds, invented values.
+HARD problems among shown lines fail the gate (accent word, no citation, a number the cited facts lack, whether written
+as digits or as words, or a ratio or share such as "twice", "half", "%").
+SOFT hints (loose accent words such as "sounds" or "voice", vague quantities such as "several times") never fail it; they
+are listed so a person can read them. The fact sets are synthetic: same shapes and labels `coach.py` builds, invented values.
 They are seeded, so the same seed gives the same 100 sets. No student data is sent anywhere.
 
     .venv\\Scripts\\python scripts\\measure_feedback.py --dry-run          # show the fact sets, call nothing
@@ -50,8 +51,14 @@ NUM = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
 CITE = re.compile(r"\[(\d+)\]")
 ACCENT_SOFT = re.compile(r"\b(sounds?|sounded|voice|tone|dialect|fluen\w*|native|non-native|english|indian|british|american|"
                          r"heavy|thick|articulat\w*)\b", re.IGNORECASE)
-DERIVED = re.compile(r"(%|\b(twice|thrice|double[ds]?|halved?|half|triple[ds]?|percent|per cent|times|two|three|four|five|"
-                     r"six|seven|eight|nine|ten|dozen)\b)", re.IGNORECASE)
+DERIVED = re.compile(r"\b(times|dozen|several|couple)\b", re.IGNORECASE)     # vague quantities: read them, no verdict
+# Numbers written as words, read here on their own (not by `feedback.py`'s parser) so the audit stays a second opinion.
+SPELLED = {w: float(i) for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen twenty".split())} | {w: float(10 * i) for i, w in enumerate(
+        "thirty forty fifty sixty seventy eighty ninety".split(), 3)}
+ONE_AS_A_NUMBER = re.compile(r"\b(?:by|to|from|than|just|only) one\b|\bone (?:more|fewer|less|extra)\b", re.IGNORECASE)
+RATIO = re.compile(r"%|\b(twice|thrice|double[ds]?|halved?|half|triple[ds]?|percent|per cent)\b", re.IGNORECASE)
 
 
 def _fmt(v: float | bool) -> str:           # the same rule as `coach._fmt`
@@ -107,9 +114,20 @@ def hard_problems(line: str, facts: list[fb.Fact]) -> list[str]:
     if fb.ACCENT.search(line):
         out.append("accent")
     allowed = set().union(*(_numbers(by_id[c].text) for c in cited))
-    if any(x not in allowed for x in _numbers(CITE.sub("", line))):
+    body = CITE.sub("", line)
+    if any(x not in allowed for x in _numbers(body)) or any(v not in allowed for v in _spelled(body)):
         out.append("number its facts lack")
+    if RATIO.search(body):
+        out.append("ratio or share its facts lack")
     return out
+
+
+def _spelled(body: str) -> set[float]:
+    """Numbers written as words ("six", "ninety"), plus "one" where it counts (a pronoun is not a number)."""
+    found = {SPELLED[w] for w in re.findall(r"[a-z]+", body.lower()) if w in SPELLED and w != "one"}
+    if ONE_AS_A_NUMBER.search(body):
+        found.add(1.0)
+    return found
 
 
 def soft_hints(line: str) -> list[str]:
