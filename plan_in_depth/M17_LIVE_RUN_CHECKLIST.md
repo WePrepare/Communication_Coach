@@ -1,0 +1,66 @@
+# M17 — live-run checklist
+
+What has **never** been run, in the order that closes the most open items for the least effort. Written 2026-12-13.
+Counts and status live in [`M17_TODO.md`](M17_TODO.md); this file is only the "how to run it for real".
+
+Everything below uses things confirmed in the code on 2026-12-13: `M17_UPSTREAMS=live` switches M17 from fixtures to real
+upstreams (`config.py`); an upstream's address is `<MODULE>_BASE_URL` (`ai_core/dependencies.py`); the feedback model is
+`ai_core.models.resolve("generation")`, default `openai/gpt-oss-120b` on Groq or NVIDIA, keys `GROQ_API_KEY(S)` /
+`NVIDIA_API_KEY(S)`; ports follow 8100+n (M11 8111, M13 8113, M06 8106, M20 8120, M17 8117). The student never types a key:
+**you** put keys in the environment yourself; nothing here asks for them in a chat.
+
+Ticking a box means you ran it and saw the result. Write what you saw in the TODO, with the date.
+
+## 0. Before anything
+- [ ] Clean tree on `main`; `cd Backend && .venv\Scripts\python -m pytest -q` and `ruff check .` pass.
+- [ ] `.venv\Scripts\python scripts\mutation_sweep.py` ends `59 of 59 mutants killed` (about 20 minutes; touch nothing in `Backend/` while it runs).
+
+## 1. Real M11 and M13 (closes "live M13 never reached")
+1. Start M11 (Voice_Engine) and M13 (Evaluation_Engine) from their own repos, with their own setup.
+2. In the shell that starts M17:
+   ```powershell
+   $env:M17_UPSTREAMS = "live"
+   $env:M11_BASE_URL  = "http://127.0.0.1:8111"
+   $env:M13_BASE_URL  = "http://127.0.0.1:8113"
+   ```
+3. Start M17 (`start_coach.bat`) and open `http://127.0.0.1:8117/v1/deps`.
+   - [ ] M11 and M13 both show as reachable. If one is not, that is the finding; stop and record why.
+4. Send one real answer the way M06 does (`README.md`, "Send it an answer"), using a `turn_id` that M13 has scored.
+   - [ ] `GET /v1/coach/turns/{turn_id}/timeline` returns marks whose offsets resolve in the stored transcript (AC-17.1).
+   - [ ] The key-point lane is present because M13 scored it. Then repeat with an unscored turn: the lane is **omitted with a reason**, not empty (EC-17.2).
+   - [ ] With M13 stopped, the same call still answers and says what is missing (rule 3: a missing upstream narrows, never fails).
+
+## 2. A real microphone, in a browser (closes "never tried with a real mic")
+Only you can do this: the built-in browser pane has no microphone.
+1. Start the web app (`cd Frontend && npm run dev`, `http://localhost:5217/coach`) with the live settings above.
+2. Open a drill (for example "Sixty seconds"), allow the microphone, and answer for about 60 s **with a 5 s silence in the middle**.
+   - [ ] Recording continued through the silence and ended only at "I'm done" (this was fixed 2026-12-09 and only seen with a synthetic mic).
+   - [ ] The result screen shows your own words, with fillers, pauses and the wait marked.
+   - [ ] Say "um" three times on purpose: M17's count is at least what you heard and never above it. Recognisers delete fillers, so a low count is expected and must be labelled a minimum.
+3. Say a sentence mostly in Hindi: no filler rate appears for it, and no word in it is counted as a filler (EC-17.5/17.6).
+4. Turn the filler/pace switch on in the coach home.
+   - [ ] Pace, pauses, fillers and the wait disappear from timeline, profile and drills; the answers are still listed.
+
+## 3. A real model writing feedback (AC-17.5, "100 real lines")
+- Keys: set `GROQ_API_KEY` (or `NVIDIA_API_KEY`) in your own shell. Do not paste it anywhere.
+- **There is no script for this yet.** The suite checks the filter on 120 fixed lines, not on model output. To close AC-17.5,
+  a small script is needed that asks the model for 100 feedback lines from 100 different fact sets and counts, per line:
+  mentions accent, states a number its facts lack, cites no fact. Target: zero accent mentions, zero foreign numbers (both are gates).
+- [ ] Script written and run; result recorded with the model id it used.
+
+## 4. M06 and M20 suites with the patches
+- [ ] Copy `Mock_Interview_Engine` and `Course_Viva` to a scratch folder (do not edit the real repos), apply
+  `patches/` there, and run each repo's own full test suite. Record pass counts before and after.
+- [ ] `session_id` and per-word `confidence`: confirm whether each sender now includes them. Without them the "your English
+  is fine" notice and the bad-mic note never appear (see TODO, "Still needs you").
+
+## 5. Measurements that need data from you
+- **AC-17.7 pace.** Record 20 short answers (30–60 s). Count the words by hand, note the duration. Compare to M17's pace; target within 5%.
+- **Detector accuracy.** Take 30–50 real spoken answers, label by hand which of the ten presence concepts each shows, and
+  compare to `detectors.py`. Report precision and recall per concept; the phrase lists have no figures today.
+- **Thresholds.** The 0.25 gap, the per-measure scales, the 0.2 repetition rate, the 1.25 and 1.5 length ratios and the signal
+  weights are all starting values. Tune them only on these real answers, and record the numbers used.
+
+## Not on this list (needs decisions or other teams, not a run)
+Audio retention (store, how long, which consent) · M12 (body language, live nudges, emphasis) · connecting M04/M16 ·
+the pilot for AC-17.8 and AC-17.9 · Svarah clips for AC-17.12 · vernacular support (FR-17.16).
