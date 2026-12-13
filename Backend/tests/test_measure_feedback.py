@@ -154,17 +154,28 @@ def test_reply_shapes_are_named():
     assert shape({**base, "head": "[\"a\" \"b\"]"}) == "starts like a list but is not valid JSON"
 
 
-def test_a_fenced_reply_through_the_real_writer_is_diagnosed(monkeypatch):
-    """The path the owner's run takes: llm.build_writer(post=Recorder(...)) -> JSONDecodeError -> its shape is reported."""
+def test_an_empty_reply_through_the_real_writer_is_diagnosed(monkeypatch):
+    """The path the owner's run takes: llm.build_writer(post=Recorder(...)) -> a failure -> the reply's shape is reported.
+    This is the failure the first real run found: a reasoning model out of tokens, an empty reply, finish_reason "length"."""
     from types import SimpleNamespace
 
     route = SimpleNamespace(model="m", provider=SimpleNamespace(base_url="http://model"), keys=["k"])
     monkeypatch.setattr(llm, "resolve", lambda *a, **k: route)
-    rec = mfb.Recorder(lambda *_a: _reply("```json\n[\"Fillers fell [1]\"]\n```"))
+    rec = mfb.Recorder(lambda *_a: _reply("", finish="length"))
     generate = llm.build_writer(post=rec)
     rep = mfb.run(mfb.fact_sets(5), generate, retries=0, sleep=_no_sleep, last_reply=lambda: rec.last)
-    assert rep["errors"] == {"JSONDecodeError": 5}
-    assert rep["failed_reply_shapes"] == {"wrapped in a code fence": 5}
+    assert rep["errors"] == {"ValueError": 5}
+    assert rep["failed_reply_shapes"] == {"empty reply (cut at the token limit)": 5}
+
+
+def test_a_fenced_reply_is_now_read_not_a_failure(monkeypatch):
+    from types import SimpleNamespace
+
+    route = SimpleNamespace(model="m", provider=SimpleNamespace(base_url="http://model"), keys=["k"])
+    monkeypatch.setattr(llm, "resolve", lambda *a, **k: route)
+    rec = mfb.Recorder(lambda *_a: _reply("```json\n[\"Fillers fell from 9 to 2. [1]\"]\n```"))
+    rep = mfb.run(mfb.fact_sets(5), llm.build_writer(post=rec), retries=0, sleep=_no_sleep, last_reply=lambda: rec.last)
+    assert rep["failed_calls"] == 0
 
 
 def test_without_a_model_it_says_so_and_sends_nothing(monkeypatch, capsys):
