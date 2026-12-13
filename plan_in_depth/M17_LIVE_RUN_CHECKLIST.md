@@ -43,10 +43,21 @@ Only you can do this: the built-in browser pane has no microphone.
 
 ## 3. A real model writing feedback (AC-17.5, "100 real lines")
 - Keys: set `GROQ_API_KEY` (or `NVIDIA_API_KEY`) in your own shell. Do not paste it anywhere.
-- **There is no script for this yet.** The suite checks the filter on 120 fixed lines, not on model output. To close AC-17.5,
-  a small script is needed that asks the model for 100 feedback lines from 100 different fact sets and counts, per line:
-  mentions accent, states a number its facts lack, cites no fact. Target: zero accent mentions, zero foreign numbers (both are gates).
-- [ ] Script written and run; result recorded with the model id it used.
+- The script is `Backend/scripts/measure_feedback.py`. The suite alone only checks the filter on 120 fixed lines; this asks the
+  real model (the one the app uses) to phrase 100 seeded, synthetic fact sets in the shapes `coach.py` writes. No student data is sent.
+  ```powershell
+  cd Backend
+  .venv\Scripts\python scripts\measure_feedback.py --dry-run     # look at the fact sets first, calls nothing
+  .venv\Scripts\python scripts\measure_feedback.py --out feedback.json
+  ```
+  It reports RAW lines (what the model got wrong before the filter, and why) and SHOWN lines (what a student would see),
+  and audits the shown lines with a second checker that does not reuse `check_line`, so a broken filter cannot hide itself.
+  **Gate:** zero HARD problems among shown lines (accent word, no citation, a number the facts lack).
+  The SOFT hints it lists ("sounds", "twice", "%") do not fail the gate: read them.
+  Exit code 0 PASS · 1 FAIL · 2 no model configured · 3 INCONCLUSIVE (under 100 lines, or over 10% of calls failed).
+- [ ] Run it with your key set; paste the summary into the TODO with the model id, the date and the seed (17).
+- [ ] Read the soft hints and the cut lines in `feedback.json`; decide whether any rule needs widening.
+- Limits to state when you report it: synthetic values, one model on one day, temperature 0.3 as in production.
 
 ## 4. M06 and M20 suites with the patches
 - [ ] Copy `Mock_Interview_Engine` and `Course_Viva` to a scratch folder (do not edit the real repos), apply

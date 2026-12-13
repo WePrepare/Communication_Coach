@@ -16,7 +16,7 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 | Live wiring | real backend + real Vite dev server: ingest → profile focus → timeline → re-answer comparison all work through `:5217`'s proxy |
 | Patches | M06 and M20 patches `patch --dry-run` clean, compile, and the M20 sender was run against a live M17 (answer landed, timeline built) |
 
-Counted 2026-12-13 on Windows, on `feat/m17-spec` + `dec-10-ui` merged into `main` (PR #8): backend **217 pass, 3 skipped**, ruff clean; frontend typecheck clean, **25 tests pass**, `vite build` OK. Not run on that date: a browser, a real microphone, the real M11/M13. The mutation sweep was run later the same day (row above). Next: [`M17_LIVE_RUN_CHECKLIST.md`](M17_LIVE_RUN_CHECKLIST.md).
+Counted 2026-12-13 on Windows, on `feat/m17-spec` + `dec-10-ui` merged into `main` (PR #8): backend **217 pass, 3 skipped** (228 pass after the AC-17.5 script's 11 tests were added), ruff clean; frontend typecheck clean, **25 tests pass**, `vite build` OK. Not run on that date: a browser, a real microphone, the real M11/M13. The mutation sweep was run later the same day (row above). Next: [`M17_LIVE_RUN_CHECKLIST.md`](M17_LIVE_RUN_CHECKLIST.md).
 
 ## The plan on `todo` (found and built 2026-12-10)
 The original M17 spec is on this repo's `todo` branch. The build guide was written without it. Its §-numbers and
@@ -97,7 +97,7 @@ M06 followed up the same day: its sender now carries the wait and word timings (
 | 17.2 no typed pace/pause/filler | **pass** (schema + payload; stored nulls, not zeros) |
 | 17.3 strangers refused | **pass** (`assert_refuses_strangers` + `assert_service_only`; also body-scoped, turn-id and session-id owners) |
 | 17.4 M04 only `communication` | **pass for the builder** (never sent) |
-| 17.5 feedback lines | filter-level pass on 120 fixed lines; **the real AC (100 MODEL lines) not run** — no model key here |
+| 17.5 feedback lines | filter-level pass on 120 fixed lines. **The real AC (100 MODEL lines) is not run yet**: `scripts/measure_feedback.py` is written and tested with fake models (11 tests; the audit was shown to catch a broken filter), but it has never been run against a real model because that needs a key in the owner's environment. See `M17_LIVE_RUN_CHECKLIST.md` §3 |
 | 17.6 filler accuracy | **measured**: on M11's annotated probe (`Voice_Engine/research/fillers`, 97 true fillers, M11's production prompt) precision **0.985** (65/66), recall **0.670** (65/97 = Whisper's ceiling, M11's own "two in three"); **0 invented** on 20 clean clips; M17's um/uh count equals M11's on all 200 clips. Limits: one American speaker, count-level match, only um/uh (the corpus annotates filled pauses only) |
 | 17.7 pace vs hand count | **not measurable**: no clips with hand counts or durations. Pace = words / duration, unit-tested |
 | 17.8 / 17.9 | pilot metrics; need real students |
