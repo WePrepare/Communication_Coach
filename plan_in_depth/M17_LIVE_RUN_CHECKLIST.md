@@ -57,7 +57,10 @@ Only you can do this: the built-in browser pane has no microphone.
   Exit code 0 PASS · 1 FAIL · 2 no model configured · 3 INCONCLUSIVE (under 100 lines, or over 10% of calls failed).
 - [x] First run 2026-12-13: INCONCLUSIVE (18% of calls failed; see the TODO's AC-17.5 row). Run again with `--delay 2` to stay under
   the rate limit; the summary now names what each failed reply looked like (code fence, cut off at the token limit, prose...).
-- [ ] A run that finishes with under 10% failed calls, summary pasted into the TODO with the model id, the date and the seed (17).
+- [x] Second run 2026-12-13: INCONCLUSIVE again (19% failed), but it named the cause: the reasoning model ran out of its 600-token
+  cap (12 empty replies, 5 cut off). Fixed in `llm.py` (cap 2000, tolerant parse).
+- [ ] A run that finishes with under 10% failed calls, with the fixed `llm.py`, summary pasted into the TODO with the model id,
+  the date and the seed (17). If 429s remain, use `--delay 3`.
 - [ ] Read the soft hints and the cut lines in `feedback.json`; decide whether any rule needs widening.
 - Limits to state when you report it: synthetic values, one model on one day, temperature 0.3 as in production.
 
