@@ -12,3 +12,6 @@ __pycache__/
 
 # launch.ps1's PID files
 .run/
+
+# the AC-17.5 audit's full record (scripts/measure_feedback.py --out): model output, keep it local
+Backend/feedback*.json

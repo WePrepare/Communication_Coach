@@ -134,10 +134,46 @@ def _error_name(exc: Exception) -> str:
     return f"{type(exc).__name__}{f' {code}' if code else ''}"
 
 
+class Recorder:
+    """Wraps the HTTP call `llm.build_writer(post=...)` makes, and remembers the last reply's SHAPE (the start of the
+    text, why the model stopped, token use) so a reply that failed to parse can be diagnosed. It is handed the key by
+    the caller, passes it straight through, and never stores or prints it."""
+
+    def __init__(self, post: Callable[..., dict]):
+        self._post, self.last = post, None
+
+    def __call__(self, url: str, key: str, body: dict, timeout: float) -> dict:
+        self.last = None                                   # a call that raises (HTTP 429...) leaves no reply
+        got = self._post(url, key, body, timeout)
+        choice = (got.get("choices") or [{}])[0]
+        text = (choice.get("message") or {}).get("content") or ""
+        self.last = {"finish_reason": choice.get("finish_reason"), "usage": got.get("usage"),
+                     "max_tokens_asked": body.get("max_tokens"), "chars": len(text),
+                     "head": text[:300], "tail": text[-120:] if len(text) > 300 else ""}
+        return got
+
+
+def reply_shape(reply: dict | None) -> str:
+    """One word for what a failed reply looked like."""
+    if reply is None:
+        return "no reply (the call itself failed)"
+    text = (reply["head"] or "").lstrip()
+    if not text:
+        return "empty reply" + (" (cut at the token limit)" if reply["finish_reason"] == "length" else "")
+    if reply["finish_reason"] == "length":
+        return "cut off at the token limit"
+    if text.startswith("```"):
+        return "wrapped in a code fence"
+    if not text.startswith("["):
+        return "prose or an object, not a list"
+    return "starts like a list but is not valid JSON"
+
+
 def run(sets: list[list[fb.Fact]], generate: Callable[[list[fb.Fact]], list[str]], *,
         check: Callable[[str, list[fb.Fact]], str | None] = fb.check_line, delay: float = 0.0, retries: int = 2,
-        sleep: Callable[[float], None] = time.sleep, say: Callable[[str], None] = lambda _s: None) -> dict:
-    records, raw_reasons, errors = [], Counter(), Counter()
+        sleep: Callable[[float], None] = time.sleep, say: Callable[[str], None] = lambda _s: None,
+        last_reply: Callable[[], dict | None] = lambda: None) -> dict:
+    records, raw_reasons, errors, shapes = [], Counter(), Counter(), Counter()
     raw_total = shown_total = fallbacks = empty = 0
     hard_shown: list[dict] = []
     hints: list[dict] = []
@@ -148,8 +184,10 @@ def run(sets: list[list[fb.Fact]], generate: Callable[[list[fb.Fact]], list[str]
         except Exception as exc:  # noqa: BLE001
             rec["error"] = _error_name(exc)
             errors[rec["error"]] += 1
+            rec["reply"] = last_reply()
+            shapes[reply_shape(rec["reply"])] += 1
             records.append(rec)
-            say(f"  set {i:3}/{len(sets)}  ERROR {rec['error']}")
+            say(f"  set {i:3}/{len(sets)}  ERROR {rec['error']}: {reply_shape(rec['reply'])}")
             continue
         rec["raw"] = raw
         raw_total += len(raw)
@@ -173,7 +211,8 @@ def run(sets: list[list[fb.Fact]], generate: Callable[[list[fb.Fact]], list[str]
             sleep(delay)
     calls = len(sets)
     failed = sum(errors.values())
-    out = {"sets": calls, "failed_calls": failed, "errors": dict(errors), "raw_lines": raw_total,
+    out = {"sets": calls, "failed_calls": failed, "errors": dict(errors), "failed_reply_shapes": dict(shapes),
+           "raw_lines": raw_total,
            "raw_cut": sum(raw_reasons.values()), "raw_cut_by_reason": dict(raw_reasons),
            "shown_lines": shown_total, "sets_with_no_model_line_shown": fallbacks,
            "sets_with_empty_reply": empty, "hard_problems_shown": hard_shown, "soft_hints_shown": hints,
@@ -191,6 +230,7 @@ def summary(rep: dict, model: str = "?") -> str:
     lines = [
         f"AC-17.5 feedback audit · model {model} · {rep['sets']} fact sets",
         f"  calls failed:             {rep['failed_calls']} {rep['errors'] or ''}",
+        f"    what failed replies were: {rep['failed_reply_shapes'] or 'n/a'}",
         f"  RAW lines from the model: {raw}; cut by the filter: {cut} ({share})",
         f"    by reason:              {rep['raw_cut_by_reason'] or 'none'}",
         f"  SHOWN lines:              {rep['shown_lines']}; sets where no model line survived (numbers only): "
@@ -227,8 +267,9 @@ def main(argv: list[str] | None = None) -> int:
             print("  " + " | ".join(f"[{f.id}] {f.text}" for f in s))
         return 0
 
-    from backend_M17_Communication_Coach.llm import build_writer  # noqa: PLC0415 - only when a model is wanted
-    generate = build_writer()
+    from backend_M17_Communication_Coach import llm  # noqa: PLC0415 - only when a model is wanted
+    recorder = Recorder(llm._post)  # noqa: SLF001 - the app's own HTTP call, wrapped so a bad reply can be looked at
+    generate = llm.build_writer(post=recorder)
     if generate is None:
         print("No model configured: set GROQ_API_KEY (or NVIDIA_API_KEY) in your environment, then run again.\n"
               "Nothing was sent and nothing was measured.")
@@ -237,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
     route = resolve("generation", job_env="M17_MODEL_FEEDBACK")
     model = getattr(route, "model", "?")
     print(f"Asking {model} to phrase {len(sets)} fact sets (about {len(sets) * args.delay:.0f} s of pauses)...")
-    rep = run(sets, generate, delay=args.delay, retries=args.retries, say=print)
+    rep = run(sets, generate, delay=args.delay, retries=args.retries, say=print, last_reply=lambda: recorder.last)
     rep["model"], rep["seed"] = model, args.seed
     print(summary(rep, model))
     if args.out:

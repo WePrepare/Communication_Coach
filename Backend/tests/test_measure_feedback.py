@@ -94,6 +94,60 @@ def test_too_few_lines_is_inconclusive():
     assert rep["verdict"] == "INCONCLUSIVE"
 
 
+def _reply(content, finish="stop"):
+    return {"choices": [{"message": {"content": content}, "finish_reason": finish}],
+            "usage": {"completion_tokens": 7}}
+
+
+def test_the_recorder_remembers_a_replys_shape_and_never_the_key():
+    rec = mfb.Recorder(lambda url, key, body, timeout: _reply('["a [1]"]'))
+    rec("http://model", "SECRET-KEY-123", {"max_tokens": 600, "model": "m"}, 5.0)
+    assert rec.last["finish_reason"] == "stop" and rec.last["max_tokens_asked"] == 600 and rec.last["chars"] == 9
+    assert "SECRET-KEY-123" not in repr(rec.last)
+
+
+def test_the_recorder_forgets_the_last_reply_when_the_next_call_itself_fails():
+    calls = iter([_reply("[]"), OSError("429")])
+
+    def post(*_a):
+        nxt = next(calls)
+        if isinstance(nxt, Exception):
+            raise nxt
+        return nxt
+    rec = mfb.Recorder(post)
+    rec("u", "k", {}, 1.0)
+    assert rec.last is not None
+    try:
+        rec("u", "k", {}, 1.0)
+    except OSError:
+        pass
+    assert rec.last is None             # a stale success must not be blamed for a rate-limit
+
+
+def test_reply_shapes_are_named():
+    shape = mfb.reply_shape
+    base = {"finish_reason": "stop", "usage": None, "max_tokens_asked": 600, "chars": 5, "tail": ""}
+    assert shape(None).startswith("no reply")
+    assert shape({**base, "head": "", "finish_reason": "length"}) == "empty reply (cut at the token limit)"
+    assert shape({**base, "head": "[\"a\", \"b", "finish_reason": "length"}) == "cut off at the token limit"
+    assert shape({**base, "head": "```json\n[\"a\"]\n```"}) == "wrapped in a code fence"
+    assert shape({**base, "head": "Here are the lines: [\"a\"]"}) == "prose or an object, not a list"
+    assert shape({**base, "head": "[\"a\" \"b\"]"}) == "starts like a list but is not valid JSON"
+
+
+def test_a_fenced_reply_through_the_real_writer_is_diagnosed(monkeypatch):
+    """The path the owner's run takes: llm.build_writer(post=Recorder(...)) -> JSONDecodeError -> its shape is reported."""
+    from types import SimpleNamespace
+
+    route = SimpleNamespace(model="m", provider=SimpleNamespace(base_url="http://model"), keys=["k"])
+    monkeypatch.setattr(llm, "resolve", lambda *a, **k: route)
+    rec = mfb.Recorder(lambda *_a: _reply("```json\n[\"Fillers fell [1]\"]\n```"))
+    generate = llm.build_writer(post=rec)
+    rep = mfb.run(mfb.fact_sets(5), generate, retries=0, sleep=_no_sleep, last_reply=lambda: rec.last)
+    assert rep["errors"] == {"JSONDecodeError": 5}
+    assert rep["failed_reply_shapes"] == {"wrapped in a code fence": 5}
+
+
 def test_without_a_model_it_says_so_and_sends_nothing(monkeypatch, capsys):
     monkeypatch.setattr(llm, "build_writer", lambda *a, **k: None)
     assert mfb.main(["--sets", "5"]) == 2
