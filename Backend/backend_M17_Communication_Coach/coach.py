@@ -52,6 +52,7 @@ LABEL = {
     "unfinished_ending": "Left unfinished", "word_count": "Words", "short_answer": "Short answer",
     "recovered_after_cut_in": "Got back to your point after being cut in on", "sentence_count": "Sentences",
     "signposts": "Said what was coming", "states_result": "Said how it turned out",
+    "opens_with_warmup": "Opened with a warm-up instead of the answer",
     "ownership_share": "Share of I (against we)",
 }
 MIC_NOTE = ("The recogniser was unsure of much of this answer. That is usually the microphone or the room: try a headset "
