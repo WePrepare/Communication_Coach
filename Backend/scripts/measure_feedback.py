@@ -48,7 +48,8 @@ MIN_RAW_LINES = 100          # AC-17.5 says 100 lines; fewer than that proves no
 MAX_ERROR_SHARE = 0.10       # more failed calls than this and the run says nothing about the model
 MAX_RETRY_WAIT = 90.0        # seconds: a provider asking for longer than this is out of quota, not busy
 
-BOOLEAN = ("ramble_flag", "unfinished_ending", "short_answer", "recovered_after_cut_in", "signposts", "states_result")
+BOOLEAN = ("ramble_flag", "unfinished_ending", "short_answer", "recovered_after_cut_in", "signposts", "states_result",
+           "opens_with_warmup")
 NUMERIC = {                  # measure -> (low, high, decimals); values invented, shapes as `coach._fmt` writes them
     "fillers_per_100w": (0, 15, 1), "hedges_per_100w": (0, 10, 1), "pauses_over_1500ms": (0, 9, 0),
     "time_to_first_word_ms": (300, 9000, -2), "pace_wpm": (70, 220, 0), "run_on_sentences": (0, 6, 0),

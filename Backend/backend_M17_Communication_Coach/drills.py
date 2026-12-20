@@ -19,7 +19,8 @@ class Drill:
 CATALOGUE: tuple[Drill, ...] = (
     Drill("answer_first", "Answer first", ("answer_structuring",),
           "Answer a direct question; sentence one must be the answer.", 90,
-          ("mean_sentence_words", "ramble_flag", "time_to_first_word_ms"), "strong_concept_question"),
+          ("opens_with_warmup", "mean_sentence_words", "ramble_flag", "time_to_first_word_ms"),
+          "strong_concept_question"),
     Drill("sixty_seconds", "Sixty seconds", ("summarising_concisely",),
           "Explain a concept you know well in 60 seconds.", 60,
           ("run_on_sentences", "word_count"), "strong_concept_question"),

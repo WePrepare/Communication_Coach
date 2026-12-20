@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from .models import Measure
 
 LOWER_IS_BETTER = {"fillers_per_100w", "hedges_per_100w", "pauses_over_1500ms", "time_to_first_word_ms",
-                   "restarts", "run_on_sentences", "ramble_flag", "unfinished_ending", "sentence_count"}
+                   "restarts", "run_on_sentences", "ramble_flag", "unfinished_ending", "sentence_count",
+                   "opens_with_warmup"}
 HIGHER_IS_BETTER = {"reasons_given", "recovered_after_cut_in", "signposts", "states_result", "ownership_share"}
 #: Length is not quality (guide D9). A rate per 100 words falls when clean sentences are added, so a longer answer
 #: cannot be credited with an improvement in one. Past this ratio of the baseline's length, "better" is withheld.

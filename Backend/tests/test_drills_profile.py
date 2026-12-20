@@ -129,6 +129,24 @@ def test_attempt_on_a_drill_with_no_baseline_says_nothing_to_compare_and_never_i
     assert r["timeline"]["lanes"]["words"] and r["disposition"] == "coaching" and r["words_by"] == "numbers"
 
 
+def test_answer_first_drill_says_whether_the_first_sentence_was_the_answer(client):
+    """Row 29 of the 20 Dec live run: the drill returned structure numbers but nothing on the one thing it is for."""
+    cid = "d-first-sentence"
+    sid = lambda: client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "answer_first"}, headers=me(cid)).json()  # noqa: E731
+    body = lambda t: {"text": t, "words": words(t), "question_end_ms": 1000}   # noqa: E731
+    asked = "What is a hash map? " + CLEAN
+    url = lambda s: f"/v1/coach/sessions/{s['id']}/attempts"   # noqa: E731
+    first = sid()
+    r1 = client.post(url(first), json=body(asked), headers=me(cid)).json()
+    assert r1["timeline"]["measures"]["opens_with_warmup"]["value"] is True
+    second = sid()
+    r2 = client.post(url(second), json=body(CLEAN), headers=me(cid)).json()
+    by = {c["measure"]: c for c in r2["comparison"]}
+    assert by["opens_with_warmup"]["label"] == "Opened with a warm-up instead of the answer"
+    assert (by["opens_with_warmup"]["before"], by["opens_with_warmup"]["after"]) == (True, False)
+    assert by["opens_with_warmup"]["verdict"] == "better"
+
+
 def test_re_answer_compares_with_the_original_and_feedback_cites_only_real_numbers(client):
     cid = "d-re"
     send(client, cid, "orig", UMMY, question="Explain how a hash map works.")

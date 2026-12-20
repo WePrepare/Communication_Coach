@@ -33,12 +33,37 @@ POSITIVE = {
                             "As a result the page loaded faster. " + NEUTRAL, "the problem was"),
     "signposts": ("I'll give you the what, then the why. " + NEUTRAL, "i'll give you"),
     "states_result": (NEUTRAL + " In the end the page loaded faster.", "in the end"),
+    "opens_with_warmup": ("Well, " + NEUTRAL.lower(), "well"),
 }
 
 
 def present(name, text, **kw):
     m = compute_measures(make_turn(text, **kw))[name]
     return m
+
+
+@pytest.mark.parametrize("opening", [
+    "Um, " + NEUTRAL,
+    "So basically " + NEUTRAL.lower(),
+    "That's a good question. " + NEUTRAL,
+    "What is a hash map? " + NEUTRAL,                          # the question put back (row 29 of the 20 Dec live run)
+    "How does a hash map work? A hash map hashes the key to a bucket. Lookup is constant time.",
+])
+def test_answer_first_marks_a_first_sentence_that_is_not_the_answer(opening):
+    m = present("opens_with_warmup", opening)
+    assert m.value is True and m.spans
+    first_sentence_end = opening.index(".") if "?" not in opening else opening.index("?")
+    assert all(e <= first_sentence_end + 1 for _, e in m.spans)   # the mark sits in the first sentence
+
+
+@pytest.mark.parametrize("opening", [
+    NEUTRAL,
+    "Constant time on average. " + NEUTRAL,
+    "Let me think about the edge cases first. " + NEUTRAL,         # the think-aloud habit, not a warm-up
+    NEUTRAL + " Is that clear? Well, that is the idea. Um, yes.",   # warm-up words later are not the opening
+])
+def test_answer_first_is_not_marked_when_the_answer_comes_first(opening):
+    assert present("opens_with_warmup", opening).value is False
 
 
 @pytest.mark.parametrize("name", sorted(POSITIVE))
@@ -58,7 +83,7 @@ def test_a_plain_technical_answer_shows_none_of_them(name):
 
 def test_every_presence_detector_has_a_test_and_a_concept():
     assert set(d.PRESENCE) == set(POSITIVE)
-    assert set(d.CONCEPT_PRESENCE.values()) == set(d.PRESENCE) - {"signposts", "states_result"}   # drill-only flags
+    assert set(d.CONCEPT_PRESENCE.values()) == set(d.PRESENCE) - {"signposts", "states_result", "opens_with_warmup"}   # drill-only
 
 
 @pytest.mark.gate

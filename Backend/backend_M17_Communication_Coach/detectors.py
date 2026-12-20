@@ -175,6 +175,37 @@ def signposts(text: str) -> list[sp.Span]:
     return [s for s in _spans(text, _SIGNPOST, "signpost") if any(a.start <= s.start < a.end for a in first)]
 
 
+_WARM_UP_WORD = re.compile(r"(?:um+|uh+|er+m?|hmm+|well|okay|ok|yeah|so|basically)(?![a-z'])")
+_WARM_UP_PHRASE = _alt("that's a good question", "good question", "great question", "interesting question",
+                       "that's a tough one", "how do i put this")
+
+
+def opens_with_warmup(text: str) -> list[sp.Span]:
+    """The first sentence is not an answer: a question put back, a filler or "well, so...", or a compliment on the
+    question (drill ``answer_first``). The habit is flagged where it shows; an answer that starts straight in has
+    nothing to mark. The question itself is not visible here, so what counts as "the answer" is what it is not.
+
+    Only the first sentence is read, so padding after it changes nothing. "Let me think" is not marked: it is the
+    habit the think-aloud drill asks for."""
+    sents = sp.sentence_spans(text)
+    if not sents:
+        return []
+    first = sents[0]
+    low = sp.fold(text)
+    start = first.start
+    while start < first.end and low[start].isspace():
+        start += 1
+    lead = _WARM_UP_WORD.match(low, start)
+    if lead:
+        return [sp.Span(lead.start(), lead.end(), "warm_up")]
+    phrase = next((m for m in _WARM_UP_PHRASE.finditer(low) if first.start <= m.start() < first.end), None)
+    if phrase:
+        return [sp.Span(phrase.start(), phrase.end(), "warm_up")]
+    if first.of(text).rstrip().endswith("?"):
+        return [sp.Span(first.start, first.end, "warm_up")]
+    return []
+
+
 def states_result(text: str) -> list[sp.Span]:
     """Said how it turned out."""
     return sorted(_spans(text, _RESULT_WORDS, "result") + [s for s in quantifies_impact(text)],
@@ -195,6 +226,7 @@ PRESENCE = {
     "tells_project_story": tells_project_story,
     "signposts": signposts,
     "states_result": states_result,
+    "opens_with_warmup": opens_with_warmup,
 }
 
 #: concept -> the presence measure that shows it, read from the transcript. ``handling_interruptions`` has no honest
