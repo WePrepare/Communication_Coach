@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 38 passages (32 drafts)
+- Reading: 42 passages (36 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -2696,6 +2696,290 @@ Why: The paragraph lists features that 'reduce the need for machines': their val
 Line: “it is worth asking whether the shape of the thing itself could do some of the work”
 
 Why: It is the paragraph's own advice: a problem can sometimes be designed away.
+
+### `rd_forecast` · What a chance of rain means · draft · 470 words
+
+> A weather forecast that says there is a sixty per cent chance of rain tomorrow is one of the most commonly misunderstood statements people hear. Some think it means rain will fall over sixty per cent of the area; others, that it will rain for sixty per cent of the day. Neither is right. It means that, on days with conditions like tomorrow's, rain falls at a given place about six times out of ten.
+>
+> Forecasts are built this way because the atmosphere cannot be predicted exactly. Forecasters run computer models of the weather many times, each starting from slightly different measurements, because the measurements themselves are never perfect. If most runs produce rain, the chance is high; if they disagree, it is lower. The percentage is an honest summary of that uncertainty.
+>
+> People often judge a forecast unfairly. If it said sixty per cent and the day stayed dry, they say the forecast was wrong. But a sixty per cent chance means it will stay dry on about four days out of ten that look like this one. A single dry day cannot show that the forecast was wrong, any more than a single coin landing on heads shows that the coin is unfair.
+>
+> The right way to judge a forecaster is over many forecasts. If, across all the days they gave sixty per cent, it rained on roughly six in ten, the forecaster is well calibrated, and their numbers can be trusted. If it rained on only three in ten, they are overstating the risk. This kind of checking is how weather services improve their models year after year.
+>
+> Useful decisions come from combining the chance with the cost of being wrong. A twenty per cent chance of rain may not justify carrying an umbrella on a short walk, but it may well justify moving a wedding out of an open field. The same chance leads to different actions because the consequences differ. A forecast gives the odds; the person deciding must supply the stakes.
+>
+> This way of thinking is useful far beyond weather. Doctors describe the chance that a treatment will work, engineers estimate the chance that a part will fail, and project managers judge the chance that a deadline will slip. In each case, a single outcome says little about whether the estimate was good, and a sensible decision weighs the chance against what is at risk.
+>
+> Interviewers sometimes test exactly this. A question such as 'how confident are you in this design?' or 'what could make this plan fail?' invites the candidate to think in probabilities rather than certainties. Candidates who can say 'this is likely to work, but here is the main risk and what I would do about it' show a maturity that a confident 'it will definitely work' does not.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why weather forecasts are usually wrong.
+- (b) What a stated chance of rain means, how to judge forecasts fairly, and how to decide using chances.  **← answer**
+- (c) How computers predict the weather exactly.
+- (d) Why weddings should not be held outdoors.
+
+Line: “It means that, on days with conditions like tomorrow's, rain falls at a given place about six times out of ten.”
+
+Why: The passage explains the meaning, then fair judging (third and fourth paragraphs), then deciding with chances; the second paragraph says weather cannot be predicted exactly.
+
+**Q2** (detail) According to the passage, why do forecasters run their models many times?
+
+- (a) To save money.
+- (b) The measurements are never perfect, so each run starts from slightly different ones.  **← answer**
+- (c) Computers often crash.
+- (d) To produce a separate forecast for each city.
+
+Line: “each starting from slightly different measurements, because the measurements themselves are never perfect”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) A forecaster said 'sixty per cent chance of rain' and the day stayed dry. What follows, according to the passage?
+
+- (a) The forecast was wrong.
+- (b) That day alone cannot show the forecast was wrong, since dry days are expected about four times in ten.  **← answer**
+- (c) The forecaster should be replaced.
+- (d) It will rain the next day instead.
+
+Line: “A single dry day cannot show that the forecast was wrong”
+
+Why: Sixty per cent leaves four days in ten dry; only many forecasts together can show whether the numbers were right.
+
+**Q4** (vocabulary) What does it mean that a forecaster is 'well calibrated'?
+
+- (a) Their instruments are new.
+- (b) Over many forecasts, their stated chances match how often the event actually happens.  **← answer**
+- (c) They are never wrong.
+- (d) They give the same forecast every day.
+
+Line: “If, across all the days they gave sixty per cent, it rained on roughly six in ten, the forecaster is well calibrated”
+
+Why: The fourth paragraph defines the term by its test.
+
+**Q5** (application) There is a twenty per cent chance of rain. Which decision best follows the passage's advice?
+
+- (a) Cancel every outdoor plan, since rain is possible.
+- (b) Weigh the chance against the cost of being wrong: skip the umbrella on a short walk, but reconsider an expensive open-air event.  **← answer**
+- (c) Ignore the forecast, since twenty per cent is small.
+- (d) Wait until the forecast says zero per cent.
+
+Line: “A forecast gives the odds; the person deciding must supply the stakes.”
+
+Why: The fifth paragraph uses this very chance to show that the same odds lead to different actions.
+
+### `rd_qwerty` · Why the keyboard looks the way it does · draft · 456 words
+
+> The letters on almost every keyboard in the world begin, along the top row, with Q, W, E, R, T and Y. Few people have ever asked why. The arrangement is not the easiest to learn, nor, by many accounts, the fastest to type on. It is simply the one everybody uses, and that turns out to be the most important fact about it.
+>
+> The layout dates from the early days of mechanical typewriters in the nineteenth century. It is often said that the letters were arranged to slow typists down so the machines would not jam, though historians disagree about how true this is. What is clear is that the arrangement was settled for the machines and needs of that time, not for the computers and phones on which most typing now happens.
+>
+> Other layouts have been designed since, some arranged so that the most common letters sit under the strongest fingers. Their supporters claim they are more comfortable and somewhat faster. Yet they have never come close to replacing the familiar arrangement. The reason is not that the new layouts are worse, but that switching has costs that no single person can avoid.
+>
+> Consider what a switch would require. Millions of people have spent years learning to type without looking, and that skill would be lost overnight. Every shared computer in an office or library would need to suit everyone at once. Training courses, manuals and keyboards would all need replacing. For any one person, learning a new layout means being slow and frustrated for months, while everyone around them continues with the old one.
+>
+> Economists call this kind of situation path dependence: a choice made early, for reasons that may no longer matter, shapes what is possible later because so much gets built on top of it. Once enough people, machines and habits depend on a standard, its value comes less from its own design than from the fact that everybody already uses it. Being shared becomes its greatest strength.
+>
+> Path dependence appears in many places. Railway lines in some countries run on different track widths because of decisions taken generations ago, making it hard for trains to cross from one network to another. Old software systems remain in use in banks and governments because replacing them would disturb everything connected to them. Early choices cast long shadows.
+>
+> For engineers designing anything that others will build on, from a data format to a programming interface, the lesson is sobering. A decision that seems small and temporary today may still be in use decades later, long after its original reasons have been forgotten. Choosing carefully at the start is far cheaper than trying to change course once a whole system depends on the choice.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) The familiar keyboard layout is the fastest way to type.
+- (b) An early choice can stay in use long after its reasons have gone, because so much comes to depend on it.  **← answer**
+- (c) Typewriters were badly designed.
+- (d) Everyone should learn a new keyboard layout.
+
+Line: “a choice made early, for reasons that may no longer matter, shapes what is possible later because so much gets built on top of it”
+
+Why: The keyboard is the main example; the passage is about path dependence, with railways and software as further cases.
+
+**Q2** (detail) According to the passage, what do historians disagree about?
+
+- (a) When the typewriter was invented.
+- (b) Whether the letters were arranged to stop the machines from jamming.  **← answer**
+- (c) Who invented the keyboard.
+- (d) How many people use the layout.
+
+Line: “historians disagree about how true this is”
+
+Why: The second paragraph reports the jamming story and the disagreement about it.
+
+**Q3** (inference) Why has no better layout replaced the familiar one?
+
+- (a) The newer layouts are much worse.
+- (b) Switching would cost people their typing habits and mean replacing shared equipment, a cost nobody can avoid alone.  **← answer**
+- (c) Keyboards cannot be manufactured differently.
+- (d) The law forbids other layouts.
+
+Line: “switching has costs that no single person can avoid”
+
+Why: The third paragraph says the new layouts are not worse; the fourth lists the costs of switching.
+
+**Q4** (vocabulary) What does 'being shared becomes its greatest strength' mean?
+
+- (a) The layout is best because many people own keyboards.
+- (b) The layout's value now comes mainly from everyone already using it, not from its design.  **← answer**
+- (c) Keyboards are often shared in offices.
+- (d) The layout was designed by a group.
+
+Line: “its value comes less from its own design than from the fact that everybody already uses it”
+
+Why: The sentence before it explains the phrase.
+
+**Q5** (application) A team is designing a data format that other companies will build on. What would the writer advise?
+
+- (a) Choose quickly and change it later if needed.
+- (b) Choose carefully now, since the format may stay in use for decades and be costly to change.  **← answer**
+- (c) Copy the keyboard layout.
+- (d) Let each company use its own format.
+
+Line: “Choosing carefully at the start is far cheaper than trying to change course once a whole system depends on the choice.”
+
+Why: The last paragraph names data formats as exactly this kind of choice.
+
+### `rd_multitasking` · The myth of multitasking · draft · 469 words
+
+> Many students study with a phone beside the book, a chat window open and music playing, and feel that they are getting several things done at once. It certainly feels efficient. But for tasks that need thought, the mind does not really work on two things at once. What feels like multitasking is usually rapid switching, and each switch has a cost that is easy to miss.
+>
+> When attention moves from one task to another, it takes time to settle. The mind has to recall where it was, what it was trying to do and what the next step was. For a simple task this takes a moment; for a hard problem, such as a proof or a tricky piece of code, it can take several minutes to rebuild the chain of thought. A quick look at a message can cost far more time than the look itself.
+>
+> There is also a cost in quality. Work done in short fragments tends to be shallower, because deep understanding depends on holding several ideas in mind at once and seeing how they connect. Each interruption scatters those ideas, and the student returns to the start of the reasoning rather than its middle. Errors become more likely, and the most difficult parts of a subject are the ones that suffer most.
+>
+> Some combinations do work. People can walk and talk, or listen to music while doing a routine task, because one of the activities needs little attention. The trouble arises when both tasks demand thought: reading while following a conversation, or writing while answering messages. Then the two compete for the same limited attention, and both are done worse than either would be alone.
+>
+> Oddly, people who switch tasks often believe they are especially good at it. The feeling of being busy is mistaken for being productive, and the small rewards of each new message keep the habit going. When their work is compared with work done in focused blocks, the switchers usually turn out to have done less, and done it less well, than they thought.
+>
+> The practical alternative is to batch similar tasks and protect blocks of focused time. Reading or problem-solving can be done in uninterrupted sessions of thirty to ninety minutes, with the phone in another room and notifications off. Messages can be answered together at set times. The total time spent may be the same, but far less of it is lost to the cost of starting again.
+>
+> This habit matters beyond study. Many jobs that graduates enter are full of interruptions, from chat messages to meetings, and the people who produce the most careful work are often those who guard some part of their day from them. Learning to focus deeply is not an old-fashioned skill. It is becoming rarer, and therefore more valuable.
+
+**Q1** (main_idea) What is the main point of the passage?
+
+- (a) Students should never listen to music.
+- (b) Doing two thoughtful tasks at once is really switching between them, which costs time and quality; focused blocks work better.  **← answer**
+- (c) Phones should be banned in colleges.
+- (d) Some people are naturally good at multitasking.
+
+Line: “What feels like multitasking is usually rapid switching, and each switch has a cost that is easy to miss.”
+
+Why: The fourth paragraph says music with a routine task is fine, and the fifth says those who think they are good at switching usually are not.
+
+**Q2** (detail) According to the passage, which combination of activities can work?
+
+- (a) Reading while following a conversation.
+- (b) Writing while answering messages.
+- (c) Listening to music while doing a routine task.  **← answer**
+- (d) Solving a proof while chatting.
+
+Line: “listen to music while doing a routine task”
+
+Why: The fourth paragraph says it works because one of the activities needs little attention; the others pair two tasks that both need thought.
+
+**Q3** (inference) Why can a quick look at a message cost 'far more time than the look itself'?
+
+- (a) Messages are usually long.
+- (b) After the look, the mind has to rebuild its chain of thought, which can take minutes for a hard problem.  **← answer**
+- (c) Phones are slow to unlock.
+- (d) Replies take a long time to write.
+
+Line: “it can take several minutes to rebuild the chain of thought”
+
+Why: The cost is not the look but the return: settling back into a hard problem.
+
+**Q4** (attitude) What is the writer's attitude to the ability to focus deeply?
+
+- (a) It is an old-fashioned skill.
+- (b) It is becoming rarer, and therefore more valuable.  **← answer**
+- (c) It is useful only for students.
+- (d) It cannot be learned.
+
+Line: “It is becoming rarer, and therefore more valuable.”
+
+Why: The last paragraph rejects 'old-fashioned' outright and calls it 'learning', so it can be learned.
+
+**Q5** (application) A student wants to follow the passage's advice while preparing for exams. What should she do?
+
+- (a) Keep her phone beside her and reply to messages at once.
+- (b) Study in uninterrupted blocks with notifications off, and answer messages together at set times.  **← answer**
+- (c) Study two subjects at the same time.
+- (d) Study only late at night.
+
+Line: “Messages can be answered together at set times.”
+
+Why: This is the sixth paragraph's practical alternative.
+
+### `rd_passwords` · Why we reuse passwords · draft · 457 words
+
+> Security experts have repeated the same advice for years: use a different, strong password for every account. Most people know this advice, and most people ignore it. They use the same few passwords everywhere, often variations on a name, a date or a favourite word. It is tempting to call this carelessness, but it is better understood as a reasonable response to an unreasonable demand.
+>
+> The average person now has dozens of accounts, for email, banking, shopping, college portals, games and countless apps. Remembering a different, random password for each is beyond almost anyone's memory. Faced with an impossible task, people do what humans always do: they find a shortcut. Reusing a password is that shortcut, and it saves real effort every single day. The cost, when it comes, arrives later and somewhere else, which makes it easy to ignore.
+>
+> The danger lies in how one leak spreads. When a website is hacked, its list of usernames and passwords may be published or sold. Attackers then try those same combinations on other services, such as email and banking, using automated tools that can test millions of logins. A password reused on a small, poorly protected website can open the door to an important account elsewhere.
+>
+> This is why the important accounts matter most. An email account is especially valuable to an attacker, because it is usually where password reset links are sent. Whoever controls someone's email can often take over most of their other accounts. Protecting it with a unique password and a second step of verification, such as a code sent to a phone, removes a large share of the risk.
+>
+> Password managers offer a practical way out. They generate a strong, different password for each account, store them securely and fill them in automatically, so that the user needs to remember only one strong master password. They are not perfect, and they concentrate risk in one place, but for most people they are far safer than reusing a handful of familiar words.
+>
+> The wider lesson is about designing for real people. A security rule that ignores how people actually behave will be quietly broken, and the system will be less safe than it appears. Better designs make the safe choice the easy one: login methods that do not depend on memory, sensible defaults, and warnings that explain the real risk rather than simply forbidding things.
+>
+> For students who will build software, this is worth remembering. It is easy to blame users for weak security. It is more useful to ask why the secure path was harder than the insecure one, and how to change that. Most people will choose safety if it costs them little; they will choose convenience whenever safety costs them a lot.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) People who reuse passwords are careless.
+- (b) Reusing passwords is an understandable shortcut with real dangers, and good security makes the safe choice the easy one.  **← answer**
+- (c) Password managers are perfectly safe.
+- (d) Email accounts should be closed.
+
+Line: “it is better understood as a reasonable response to an unreasonable demand”
+
+Why: The passage rejects 'carelessness' in its first paragraph, and the fifth says password managers are not perfect.
+
+**Q2** (detail) According to the passage, why is an email account especially valuable to an attacker?
+
+- (a) It contains photos.
+- (b) It is usually where password reset links are sent.  **← answer**
+- (c) It is usually the oldest account.
+- (d) It is linked to games.
+
+Line: “it is usually where password reset links are sent”
+
+Why: It is stated in the fourth paragraph.
+
+**Q3** (inference) How can a password reused on a small website put a bank account at risk?
+
+- (a) Small websites share passwords with banks.
+- (b) If the small site is hacked, attackers can try the same login on other services, including the bank.  **← answer**
+- (c) Banks check passwords on other sites.
+- (d) Small websites are owned by banks.
+
+Line: “Attackers then try those same combinations on other services”
+
+Why: The third paragraph describes the leak spreading: the same username and password tried elsewhere by automated tools.
+
+**Q4** (attitude) What is the writer's view of password managers?
+
+- (a) They are useless.
+- (b) They are not perfect, but for most people far safer than reusing familiar passwords.  **← answer**
+- (c) They are the only safe choice, and only for experts.
+- (d) They should be banned because they concentrate risk.
+
+Line: “They are not perfect, and they concentrate risk in one place, but for most people they are far safer”
+
+Why: The writer names the drawback and still recommends them as a practical way out.
+
+**Q5** (application) A software team finds that users keep choosing weak passwords. What would the writer advise the team to ask?
+
+- (a) How to punish users who choose weak passwords.
+- (b) Why the secure path was harder than the insecure one, and how to make it easier.  **← answer**
+- (c) How to add more rules about password length.
+- (d) Whether users should be blamed publicly.
+
+Line: “It is more useful to ask why the secure path was harder than the insecure one”
+
+Why: The last paragraph turns the lesson to software builders: blaming users is easy, redesigning the path is useful.
 
 ## Grammar
 
