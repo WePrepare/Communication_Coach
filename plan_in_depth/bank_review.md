@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 26 passages (20 drafts)
+- Reading: 30 passages (24 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -1844,6 +1844,290 @@ Why: The sentence contrasts 'conventions for certain purposes' with 'a fixed tru
 Line: “there is no need to feel ashamed of how you speak at home or with friends”
 
 Why: The last paragraph asks students to learn formal conventions too, and calls moving between varieties a skill.
+
+### `rd_decoy` · The option nobody buys · draft · 460 words
+
+> A coffee shop offers three sizes: small for one hundred rupees, medium for one hundred and sixty, and large for one hundred and seventy. Almost nobody buys the medium. Yet removing it from the menu would probably reduce the shop's sales of the large. The medium is not there to be bought. It is there to make the large look like a bargain, and it is known as a decoy.
+>
+> The trick works because people find it hard to judge value in isolation. Is a large coffee worth one hundred and seventy rupees? Few customers could say. But compared with a medium at one hundred and sixty, the large is obviously the better deal, and that comparison is easy. The decoy replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the better deal?'
+>
+> Decoys appear in many places once you start looking. Subscription plans often include a middle option that costs almost as much as the premium one but offers far less. Electronics shops display an expensive model next to the one they expect to sell, so that the second looks reasonable. Even a choice between two job roles can be shaped this way, when one is presented beside a clearly weaker alternative.
+>
+> What makes decoys effective is that they do not need to deceive anyone about facts. Every price on the menu is true. The influence comes entirely from the way the options are arranged. This makes decoys hard to object to, and also hard to notice, because the customer feels they have made a careful comparison and chosen well.
+>
+> There is a simple defence, though it takes discipline. Before comparing options with each other, decide what you actually need and what it is worth to you. If a small coffee is enough, the excellent value of the large is irrelevant. If a basic plan covers everything you use, the premium plan's features are not a saving, however well it compares with the middle option.
+>
+> Decoys also reveal something about how choices are designed more generally. Whoever arranges the options has influence over the outcome, even when every option is genuine and the chooser is free. This applies to menus and price lists, but also to the options a manager presents to a team, or the choices a website shows first. Arranging options is never quite neutral.
+>
+> For students who will one day design products, the lesson cuts both ways. It is useful to know how arrangement shapes choice, because every product presents options of some kind. But a business that relies on decoys to steer people towards what they do not need is trading long-term trust for short-term sales, and customers who notice tend not to return.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why coffee is overpriced.
+- (b) How an option that few people choose can steer them towards another, and how to resist it.  **← answer**
+- (c) Why shops should offer only one size.
+- (d) How to choose between two job roles.
+
+Line: “It is there to make the large look like a bargain, and it is known as a decoy.”
+
+Why: The coffee is the opening example; the passage explains how decoys work, where they appear, and the defence against them.
+
+**Q2** (detail) According to the passage, why does a decoy work?
+
+- (a) Customers are misled about the prices.
+- (b) It replaces the hard question of what something is worth with the easy question of which option is the better deal.  **← answer**
+- (c) The decoy is cheaper than the other options.
+- (d) Customers like to buy the middle option.
+
+Line: “The decoy replaces a hard question”
+
+Why: The second paragraph explains this; the fourth adds that every price is true, so nobody is misled about facts.
+
+**Q3** (inference) Why does the writer say the medium coffee 'is not there to be bought'?
+
+- (a) It is too expensive to make.
+- (b) Its purpose is to make the large look like good value by comparison, not to sell.  **← answer**
+- (c) The shop has run out of medium cups.
+- (d) Customers are not allowed to order it.
+
+Line: “It is there to make the large look like a bargain”
+
+Why: At one hundred and sixty rupees against one hundred and seventy, the medium makes the large look like a bargain; almost nobody buys it, yet it raises sales of the large.
+
+**Q4** (inference) Why are decoys 'hard to object to', according to the passage?
+
+- (a) They are legal in every country.
+- (b) Every price is true, so nobody is deceived about facts; the influence comes only from the arrangement.  **← answer**
+- (c) Customers enjoy them.
+- (d) Only small shops use them.
+
+Line: “Every price on the menu is true.”
+
+Why: There is no false claim to point at: the choice is shaped by arrangement alone, and the customer feels they chose carefully.
+
+**Q5** (application) A basic phone plan covers everything you use. A premium plan looks like great value next to a middle plan. What does the passage advise?
+
+- (a) Take the premium plan, since it is the best value.
+- (b) Take the basic plan: the premium plan's value is irrelevant if you do not need its features.  **← answer**
+- (c) Take the middle plan as a compromise.
+- (d) Wait for the prices to fall.
+
+Line: “If a basic plan covers everything you use, the premium plan's features are not a saving”
+
+Why: The fifth paragraph's defence: decide what you need first, before comparing the options with each other.
+
+### `rd_little_learning` · The trouble with a little learning · draft · 459 words
+
+> There is a familiar figure in many classrooms and offices: the person who has read one article on a subject and speaks about it with complete confidence, while those who have studied it for years hedge every sentence. It is tempting to put this down to personality. But it reflects something more general about how confidence and knowledge are related, and it affects almost everyone at some point.
+>
+> The difficulty is that the skills needed to do something well are often the same skills needed to judge whether it has been done well. A beginner writing an essay may not see that its argument is weak, because seeing the weakness requires the very understanding the beginner lacks. Without that understanding, the essay looks fine, and confidence follows. The same is true of code, of a business plan or of a spoken answer in an interview: the gaps are invisible to the person who cannot yet see them.
+>
+> As knowledge grows, confidence often falls before it rises again. The learner begins to see how large the subject is, how many exceptions there are and how much experts still disagree. This middle stage can be discouraging, and some people give up during it, mistaking their new awareness of difficulty for a sign that they are getting worse.
+>
+> Experts, at the other end, sometimes err in the opposite direction. Because a task is easy for them, they assume it is easy for others, and they underestimate how much they know that beginners do not. This can make them poor teachers, skipping steps that seem obvious, and it can make them too modest about their own ability compared with others.
+>
+> The pattern has practical costs. A new team member who is confidently wrong may push a poor plan past more careful colleagues. A candidate who has learned a few interview answers may feel ready long before they are. And a capable student in the discouraging middle stage may underrate themselves and stop applying for opportunities they could win.
+>
+> No one escapes this entirely, but some habits help. Seeking feedback from people who know more is the most direct, because they can see the weaknesses we cannot. Testing ourselves on unfamiliar problems, rather than ones we have already practised, shows the real edges of our knowledge. And noticing the feeling of certainty, especially about a subject we have only just met, is a useful warning sign.
+>
+> It is worth remembering that the discomfort of realising how much you do not know is usually a sign of progress, not failure. The beginner who feels confident has not yet seen the size of the field. The learner who feels uncertain has. Confidence that returns after that stage, built on real understanding, is the kind worth having.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why beginners are arrogant.
+- (b) How confidence and actual knowledge can move in different directions as people learn.  **← answer**
+- (c) Why experts make poor teachers.
+- (d) How to write a strong essay.
+
+Line: “it reflects something more general about how confidence and knowledge are related”
+
+Why: The passage says this is more than personality, and covers beginners, the middle stage and experts; poor teaching is one example.
+
+**Q2** (detail) According to the passage, why can a beginner fail to see that their essay's argument is weak?
+
+- (a) They do not read it again.
+- (b) Seeing the weakness needs the very understanding the beginner lacks.  **← answer**
+- (c) Teachers do not point it out.
+- (d) The argument is actually strong.
+
+Line: “seeing the weakness requires the very understanding the beginner lacks”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why might a capable student in the 'middle stage' stop applying for opportunities?
+
+- (a) They have become lazy.
+- (b) Their new awareness of how hard the subject is makes them underrate their own ability.  **← answer**
+- (c) They have become too confident to bother.
+- (d) Opportunities are only for experts.
+
+Line: “mistaking their new awareness of difficulty for a sign that they are getting worse”
+
+Why: The third paragraph explains the discouraging middle stage, and the fifth gives this as one of its costs.
+
+**Q4** (purpose) Why does the writer mention experts who skip steps that seem obvious?
+
+- (a) To show that experts underestimate how much they know that beginners do not.  **← answer**
+- (b) To criticise experts for being lazy.
+- (c) To argue that beginners should do the teaching.
+- (d) To show that the steps are unimportant.
+
+Line: “they underestimate how much they know that beginners do not”
+
+Why: The example illustrates the experts' error: what is easy for them seems easy for everyone.
+
+**Q5** (attitude) How does the writer see the discomfort of realising how much you do not know?
+
+- (a) As a sign of failure.
+- (b) As usually a sign of progress.  **← answer**
+- (c) As something to avoid by studying less.
+- (d) As a feeling only beginners have.
+
+Line: “the discomfort of realising how much you do not know is usually a sign of progress, not failure”
+
+Why: The last paragraph says so directly: the uncertain learner has seen the size of the field.
+
+### `rd_wrong_fears` · Why we fear the wrong things · draft · 465 words
+
+> After a plane crash makes the news, many people feel nervous about flying, though they will happily drive to the airport on roads that are far more dangerous, mile for mile. After a rare shark attack, beaches empty, while far more common dangers at the same beach, such as strong currents, get little attention. Our sense of risk, it seems, is not a careful calculation.
+>
+> One reason is that we judge how likely something is by how easily examples come to mind. Dramatic events are vivid and widely reported, so they are easy to recall, and their very vividness makes them feel common. Ordinary dangers that kill people quietly, one at a time, rarely make headlines, so they feel rarer than they are. Psychologists call this the availability heuristic.
+>
+> Control matters too. Many people feel safer driving than being driven, and safer in a car than in a plane, partly because they are in charge. A risk we choose and control feels smaller than one imposed on us, even when the numbers say otherwise. The same goes for familiarity: we tend to fear new technologies more than old habits that are far more harmful.
+>
+> These biases are not stupid. In the world our ancestors lived in, paying attention to vivid, dramatic dangers was often sensible, and there were no statistics to consult. The trouble is that modern news brings us vivid stories from all over the world, so the rare events that once happened far away now arrive on every phone, and our sense of their frequency grows accordingly.
+>
+> Misjudging risk has real costs. Money and attention flow towards dramatic dangers while common ones go unaddressed. Individuals avoid useful activities out of fear while ignoring everyday habits, such as riding without a helmet, that matter far more. Organisations can fall into this too, protecting heavily against a rare, memorable failure while neglecting a routine one that happens every month. The memorable failure gets a committee; the routine one gets a shrug.
+>
+> Correcting for this does not mean ignoring feelings. It means pausing, when a risk feels large, to ask how common it actually is, and comparing it with the ordinary risks we accept without thought. Where numbers exist, they are worth looking up. Where they do not, asking how often the thing has happened among people we know can be a reasonable substitute for how vivid it feels. Over time, the habit makes our worries match the world a little more closely.
+>
+> For engineers and planners, the lesson is especially important. Systems should be designed around the failures that are likely, not only around the ones that make good stories. The dull, frequent problem that slowly wears down a service is often more dangerous to it than the dramatic one that everyone has prepared for.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) Flying is the safest way to travel.
+- (b) Our sense of risk is shaped by vividness, control and familiarity rather than by how common a danger actually is.  **← answer**
+- (c) News channels should stop reporting accidents.
+- (d) Engineers ignore common failures.
+
+Line: “Our sense of risk, it seems, is not a careful calculation.”
+
+Why: Flying is only the opening example; the passage explains the biases behind our sense of risk and how to correct them.
+
+**Q2** (detail) According to the passage, why do dramatic events feel more common than they are?
+
+- (a) They happen more often than ordinary dangers.
+- (b) They are vivid and widely reported, so examples come to mind easily.  **← answer**
+- (c) Statistics overstate them.
+- (d) People enjoy hearing about them.
+
+Line: “Dramatic events are vivid and widely reported, so they are easy to recall”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why does the writer say these biases 'are not stupid'?
+
+- (a) They are usually correct today.
+- (b) Paying attention to vivid dangers made sense when there were no statistics, even if it misleads us now.  **← answer**
+- (c) Statistics are unreliable.
+- (d) Dramatic events are the most dangerous ones.
+
+Line: “paying attention to vivid, dramatic dangers was often sensible, and there were no statistics to consult”
+
+Why: The fourth paragraph defends the bias for the world it grew up in, then explains why modern news turns it against us.
+
+**Q4** (vocabulary) What does the phrase 'kill people quietly, one at a time' suggest about ordinary dangers?
+
+- (a) They are less deadly than dramatic ones.
+- (b) They cause many deaths, but spread out and unreported, so they do not feel as common as they are.  **← answer**
+- (c) They happen only at night.
+- (d) They affect only older people.
+
+Line: “Ordinary dangers that kill people quietly, one at a time, rarely make headlines”
+
+Why: 'Quietly' and 'one at a time' explain why they rarely make headlines, and the sentence ends: they feel rarer than they are.
+
+**Q5** (application) An engineering team is planning how to protect a service. What would the writer advise?
+
+- (a) Prepare only for the dramatic failures everyone remembers.
+- (b) Design around the failures that are likely, including dull, frequent ones.  **← answer**
+- (c) Ignore failures that have not happened yet.
+- (d) Copy whatever another company did after a famous outage.
+
+Line: “Systems should be designed around the failures that are likely, not only around the ones that make good stories.”
+
+Why: The last paragraph applies the passage's lesson to engineering.
+
+### `rd_feedback` · Feedback that helps · draft · 453 words
+
+> Most people say they want feedback, and most people dread receiving it. The two are not contradictory. Useful feedback can change how we work for years; badly given feedback can sting for days and change nothing. The difference between the two rarely lies in how kind or harsh it is. It lies in how specific it is, when it arrives and what the person can do with it.
+>
+> Vague feedback is the most common failure. 'Your presentation was good' feels pleasant and teaches nothing. 'Your presentation was confusing' stings and teaches almost as little. Compare: 'The second slide had three charts and I couldn't tell which one mattered; when you explained the delivery numbers out loud, it became clear.' The listener now knows exactly what worked, what did not, and what to change.
+>
+> Specific feedback also feels less personal. 'You are disorganised' is a judgement about a person, and people defend themselves against judgements. 'The report didn't say what decision you needed from us until the last page' is an observation about a piece of work, and work can be changed. Describing what happened and its effect, rather than labelling the person, keeps the conversation on what can improve.
+>
+> Timing matters almost as much. Feedback given soon after an event is easier to connect to what actually happened, while the details are still fresh. Feedback saved up for a yearly review arrives when the moment has passed and the person can no longer remember the situation clearly, let alone use the advice in it. Short, frequent comments usually do more than long, rare ones.
+>
+> The amount also matters. A list of fifteen problems overwhelms, and the person is likely to fix none of them well. Choosing the one or two changes that would make the biggest difference, and saying them clearly, is more useful and more respectful. Other points can wait for another day, once the first changes have been made.
+>
+> Receiving feedback is a skill too. The natural response is to explain or defend, and sometimes explanation is needed. But the most useful first response is usually a question that makes the feedback more specific: 'Which part was confusing?' or 'What would you have expected to see first?' Such questions turn a vague comment into something usable, and they show that the person is listening.
+>
+> Interviews often end with an invitation to ask questions, and some candidates use it to ask how they could improve. Whether or not the interviewer answers in detail, the habit behind the question is valuable. People who seek specific feedback, and act on it, improve faster than those who wait to be told, because they turn every attempt into information about the next one.
+
+**Q1** (main_idea) What is the main point of the passage?
+
+- (a) Feedback should always be kind.
+- (b) Feedback helps when it is specific, timely and focused, and receiving it well is also a skill.  **← answer**
+- (c) People should not ask for feedback.
+- (d) Yearly reviews are the best time for feedback.
+
+Line: “It lies in how specific it is, when it arrives and what the person can do with it.”
+
+Why: The first paragraph says the difference rarely lies in kindness or harshness, and the fourth argues against saving feedback for a yearly review.
+
+**Q2** (detail) According to the passage, what is wrong with saying 'Your presentation was good'?
+
+- (a) It is rude.
+- (b) It feels pleasant but teaches nothing.  **← answer**
+- (c) It is too long.
+- (d) It is too specific.
+
+Line: “'Your presentation was good' feels pleasant and teaches nothing.”
+
+Why: It is stated at the start of the second paragraph.
+
+**Q3** (inference) Why is 'You are disorganised' less useful than describing what happened in the report?
+
+- (a) It is shorter.
+- (b) It judges the person, who is then likely to defend themselves rather than change the work.  **← answer**
+- (c) It is untrue.
+- (d) Reports are always well organised.
+
+Line: “people defend themselves against judgements”
+
+Why: The third paragraph sets a judgement about a person against an observation about work, and work can be changed.
+
+**Q4** (detail) Why does the writer advise choosing only one or two changes when giving feedback?
+
+- (a) Managers do not have time for more.
+- (b) A long list overwhelms, so the person is likely to fix none of them well.  **← answer**
+- (c) Most work has only two problems.
+- (d) Feedback is expensive.
+
+Line: “A list of fifteen problems overwhelms, and the person is likely to fix none of them well.”
+
+Why: It is stated in the fifth paragraph.
+
+**Q5** (application) A senior colleague says your design document was 'hard to follow'. What does the passage suggest you say first?
+
+- (a) Explain why the document was written that way.
+- (b) Ask which part was hard to follow, or what they expected to see first.  **← answer**
+- (c) Thank them and change nothing.
+- (d) Ask another colleague whether they agree.
+
+Line: “the most useful first response is usually a question that makes the feedback more specific”
+
+Why: The sixth paragraph recommends a question that turns a vague comment into something usable.
 
 ## Grammar
 
