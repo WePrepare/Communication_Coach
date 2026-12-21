@@ -29,6 +29,12 @@ Every part is checked in code (`rounds.py`, `round_bank.py`, `partner.py`); each
 added up: no round score, level or rank. Options are shuffled per round, so the answer is not always in one place.
 Rounds are counted per student (`GET /v1/coach/candidates/{id}/rounds`).
 
+**The bank grows by review.** New passages and items are written as drafts (`drafts/`, one module per batch) and reach
+a round only once their id is in `bank_approved.py`. `Backend/scripts/bank_review.py` writes
+`plan_in_depth/bank_review.md` with every item and its answer for the reviewer. Every item, draft or live, passes the
+same tests. A round also says when a passage, prompt, topic or grammar item is one the student has had before, and the
+walkthrough and the list of rounds mark it as a repeat.
+
 **After a round, a walkthrough** (`walkthrough.py`, `/coach/round/:id/walkthrough`): the partner goes through each part,
 led by what did not land: the question, what was chosen, the answer, the line it came from, why, and how to catch that
 kind of question next time; the speaking answer's parts and the conversation's habits, quoted; speaking and

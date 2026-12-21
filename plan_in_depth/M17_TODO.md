@@ -37,6 +37,12 @@ we can keep track of how many such rounds candidate attends". Built on branch `c
   passages and school-level items are kept as `RETIRED_*` so older rounds still show. Counted: backend **397 pass**
   (the same `test_deps` one fails here and on `main`), frontend **38 tests**, typecheck and build clean; walked in Edge
   end to end, walkthrough included.
+- Still 2026-12-21: drafts (`drafts/`, approved through `bank_approved.py`). Claude Code wrote 44 reading passages
+  and 64 grammar items, for **50 passages and 103 grammar items** in all. None is live until a reviewer approves it;
+  the review request is `communication_round_codex_review_request.md` in Final_Year_Project, and the review file is
+  `plan_in_depth/bank_review.md`. Repeats are said in the round, the walkthrough and the list of rounds. A student's
+  rounds are ordered by number, not start time (two rounds started at once sorted either way). Counted: backend
+  **401 pass** (the same `test_deps` one fails here and on `main`), frontend **39 tests**, typecheck clean.
 - **Not done:** a real-browser run of the round (voice, face, microphone) with a real model partner; the shell's
   `src/lib/erase.ts` entry for M17; M14 sending floor share and missed entries (ask below). The partner's choice of
   cast (Meera, Deepak, Ritu, Nisha) is written in `round_bank.PARTNERS`; the content bank (6 listening, 5 reading,
