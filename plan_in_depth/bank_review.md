@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 34 passages (28 drafts)
+- Reading: 38 passages (32 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -2412,6 +2412,290 @@ Why: The sixth paragraph begins 'None of this means libraries can stay as they w
 Line: “it is very real for those who have no alternative”
 
 Why: The example illustrates the first thing a library offers: space, which matters most to those without it.
+
+### `rd_good_enough` · When good enough is best · draft · 481 words
+
+> Choosing a phone, a laptop or even a place to eat can take hours if we insist on finding the best option. There are dozens of models, hundreds of reviews and endless comparisons. Some people enjoy this, but many find that the search leaves them tired and, oddly, less satisfied with what they finally choose. The problem may lie not in the options but in the goal of finding the very best.
+>
+> Psychologists distinguish between two styles of choosing. Maximisers try to find the best possible option and keep searching in case something better exists. Satisficers set a standard of what would be good enough and take the first option that meets it. The word combines 'satisfy' and 'suffice', and it describes a strategy rather than laziness: a satisficer can have very high standards, as long as they are fixed in advance.
+>
+> Research on these styles has found something surprising. Maximisers often end up with objectively better options, a slightly better phone or a slightly higher starting salary. Yet they tend to feel less happy with their choices, more troubled by regret and more likely to wonder about the options they did not take. The extra searching buys a better result and a worse feeling about it.
+>
+> Part of the reason is that every choice now has a long shadow of alternatives. When there were three phones to choose from, comparing them was easy and finished quickly. With a hundred, there is always another one that might have been better, and the effort spent searching makes the chooser feel that the result ought to be perfect. Anything less feels like a failure, even when it is perfectly fine.
+>
+> This does not mean that every decision should be made quickly. A choice of career, a large financial commitment or a decision about health may deserve long and careful thought. The skill lies in matching effort to importance: spending time on choices that matter and that can be improved by research, and making the rest quickly, by a sensible standard, without looking back.
+>
+> The idea also applies to work. A report can be polished forever, and code can always be made a little cleaner. At some point the improvements stop being worth their cost, and the work should be finished and shared. Knowing when something is good enough to send is not a lowering of standards. It is a judgement about where the next hour of effort will do the most good.
+>
+> For students facing placement season, the idea is worth considering. Searching endlessly for the perfect company can mean missing good offers while comparing them. Deciding in advance what matters most, such as the kind of work, the people and the chance to learn, and accepting an offer that meets those standards, often leads to a better start and a calmer mind than holding out for an ideal that may not exist.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) People should always choose the cheapest option.
+- (b) Searching for the very best often brings regret, and choosing by a good-enough standard works better for most decisions.  **← answer**
+- (c) Satisficers have low standards.
+- (d) Students should accept the first job offer they receive.
+
+Line: “The problem may lie not in the options but in the goal of finding the very best.”
+
+Why: The second paragraph says satisficers can have very high standards, and the last advises accepting an offer that meets your standards, not simply the first.
+
+**Q2** (detail) According to the passage, what do maximisers often achieve?
+
+- (a) Better results, but less satisfaction with them.  **← answer**
+- (b) Worse results, but more satisfaction.
+- (c) Faster decisions.
+- (d) Fewer regrets.
+
+Line: “Maximisers often end up with objectively better options”
+
+Why: The third paragraph: 'The extra searching buys a better result and a worse feeling about it.'
+
+**Q3** (inference) Why does a large number of choices make people feel that a result 'ought to be perfect'?
+
+- (a) Shops promise perfect products.
+- (b) The long search makes them feel the effort should be repaid with a perfect choice, and another option always seems possible.  **← answer**
+- (c) Friends criticise their choices.
+- (d) More choices always mean better products.
+
+Line: “the effort spent searching makes the chooser feel that the result ought to be perfect”
+
+Why: The fourth paragraph links the effort of searching to the expectation of perfection, and the hundred options to the sense that another might have been better.
+
+**Q4** (vocabulary) In the second paragraph, what does 'satisficer' describe?
+
+- (a) Someone who is never satisfied.
+- (b) Someone who sets a standard in advance and takes the first option that meets it.  **← answer**
+- (c) Someone who always chooses the cheapest option.
+- (d) Someone who lets others decide.
+
+Line: “Satisficers set a standard of what would be good enough and take the first option that meets it.”
+
+Why: The paragraph defines the word, and adds that the standard can be high.
+
+**Q5** (application) A student has two good job offers but keeps waiting for a better one. What would the writer suggest?
+
+- (a) Keep waiting until the perfect company appears.
+- (b) Decide what matters most, and accept an offer that meets those standards.  **← answer**
+- (c) Accept whichever offer pays the most.
+- (d) Ask friends to choose.
+
+Line: “accepting an offer that meets those standards”
+
+Why: The last paragraph applies the idea to placement season.
+
+### `rd_repair` · The repair shop on the corner · draft · 454 words
+
+> In most Indian towns there is a small shop, sometimes no more than a counter under a staircase, where phones, mixers, fans and televisions are brought back to life. The person behind the counter may have no formal training in electronics. Yet with a soldering iron, a few spare parts and a great deal of patience, they fix devices that the manufacturer's service centre has declared beyond repair.
+>
+> These shops survive because repair is often far cheaper than replacement. A cracked screen, a worn charging port or a burnt capacitor can make a device useless, though the rest of it works perfectly. Replacing one small part costs a fraction of a new device, and for many households that difference matters a great deal. The repair shop turns a large expense into a small one.
+>
+> Repair also keeps a surprising amount of waste out of landfills. Electronic waste contains metals that are valuable and others that are toxic, and much of it is handled unsafely when thrown away. A phone that is repaired and used for another three years is three years of new manufacturing avoided, along with the mining, energy and transport that a new phone requires.
+>
+> Manufacturers have not always made this easy. Some devices are glued shut, use unusual screws or tie parts together with software so that a replacement from another source will not work. Official repair can be expensive, and spare parts and repair manuals are sometimes unavailable to independent shops. Campaigners in several countries have argued for a 'right to repair', asking that manufacturers make parts, tools and information available to everyone.
+>
+> Manufacturers point to real concerns of their own. A poorly done repair can make a device unsafe, especially where batteries are involved, and a sealed design can be thinner, lighter and more resistant to water. Some argue that customers prefer these qualities over repairability. The debate is about how to weigh these benefits against the costs of devices that are hard to fix.
+>
+> Whatever the outcome, the repair shop teaches a valuable way of thinking. Its owners learn by taking things apart, forming a guess about what is wrong, testing it and trying again. They work without complete information and with limited parts, improvising solutions that are good enough to last. This is the same loop that engineers use when debugging software or diagnosing a failing machine.
+>
+> Students of engineering could do worse than spend an afternoon watching such work. The fault-finding is methodical, the improvisation is clever, and the knowledge, most of it learned by doing, is impressive. It is also a reminder that the most useful engineering is often not the invention of something new, but keeping what already exists working a little longer.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why manufacturers glue phones shut.
+- (b) Why small repair shops matter, the debate about repairability, and the way of thinking repair teaches.  **← answer**
+- (c) How to open a repair shop.
+- (d) Why new phones are better than old ones.
+
+Line: “the most useful engineering is often not the invention of something new, but keeping what already exists working a little longer”
+
+Why: The passage covers the shop's value (cost and waste), the debate (fourth and fifth paragraphs) and the lesson for engineers; glued phones are one detail.
+
+**Q2** (detail) According to the passage, why can a device become useless even though most of it works?
+
+- (a) Its software is out of date.
+- (b) One small part, such as a charging port, has failed.  **← answer**
+- (c) The manufacturer stops supporting it.
+- (d) It has been dropped in water.
+
+Line: “A cracked screen, a worn charging port or a burnt capacitor can make a device useless”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why does a phone used for three more years mean 'three years of new manufacturing avoided'?
+
+- (a) Repaired phones cannot be sold.
+- (b) The owner does not need a new phone in that time, so the mining, energy and transport for one are not needed.  **← answer**
+- (c) Factories close when phones are repaired.
+- (d) Repair shops make phones themselves.
+
+Line: “along with the mining, energy and transport that a new phone requires”
+
+Why: Each extra year of use postpones buying a replacement, and with it the costs of making one.
+
+**Q4** (attitude) How does the writer present the manufacturers' side of the repair debate?
+
+- (a) As dishonest excuses.
+- (b) As real concerns, such as safety and water resistance, to be weighed against the costs of hard-to-fix devices.  **← answer**
+- (c) As the only correct view.
+- (d) As irrelevant to customers.
+
+Line: “Manufacturers point to real concerns of their own.”
+
+Why: The fifth paragraph presents their concerns fairly and calls the debate a matter of weighing benefits against costs.
+
+**Q5** (purpose) Why does the writer compare the shop owner's work to debugging software?
+
+- (a) To show that shop owners could become programmers.
+- (b) To show that both follow the same loop of guessing what is wrong, testing and trying again.  **← answer**
+- (c) To argue that software is easier to fix than hardware.
+- (d) To criticise engineers.
+
+Line: “This is the same loop that engineers use when debugging software”
+
+Why: The sixth paragraph describes the owner's loop and then names it as the engineer's loop too.
+
+### `rd_meetings` · Why meetings run long · draft · 454 words
+
+> A meeting scheduled for an hour almost always takes an hour, even when the decision it was called to make could have been reached in fifteen minutes. A meeting scheduled for thirty minutes on the same topic often finishes in thirty. This pattern is so common that it has a name, borrowed from an old observation about government offices: work expands to fill the time available for its completion.
+>
+> Part of the reason is that the time limit acts as a target rather than a ceiling. If an hour has been set aside, there seems no hurry to decide, so discussion wanders, points are repeated and side topics are raised. Nobody wants to be the person who ends a meeting early when everyone has blocked the time, and so the conversation expands to the edge of the slot.
+>
+> A second reason is that many meetings lack a clear purpose. A meeting called 'to discuss the project' has no natural end, because discussion can always continue. A meeting called 'to decide which of the two designs to build' ends when the decision is made. When the purpose is vague, the time limit becomes the only signal that the meeting is over.
+>
+> Large meetings make this worse. Each extra person brings their own questions and points, and each wants a chance to speak. People who are present only to listen still feel they should contribute something. In a meeting of twelve, a single round of everyone saying a few words can take twenty minutes, and nothing has been decided.
+>
+> Teams that run short meetings tend to follow a few habits. They state the purpose in the invitation, ideally as a decision to be made. They invite only the people needed for that decision. They send the background material beforehand so the meeting is not spent reading it aloud. And they schedule less time than seems necessary, because a short limit keeps the discussion focused.
+>
+> Some decisions do not need a meeting at all. A question that one person can answer, an update that can be read in two minutes, or a choice between clear options can often be handled by a short written message. Meetings are most useful when people genuinely need to think together, and least useful when they are used only to share information that could have been sent.
+>
+> The same principle applies to individual work. A task given a whole day tends to take the whole day; the same task given two focused hours often fits in two. Setting a deadline shorter than feels comfortable is not a way of rushing. It is a way of discovering how long the task really needed, once the extra time is no longer there to fill.
+
+**Q1** (main_idea) What is the main point of the passage?
+
+- (a) Meetings should be banned at work.
+- (b) Work, including meetings, tends to fill the time given to it, so purpose, size and time limits should be set with care.  **← answer**
+- (c) Large teams are always inefficient.
+- (d) Government offices are slow.
+
+Line: “work expands to fill the time available for its completion”
+
+Why: The sixth paragraph says meetings are useful when people need to think together, so banning them goes too far.
+
+**Q2** (detail) According to the passage, when does a meeting called 'to decide which of the two designs to build' end?
+
+- (a) When the hour is over.
+- (b) When the decision is made.  **← answer**
+- (c) When everyone has spoken.
+- (d) When the manager leaves.
+
+Line: “ends when the decision is made”
+
+Why: It is stated in the third paragraph.
+
+**Q3** (inference) Why might people who attend a meeting only to listen still make it longer?
+
+- (a) They ask to leave early.
+- (b) They feel they should contribute something, so they add points of their own.  **← answer**
+- (c) They arrive late.
+- (d) They take notes slowly.
+
+Line: “People who are present only to listen still feel they should contribute something.”
+
+Why: Each contribution adds time, and the fourth paragraph shows how a round of a few words each can fill twenty minutes.
+
+**Q4** (vocabulary) What does it mean that the time limit 'acts as a target rather than a ceiling'?
+
+- (a) The meeting aims to use all the time set aside, instead of treating it as the most it may take.  **← answer**
+- (b) The meeting must end before the time limit.
+- (c) The meeting room has a low ceiling.
+- (d) Targets are discussed in the meeting.
+
+Line: “If an hour has been set aside, there seems no hurry to decide”
+
+Why: A ceiling is a maximum; a target is something to reach. The paragraph describes discussion expanding to the edge of the slot.
+
+**Q5** (application) A manager wants to share a two-minute update with the team. What does the passage suggest?
+
+- (a) Call a one-hour meeting so that everyone can discuss it.
+- (b) Send it as a short written message instead of holding a meeting.  **← answer**
+- (c) Invite everyone in the company.
+- (d) Schedule the meeting at the end of the day.
+
+Line: “an update that can be read in two minutes”
+
+Why: The sixth paragraph lists such an update among things a short written message can handle.
+
+### `rd_cooling` · Keeping cool before air conditioning · draft · 456 words
+
+> Long before electric fans and air conditioners, people in hot parts of India built houses that stayed bearable through long summers. Walking into an old courtyard house or a stone mansion in Rajasthan on a hot afternoon can still be a surprise: the air inside is noticeably cooler than the street outside, without a machine in sight. The cooling comes from the design itself.
+>
+> Thick walls are one part of the answer. Stone and mud absorb heat slowly during the day, so the inside stays cool until well after the outside has heated up. By the time the warmth reaches the inner rooms, it is evening, and the night air can carry it away. Thin modern walls, by contrast, pass heat through quickly, and rooms behind them warm up almost as fast as the day does.
+>
+> Courtyards help in another way. Warm air rises out of an open courtyard, drawing cooler air in through rooms and corridors to replace it. In the morning the courtyard, shaded by the surrounding walls, holds a pocket of cool air from the night. Plants, and a small pool of water where there is one, cool the air further as water evaporates.
+>
+> Even the windows were designed for heat. Small openings high in the walls let hot air escape, while carved stone screens called jaalis broke the sunlight into small patches and let breezes pass through. Deep verandas and overhanging roofs kept direct sun off the walls during the hottest hours. Each feature did a small part of the work, and together they did a great deal.
+>
+> Many modern buildings ignore these lessons. Large glass fronts, thin walls and sealed windows are cheap to build and look modern, but they trap heat and rely on air conditioning to make them usable. The result is high electricity bills, and the heat pumped out of air-conditioned buildings warms the streets around them, making the city hotter for everyone outside.
+>
+> Architects have begun to return to some older ideas, combined with new materials. Shaded windows, light-coloured roofs that reflect sunlight, walls that store and release heat slowly, and layouts that let air flow through rooms all reduce the need for machines. None of these ideas is new. What is new is the willingness to treat them as engineering rather than as old-fashioned decoration.
+>
+> The broader lesson is that a problem can sometimes be designed away instead of solved by adding power. Before reaching for a larger machine, it is worth asking whether the shape of the thing itself could do some of the work. A house that stays cool by its design costs less to run, keeps working when the electricity fails, and was, in a sense, the original smart building.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why air conditioners should be banned.
+- (b) How traditional building design kept houses cool without machines, and why that thinking still matters.  **← answer**
+- (c) The history of Rajasthan.
+- (d) Why glass buildings are beautiful.
+
+Line: “The cooling comes from the design itself.”
+
+Why: The passage explains walls, courtyards and windows, then what modern buildings lose and the wider lesson; Rajasthan is the setting of one example.
+
+**Q2** (detail) According to the passage, how do thick walls help keep a house cool?
+
+- (a) They reflect all sunlight.
+- (b) They absorb heat slowly, so the inside stays cool until evening, when night air can carry the heat away.  **← answer**
+- (c) They contain water pipes.
+- (d) They block all breezes.
+
+Line: “Stone and mud absorb heat slowly during the day”
+
+Why: It is explained in the second paragraph.
+
+**Q3** (inference) Why would a house cooled by its design 'keep working when the electricity fails'?
+
+- (a) It has a backup generator.
+- (b) Its cooling comes from walls, courtyards and shade, not from machines that need power.  **← answer**
+- (c) It is connected to solar panels.
+- (d) It is used only in winter.
+
+Line: “the air inside is noticeably cooler than the street outside, without a machine in sight”
+
+Why: Every cooling feature the passage describes works without electricity, so a power cut does not stop it.
+
+**Q4** (vocabulary) What does the writer mean by treating these ideas 'as engineering rather than as old-fashioned decoration'?
+
+- (a) Old buildings should be decorated with engineering drawings.
+- (b) Features such as courtyards and screens should be valued for how they control heat, not only for how they look.  **← answer**
+- (c) Engineers should stop decorating buildings.
+- (d) Decoration matters more than engineering.
+
+Line: “What is new is the willingness to treat them as engineering rather than as old-fashioned decoration.”
+
+Why: The paragraph lists features that 'reduce the need for machines': their value is in what they do, not how they look.
+
+**Q5** (application) According to the last paragraph, what should a designer ask before reaching for a larger machine?
+
+- (a) How much the machine costs.
+- (b) Whether the shape of the thing itself could do some of the work.  **← answer**
+- (c) Which company makes the best machines.
+- (d) How old the design is.
+
+Line: “it is worth asking whether the shape of the thing itself could do some of the work”
+
+Why: It is the paragraph's own advice: a problem can sometimes be designed away.
 
 ## Grammar
 
