@@ -616,3 +616,31 @@ def test_walkthrough_identifies_the_error_instead_of_presenting_it_as_correct():
     assert "You spotted" in error and questions[0].options[questions[0].answer] in error
     assert questions[0].rule in error
     assert correct == questions[1].text
+
+
+def test_a_chat_stopped_after_one_reply_is_not_all_landed(client):
+    """21 Dec live run, #85: one reply of six, and the walkthrough said the conversation "all landed"."""
+    cid = "walk-short-chat"
+    v = start(client, cid)
+    client.post(f"/v1/coach/rounds/{v['id']}/talk", json={"text": "I like cricket and reading thrillers on "
+                                                                  "weekends, mostly at home with my family."},
+                headers=student(cid))
+    client.post(f"/v1/coach/rounds/{v['id']}/talk/end", headers=student(cid))
+    for skipped in ("speaking", "listening", "reading", "grammar"):
+        client.post(f"/v1/coach/rounds/{v['id']}/parts/{skipped}/skip", headers=student(cid))
+    client.post(f"/v1/coach/rounds/{v['id']}/finish", headers=student(cid))
+    steps, _ = walk(client, cid, v)
+    talk = steps["conversation"]
+    assert talk["missed"], "one reply of six is not a chat that all landed"
+    assert talk["missed"][0]["title"].startswith(f"The chat stopped after 1 of {CONVERSATION_REPLIES}")
+    assert "back and forth" not in talk["say"]
+
+
+def test_an_answer_set_into_its_sentence_has_one_stop():
+    """21 Dec live run, #86: "…that feeling.." and "…last semester,."."""
+    from backend_M17_Communication_Coach.walkthrough import _tidy
+
+    assert _tidy("I love that feeling..") == "I love that feeling."
+    assert _tidy("If he had studied harder last semester,.") == "If he had studied harder last semester."
+    assert _tidy("Wait...") == "Wait..."
+    assert _tidy("Really?.") == "Really?"

@@ -106,8 +106,30 @@ export function StepBody({ step, onAgain }: { step: WalkStep; onAgain?: () => vo
           <ul className="mt-2 list-disc space-y-1 pl-5 text-ink">{step.landed.map((l) => <li key={l}><Marked text={l} /></li>)}</ul>
         </details>
       )}
-      {step.facts.length > 0 && <ul className="space-y-0.5 text-sm text-ink-soft">{step.facts.map((f, i) => <Fact key={i} f={f} />)}</ul>}
+      <Facts facts={step.facts} />
     </div>
+  );
+}
+
+/**
+ * The numbers, under their own heading and apart from what landed: listed straight under "What landed (4)",
+ * four "not measured" lines of a typed answer read as four things that landed (21 Dec live run, #84). What a
+ * typed answer cannot measure is said once, by name, not as a line each.
+ */
+function Facts({ facts }: { facts: WalkStep["facts"] }) {
+  if (facts.length === 0) return null;
+  const measured = facts.filter((f) => typeof f === "string" || (f.value !== null && f.value !== undefined));
+  const unmeasured = facts.filter((f): f is Exclude<typeof f, string> => typeof f !== "string" && (f.value === null || f.value === undefined));
+  return (
+    <section aria-label="The numbers" className="text-sm">
+      <h3 className="font-semibold text-ink">The numbers</h3>
+      {measured.length > 0 && <ul className="mt-1 space-y-0.5 text-ink-soft">{measured.map((f, i) => <Fact key={i} f={f} />)}</ul>}
+      {unmeasured.length > 0 && (
+        <p className="mt-1 text-ink-faint">
+          Not measured this time: {unmeasured.map((f) => (LABEL[f.name] ?? f.name).toLowerCase()).join(", ")}.
+        </p>
+      )}
+    </section>
   );
 }
 
