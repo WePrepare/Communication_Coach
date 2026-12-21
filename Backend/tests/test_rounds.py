@@ -484,10 +484,20 @@ def test_a_stranger_cannot_read_a_walkthrough(client):
 
 def test_the_right_answer_is_not_always_in_the_same_place(client):
     """Written by hand, most answers sat second: a student would learn to pick (b). Each round shuffles them."""
+    import uuid
     from collections import Counter
+    from types import SimpleNamespace
+    fixed = SimpleNamespace(id=uuid.UUID(int=17))                  # a fixed round, so the check is not luck
+    places = Counter()
+    for p in (*ALL_READING, *LISTENING):
+        for i, q in enumerate(p.questions):
+            places[rounds._order(fixed, f"{p.id}:{i}", len(q.options)).index(q.answer)] += 1
+    for g in ALL_GRAMMAR:
+        if g.kind in ("pick", "which"):                           # the kinds shuffled in full
+            places[rounds._order(fixed, g.id, len(g.options), g.kind).index(g.answer)] += 1
+    total = sum(places.values())
+    assert len(places) == 4 and max(places.values()) < total * 0.4, places
     v = start(client, "shuffle-kid")
-    places = Counter(key_of(v, "reading") + key_of(v, "listening") + key_of(v, "grammar"))
-    assert len(places) >= 3 and max(places.values()) < sum(places.values()) * 0.7
     for it in part(v, "grammar")["items"]:
         g = round_bank.BY_ID[it["id"]]
         if g.kind == "error":
