@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 14 passages (8 drafts)
+- Reading: 18 passages (12 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -992,6 +992,290 @@ Why: The paragraph opens by limiting the argument ('This does not mean ...') and
 Line: “A group of six often works best as two groups of three”
 
 Why: This is the sixth paragraph's own advice; adding people is what the passage warns against.
+
+### `rd_owning` · Why we overvalue what we own · draft · 454 words
+
+> Imagine you are given a coffee mug at a college event. An hour later, someone offers to buy it. Most people ask for noticeably more money to give up the mug than they would have paid to buy the same mug in a shop. Nothing about the mug has changed in that hour. What has changed is that it is now yours. Economists call this the endowment effect: we tend to value things more simply because we own them.
+>
+> Part of the explanation is that losses feel heavier than gains of the same size. Giving up the mug registers as a loss, while buying it would have been a gain, and the mind does not treat the two equally. Selling feels like losing something; buying feels like an optional extra. The same object therefore carries two prices in our heads, depending on which side of the trade we are on.
+>
+> Ownership also changes attention. Once something is ours, we notice its good points and build small stories around it: the chair we sat in through an exam season, the bike we learned to ride in traffic. These associations are real, but they belong to us, not to the object, and a buyer cannot be expected to pay for them.
+>
+> The effect shows up in places that matter more than mugs. People hold on to shares that have fallen, partly because selling would make a loss feel final. Homeowners often ask more for a flat than similar flats are fetching, and then wait months for a buyer who never comes. Companies keep projects alive long after they stop making sense, because shutting them down feels like giving something away.
+>
+> Sellers know this well, and many sales techniques work by giving customers a sense of ownership before any money changes hands. Free trials, generous return policies and invitations to 'try it at home' all let people start to feel that a product is theirs. Handing it back then feels like a loss, and many people keep paying rather than face it.
+>
+> Knowing about the effect does not make it disappear, but it does suggest some useful questions. Before refusing to sell something, ask: if I did not own this, would I buy it at this price? Before keeping a subscription after its free month, ask whether you would sign up for it today. The questions are simple because they take ownership out of the picture.
+>
+> There is nothing wrong with valuing what we have; it is part of what makes possessions and places feel like home. The trouble starts only when the extra value we feel is mistaken for value in the object itself, and decisions about money, time or careers are made on that basis.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why mugs are given away at college events.
+- (b) Our tendency to value things more because we own them, and how it affects decisions.  **← answer**
+- (c) Why people should never sell their possessions.
+- (d) How sales teams trick customers into buying.
+
+Line: “we tend to value things more simply because we own them”
+
+Why: The mug is only the opening example, sales techniques are one consequence among several, and the last paragraph says valuing what we have is not wrong in itself.
+
+**Q2** (detail) According to the passage, why does giving up the mug feel different from buying it?
+
+- (a) The mug's price has gone up.
+- (b) Giving it up registers as a loss, and losses feel heavier than gains of the same size.  **← answer**
+- (c) The buyer is offering too little.
+- (d) The mug was free.
+
+Line: “losses feel heavier than gains of the same size”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why might a homeowner wait months for a buyer who never comes?
+
+- (a) Flats are hard to sell in every city.
+- (b) She values the flat more because it is hers, and asks more than buyers pay for similar flats.  **← answer**
+- (c) Buyers do not like flats.
+- (d) She is not allowed to lower the price.
+
+Line: “Homeowners often ask more for a flat than similar flats are fetching”
+
+Why: The fourth paragraph gives this as an example of the endowment effect: the owner's price includes value only the owner feels.
+
+**Q4** (purpose) Why does the writer mention free trials and generous return policies?
+
+- (a) To recommend them to shoppers.
+- (b) To show how sellers create a sense of ownership, so that returning the product feels like a loss.  **← answer**
+- (c) To explain how return policies are regulated.
+- (d) To criticise customers who return products.
+
+Line: “Handing it back then feels like a loss”
+
+Why: They are the fifth paragraph's examples of techniques that let people feel a product is theirs before they pay.
+
+**Q5** (application) Which question does the writer suggest asking before keeping a subscription after its free month?
+
+- (a) How much did I enjoy the free month?
+- (b) Would I sign up for it today if I did not already have it?  **← answer**
+- (c) Can I find it cheaper elsewhere?
+- (d) How long will it take to cancel?
+
+Line: “ask whether you would sign up for it today”
+
+Why: The sixth paragraph's questions all take ownership out of the picture, and this is the one for subscriptions.
+
+### `rd_peak_end` · How we remember an experience · draft · 462 words
+
+> If you ask someone how a long train journey went, their answer will rarely be an average of every minute. They will tell you about the stretch where the fan stopped working, or the moment the sun rose over the fields, and about how the journey ended. Our memory of an experience is not a recording. It is a summary, and the summary leans heavily on a few moments. Two people on the same train can carry home quite different journeys.
+>
+> Researchers who study this have noticed that two moments carry special weight: the most intense point of the experience, good or bad, and the end. A holiday with one wonderful evening and a smooth journey home tends to be remembered fondly, even if several days in the middle were dull. A pleasant meal that ends with a long wait for the bill is remembered as worse than it was.
+>
+> Duration, surprisingly, matters much less than we would expect. A long experience is not remembered as proportionally better or worse than a short one of the same quality. When people compare two unpleasant experiences, they sometimes prefer the longer one if it ended more gently, because the ending shapes the memory so strongly.
+>
+> This has practical uses. A teacher who ends a difficult class with a short, solvable problem sends students away with a better memory of the subject. A shop that resolves a complaint generously at the end can leave a customer more loyal than one who never had a problem. A presentation that finishes with a clear, confident summary is remembered better than one that trails off into questions about the projector.
+>
+> Interviews follow the same pattern. Candidates often worry most about their weakest answer, but an interviewer's overall impression is shaped strongly by the high point of the conversation and by how it closed. A thoughtful question asked at the end, or a crisp summary of why the candidate fits the role, can shift how the whole interview is remembered.
+>
+> There is a caution here. Designing only for the peak and the end can become a way of hiding a poor experience in the middle. A hospital that serves a good meal on the day of discharge has not improved its care. The useful lesson is not to neglect the rest, but to stop ignoring the ending, which is so often an afterthought. The middle still matters to the people living through it.
+>
+> For our own lives, the idea offers some comfort. A bad day can still be closed well, with a walk, a conversation or a small task finished, and that close will colour how the day is remembered. We cannot edit what happened, but we have more say than we think over the part that memory keeps.
+
+**Q1** (main_idea) What does the passage mainly argue?
+
+- (a) Long experiences are remembered as better than short ones.
+- (b) We remember an experience largely by its most intense moment and its end, which has practical uses.  **← answer**
+- (c) Long train journeys are uncomfortable.
+- (d) Interviewers forget most of what candidates say.
+
+Line: “two moments carry special weight: the most intense point of the experience, good or bad, and the end”
+
+Why: The passage states the idea and then applies it to teaching, shops, presentations, interviews and our own days. The third paragraph says duration matters less, which rules out the first option.
+
+**Q2** (detail) According to the passage, how much does the length of an experience affect how it is remembered?
+
+- (a) It is the most important factor.
+- (b) It matters much less than we would expect.  **← answer**
+- (c) Only short experiences are remembered.
+- (d) It matters only for unpleasant experiences.
+
+Line: “Duration, surprisingly, matters much less than we would expect.”
+
+Why: It is stated at the start of the third paragraph.
+
+**Q3** (inference) Why might a customer whose complaint was resolved generously become more loyal than one who never had a problem?
+
+- (a) Customers enjoy complaining.
+- (b) The generous resolution becomes a strong high point and a good ending to the experience.  **← answer**
+- (c) Loyal customers are given discounts.
+- (d) The shop apologised many times.
+
+Line: “A shop that resolves a complaint generously at the end can leave a customer more loyal”
+
+Why: The resolution supplies both moments the second paragraph says memory leans on: an intense point and the end.
+
+**Q4** (purpose) Why does the writer mention the hospital that serves a good meal on the day of discharge?
+
+- (a) To praise hospital food.
+- (b) To warn that improving only the peak and the end can hide a poor experience in the middle.  **← answer**
+- (c) To show that patients remember meals best.
+- (d) To suggest that hospitals should discharge patients sooner.
+
+Line: “Designing only for the peak and the end can become a way of hiding a poor experience in the middle.”
+
+Why: The example follows the caution directly: the meal improves the memory, not the care.
+
+**Q5** (application) Based on the passage, what should a candidate do near the end of an interview?
+
+- (a) Apologise for the weakest answer.
+- (b) Ask a thoughtful question or give a crisp summary of why they fit the role.  **← answer**
+- (c) Make every answer as long as possible.
+- (d) Talk about the journey to the interview.
+
+Line: “A thoughtful question asked at the end, or a crisp summary of why the candidate fits the role”
+
+Why: The fifth paragraph says how an interview closes shapes how it is remembered.
+
+### `rd_free_apps` · What a free app costs · draft · 462 words
+
+> Many of the most useful apps on a phone cost nothing to download. Maps, email, social media, games, even some study tools are free at the point of use. Yet the companies behind them employ thousands of engineers and run enormous data centres. Someone is paying for all of it. Understanding who pays, and with what, is one of the more useful things a careful user can learn.
+>
+> The most common answer is advertising. An app that is free to use earns money by showing advertisements, and advertisers pay more when the advertisements reach the right people. That is why many free services collect information about what their users search for, watch, buy and where they go. The more precisely a service can describe its users, the more an advertiser will pay to reach them.
+>
+> This is sometimes summed up in a blunt phrase: if you are not paying for the product, you are the product. The phrase exaggerates, since users get real value in return, but it points at something true. In an advertising-funded service, the customer who pays is the advertiser. The user's attention and information are what is being sold, and the service is designed with that in mind.
+>
+> That design has consequences. A service paid for by attention has a reason to keep users on it as long as possible, with endless feeds, notifications and videos that start playing on their own. Features that would help a user leave sooner, such as a feed that simply ends, are rarely added, because they work against the way the service earns money.
+>
+> Not every free app works this way. Some are paid for by a smaller number of users who buy a premium version, with the free version acting as a sample. Some are run by volunteers or funded by grants. Some are offered by a company to make its other products more attractive. Each model creates its own pressures, and none is purely generous. Knowing which model an app uses helps explain many of its design choices.
+>
+> None of this means free apps should be avoided. They have made maps, communication and information available to people who could never have paid for them, which is a remarkable thing. The point is to use them with open eyes: to check what an app asks permission to see, to notice when a design is pulling at attention, and to decide deliberately how much time a service deserves.
+>
+> For students who will build products, the lesson runs the other way. The way a product earns money quietly shapes almost every design decision inside it. Choosing a business model is therefore not only a commercial decision but an ethical one, and it is worth making as carefully as any choice of technology.
+
+**Q1** (main_idea) What is the main point of the passage?
+
+- (a) Free apps are harmful and should be deleted.
+- (b) Free apps are paid for in other ways, often with users' attention and data, and this shapes how they are designed.  **← answer**
+- (c) Advertising is the only way apps can earn money.
+- (d) Students should build only paid apps.
+
+Line: “Someone is paying for all of it.”
+
+Why: The passage explains who pays and how that shapes design. The fifth paragraph lists other models, and the sixth says free apps should not be avoided.
+
+**Q2** (detail) According to the passage, why do advertising-funded services collect information about their users?
+
+- (a) To fix bugs faster.
+- (b) Advertisers pay more to reach users who are precisely described.  **← answer**
+- (c) The law requires it.
+- (d) To make the app load faster.
+
+Line: “The more precisely a service can describe its users, the more an advertiser will pay to reach them.”
+
+Why: It is stated at the end of the second paragraph.
+
+**Q3** (inference) Why are features like 'a feed that simply ends' rarely added to attention-funded services?
+
+- (a) They are hard to build.
+- (b) They would help users leave sooner, which works against how the service earns money.  **← answer**
+- (c) Users do not want them.
+- (d) Advertisers ask for longer videos.
+
+Line: “they work against the way the service earns money”
+
+Why: A service paid for by attention earns more the longer users stay, so a feature that helps them leave costs it money.
+
+**Q4** (attitude) How does the writer treat the phrase 'if you are not paying for the product, you are the product'?
+
+- (a) As completely accurate.
+- (b) As an exaggeration that still points at something true.  **← answer**
+- (c) As false and misleading.
+- (d) As a joke with no meaning.
+
+Line: “The phrase exaggerates, since users get real value in return, but it points at something true.”
+
+Why: The writer qualifies the phrase in the same sentence, then explains the part that is true.
+
+**Q5** (application) Following the writer's advice, what should a careful user do with a new free app?
+
+- (a) Never install it.
+- (b) Check what it asks permission to see, and decide deliberately how much time to give it.  **← answer**
+- (c) Pay for the premium version at once.
+- (d) Use it only at night.
+
+Line: “to check what an app asks permission to see”
+
+Why: This is the sixth paragraph's advice for using free apps 'with open eyes'; the same paragraph rules out avoiding them.
+
+### `rd_teaching` · Learning by teaching · draft · 461 words
+
+> Students who have helped a friend before an exam often notice something odd: they understood the topic better after explaining it than before. Teaching seems to teach the teacher. This is more than a pleasant feeling. Explaining an idea to someone else forces a kind of thinking that reading and listening rarely demand, and it leaves the explainer with a firmer grasp of the material.
+>
+> Part of the benefit comes before the teaching even starts. People who expect to teach a topic tend to study it differently from those who expect only to be tested. They look for the structure of the idea, the main points and how they connect, because they know they will have to present it in order. Preparing to explain is already a more active way of learning. Even planning an explanation sorts what matters from what does not.
+>
+> The rest comes during the explanation. A listener who looks puzzled, or asks 'but why?', exposes gaps the explainer had not noticed. To answer, the explainer must find another route: a new example, a simpler comparison, a step that had been skipped. Each new route ties the idea to more of what they already know, which makes it easier to recall later.
+>
+> The listener does not need to be an expert, and often learns more from a fellow student than from a teacher. Someone who learned the idea recently remembers what was confusing about it, and is more likely to explain the step a teacher would take for granted. This is one reason why study groups, when they work, work so well.
+>
+> Teaching also changes motivation. A student who has agreed to explain a topic to a friend tomorrow has a reason to understand it properly today, rather than just well enough to recognise it. The sense of responsibility for someone else's understanding can push harder than a distant exam. It also makes gaps harder to ignore, because a friend's blank look is more persuasive than a private feeling that something is unclear.
+>
+> The method has limits. Teaching something wrongly spreads the error, and a confident explainer can convince a listener of a mistake. An explanation is a good test of understanding only if the explainer checks it afterwards, against a book, a teacher or a working example. And explaining takes time that some topics, especially those built on practice, may not repay.
+>
+> Still, for most of what students need to understand rather than merely memorise, it is one of the best methods available, and it costs nothing. Explaining a concept to a classmate, recording a short explanation for oneself, or simply talking through a solution aloud before an interview all draw on the same effect: the mind learns most when it has to make itself understood.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why teachers should be replaced by students.
+- (b) How explaining something to others deepens the explainer's own understanding.  **← answer**
+- (c) Why study groups always work.
+- (d) How to prepare for an exam in a week.
+
+Line: “Teaching seems to teach the teacher.”
+
+Why: The passage gives the reasons and the limits of learning by teaching. It says study groups work 'when they work', so 'always' is wrong.
+
+**Q2** (detail) According to the passage, how do people who expect to teach a topic study it?
+
+- (a) They memorise it word for word.
+- (b) They look for its structure: the main points and how they connect.  **← answer**
+- (c) They study it less carefully.
+- (d) They read only a summary.
+
+Line: “They look for the structure of the idea, the main points and how they connect”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why might a student learn more from a classmate than from a teacher?
+
+- (a) Classmates know more than teachers.
+- (b) A classmate who learned the idea recently remembers what was confusing and explains steps a teacher might skip.  **← answer**
+- (c) Teachers do not like questions.
+- (d) Classmates speak more slowly.
+
+Line: “Someone who learned the idea recently remembers what was confusing about it”
+
+Why: The fourth paragraph says the recent learner remembers the confusion and is more likely to explain the step a teacher takes for granted.
+
+**Q4** (attitude) What is the writer's view of teaching as a way to learn?
+
+- (a) It works for every subject without limits.
+- (b) It is very effective for understanding, as long as the explanation is checked and the topic suits it.  **← answer**
+- (c) It is too risky, because errors spread.
+- (d) It is useful only for teachers.
+
+Line: “An explanation is a good test of understanding only if the explainer checks it afterwards”
+
+Why: The sixth paragraph sets out the limits, and the seventh still calls it one of the best methods available.
+
+**Q5** (application) A student wants to use the passage's idea to prepare for an interview. Which would help most?
+
+- (a) Reading model answers many times.
+- (b) Talking through solutions aloud, then checking them against a reliable source.  **← answer**
+- (c) Memorising definitions.
+- (d) Avoiding topics that are hard to explain.
+
+Line: “talking through a solution aloud before an interview”
+
+Why: It uses the passage's method and its warning: explain aloud, then check the explanation afterwards.
 
 ## Grammar
 
