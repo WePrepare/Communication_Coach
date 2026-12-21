@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 10 passages (4 drafts)
+- Reading: 14 passages (8 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -708,6 +708,290 @@ Why: The subject of the sentence is trips: some move, and some are simply not ma
 Line: “it helps to ask what is holding demand back today, and what will happen when that limit is removed”
 
 Why: The last paragraph applies the road lesson to any system whose capacity is added.
+
+### `rd_targets` · When a measure becomes a target · draft · 509 words
+
+> A hospital wants shorter waiting times in its emergency ward, so it starts publishing how long patients wait before they are first seen. Within months the figure improves. Then someone notices that patients are now being 'seen' quickly by a nurse who records their name and sends them back to the bench. The number has improved; the waiting has not. The pattern is common enough to have a name, often stated as: when a measure becomes a target, it stops being a good measure.
+>
+> The reason is not that people are dishonest. A number is chosen because it tracks something we care about, such as care, learning or quality. As long as nobody is rewarded for the number itself, it moves with the thing it was meant to reflect. Once careers, bonuses or reputations depend on it, people find the cheapest way to move the number, and the cheapest way is rarely the one that improves the real thing.
+>
+> Examples are easy to find. A call centre judged on the length of its calls may hang up on difficult customers. A software team judged on the number of bugs it closes may close them without fixing them, or split one bug into five. A school judged only on its pass percentage may quietly discourage weaker students from sitting the exam at all. In each case the measure was reasonable until it was used as the goal.
+>
+> Students know a version of this from their own studies. A student who aims only at marks can learn exactly what the paper rewards and little else: the standard answers, the expected diagrams, the right keywords. The marks then say less than they appear to about what the student understands, which becomes painfully clear in an interview that asks a question in a slightly different way.
+>
+> Organisations have several defences. One is to use more than one measure, so that gaming one shows up in another; a call centre can watch both call length and whether customers have to call back. Another is to keep some measures for learning rather than reward, so that people have no reason to bend them. A third is simply to look, from time to time, at the work itself rather than at the numbers that describe it.
+>
+> None of these defences is perfect, because every measure leaves something out. The deeper lesson is about attitude. A number is a report from the field, useful exactly as long as nobody is trying to make it say something. The moment it becomes the thing to be won, it begins to describe the effort of winning rather than the world it was meant to show.
+>
+> This is worth remembering when we set targets for ourselves. Solving a hundred practice problems is a fine goal if the aim is to get better at problems. It becomes a poor one if we start picking the easiest hundred to reach the count. The count can still guide us, as long as we keep asking whether it still points at the thing we wanted.
+
+**Q1** (main_idea) Which statement best captures the main idea?
+
+- (a) Numbers should never be used to judge performance.
+- (b) Once people are rewarded for a measure, they tend to move the number rather than the thing it was meant to show.  **← answer**
+- (c) Hospitals and call centres are usually dishonest.
+- (d) Students should ignore their marks.
+
+Line: “when a measure becomes a target, it stops being a good measure”
+
+Why: Every example shows a number improving while the real thing does not, once the number is rewarded. The passage still uses numbers ('the count can still guide us'), so 'never' goes too far, and it says the cause is not dishonesty.
+
+**Q2** (detail) Once patients were 'seen' by a nurse who only recorded their names, what did the hospital's figure really show?
+
+- (a) How long patients waited to be properly treated.
+- (b) How long it took for a name to be written down, which no longer reflected the real wait.  **← answer**
+- (c) How many nurses were on duty.
+- (d) How many patients left without being seen.
+
+Line: “The number has improved; the waiting has not.”
+
+Why: Being 'seen' came to mean having a name taken down, so the figure improved while the real wait did not.
+
+**Q3** (inference) Why does the writer suggest a call centre should also watch 'whether customers have to call back'?
+
+- (a) To find customers who enjoy calling.
+- (b) Because hanging up early to shorten calls would show up as more repeat calls.  **← answer**
+- (c) Because repeat calls are cheaper to answer.
+- (d) To reward staff who make long calls.
+
+Line: “use more than one measure, so that gaming one shows up in another”
+
+Why: The third paragraph says a centre judged on call length may hang up on difficult customers. Those customers would call again, so the second measure catches the gaming of the first.
+
+**Q4** (vocabulary) The writer calls a number 'a report from the field'. What does this mean here?
+
+- (a) A document filed by farm workers.
+- (b) Information about how things actually are, which stays useful only while nobody is trying to push it.  **← answer**
+- (c) A figure that has to be checked by an inspector.
+- (d) A target set by managers.
+
+Line: “A number is a report from the field, useful exactly as long as nobody is trying to make it say something.”
+
+Why: The sentence explains its own phrase: the number reports what is happening, and stops doing so once people try to make it say something.
+
+**Q5** (application) A student sets a goal of solving a hundred practice problems a month. According to the passage, when does this goal stop helping?
+
+- (a) When the student reaches seventy problems.
+- (b) When the student starts choosing the easiest problems just to reach the count.  **← answer**
+- (c) When the problems take longer than an hour each.
+- (d) When the student shares the count with friends.
+
+Line: “It becomes a poor one if we start picking the easiest hundred to reach the count.”
+
+Why: The last paragraph applies the passage's lesson to a personal target: the count is fine until it is chased for its own sake.
+
+### `rd_tacit` · What cannot be written down · draft · 472 words
+
+> Some skills fit neatly into a manual. The steps for changing a car tyre or setting up an email account can be written down, followed by a stranger and checked at the end. Other skills resist this completely. An experienced mechanic can hear what is wrong with an engine before opening the bonnet, and a senior doctor can sense that a patient is more ill than the test results suggest. Ask either of them to explain how, and the answer is usually vague.
+>
+> This kind of knowledge is sometimes called tacit knowledge: what we know but cannot fully say. It is built from thousands of small experiences, most of them forgotten individually, that together train the eye, ear and hand. The expert is not hiding anything. The knowledge simply lives in pattern recognition rather than in rules, and patterns do not translate easily into sentences.
+>
+> For most of history, this was why trades were learned through apprenticeship. A young carpenter did not read about joints; he worked beside a master for years, watching, copying, being corrected, and slowly developing the same feel for wood. The master's comments were short and specific: 'too tight', 'feel that', 'listen'. They made sense only alongside the work itself.
+>
+> Modern workplaces still depend on this kind of learning, though they rarely call it apprenticeship. A new engineer learns how a team really reviews code, which shortcuts are tolerated and which are dangerous, and how to tell when a manager's 'fine' means 'not fine', mostly by watching others. Documentation helps, but it captures the rules that someone thought to write down, not the judgement that decides when the rules apply.
+>
+> This has consequences that are easy to overlook. When experienced people leave a company suddenly, they take a great deal with them that no handover note can replace. When everyone works alone, newcomers lose the chance to absorb how experts actually think. And when a skill is judged only by written tests, the tacit part, often the most valuable part, goes unmeasured and is easily undervalued.
+>
+> None of this makes manuals and courses pointless. They are an efficient way to pass on what can be said, and they free the learner's attention for what cannot. The best learning tends to combine both: enough explicit knowledge to know what to look for, and enough time near skilled people to see how they actually work, including how they make mistakes and recover from them.
+>
+> For a student about to start a first job, the practical advice is to seek out the second kind of learning on purpose. Sit with the person who fixes the hardest problems. Ask to watch rather than only to be told. Notice what they check first, what they ignore, and what makes them pause. Much of what makes them good will never appear in any document.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why manuals and online courses are useless.
+- (b) Knowledge that experts have but cannot fully put into words, and how it is passed on.  **← answer**
+- (c) How carpenters were trained in the past.
+- (d) Why experienced workers should never leave their jobs.
+
+Line: “This kind of knowledge is sometimes called tacit knowledge: what we know but cannot fully say.”
+
+Why: The passage defines tacit knowledge, shows how it was and is learned, and gives advice for gaining it. The sixth paragraph says manuals are not pointless, and carpentry is only one example.
+
+**Q2** (detail) According to the passage, why can't experts easily explain their skill?
+
+- (a) They want to protect their jobs.
+- (b) Their knowledge lives in pattern recognition rather than in rules.  **← answer**
+- (c) They were never taught any rules.
+- (d) Their skill is too simple to describe.
+
+Line: “The knowledge simply lives in pattern recognition rather than in rules”
+
+Why: The second paragraph says this directly, and adds that the expert is not hiding anything.
+
+**Q3** (inference) Why were the master carpenter's comments 'short and specific'?
+
+- (a) He was impatient with his apprentices.
+- (b) They pointed at what the apprentice was doing at that moment, which is where such knowledge can be shown.  **← answer**
+- (c) He could not read or write.
+- (d) Long explanations were not allowed in workshops.
+
+Line: “They made sense only alongside the work itself.”
+
+Why: Tacit knowledge cannot be fully said, so the master points at the work in front of them; his words made sense only beside it.
+
+**Q4** (purpose) Why does the writer mention a manager's 'fine' that means 'not fine'?
+
+- (a) To criticise managers who are unclear.
+- (b) As an example of something a newcomer learns by watching, not from documentation.  **← answer**
+- (c) To show that engineers dislike code reviews.
+- (d) To argue that managers should write more documents.
+
+Line: “mostly by watching others”
+
+Why: It is one of three things the fourth paragraph says a new engineer learns by watching, which documentation does not capture.
+
+**Q5** (application) A student joining a company wants the second kind of learning the passage describes. What should she do?
+
+- (a) Read every page of the company's internal site before asking anything.
+- (b) Ask to sit with the person who solves the hardest problems and watch how they work.  **← answer**
+- (c) Work alone so as not to disturb senior colleagues.
+- (d) Take a written test on the company's processes.
+
+Line: “Sit with the person who fixes the hardest problems.”
+
+Why: This is the last paragraph's own advice; working alone is what the fifth paragraph says costs newcomers this learning.
+
+### `rd_explaining` · The zip test · draft · 453 words
+
+> Most people are confident that they understand how everyday objects work: a zip, a flush toilet, a bicycle, a ceiling fan. Ask them to rate their understanding and they will rate it fairly high. Then ask them to explain, step by step, exactly how a zip joins two pieces of cloth, and the confidence usually collapses within a minute. Psychologists call this gap the illusion of explanatory depth.
+>
+> The illusion arises because familiarity feels like understanding. We have used zips thousands of times, we know what they look like and what they do, and that rich store of experience gives a feeling of knowing. But knowing what something does is very different from knowing how it does it. The feeling is built from the first kind of knowledge and mistaken for the second.
+>
+> The interesting part is how quickly the illusion breaks once we try to explain. Saying the steps out loud forces us to supply the links between them, and the missing links become obvious. People who have just tried to explain a zip usually lower their own rating of their understanding, without anyone telling them they were wrong. The attempt itself does the teaching.
+>
+> The same illusion appears with ideas, not only objects. Many people feel they understand how a tax policy, a vaccine or a stock market works, until asked to explain the mechanism in detail. The illusion seems to prop up people's certainty about their opinions as well. After struggling to explain how a policy would work, people often hold their views on it a little less firmly.
+>
+> For students, this has a direct practical use. Reading a chapter again feels productive because the material becomes familiar, and familiarity feels like understanding. A much stronger check is to close the book and explain the idea aloud, or on paper, as if to a friend who knows nothing about it. Wherever the explanation stalls, there is a gap that rereading would have hidden.
+>
+> Interviews exploit this without saying so. An interviewer who asks 'how does a hash map handle collisions?' or 'what happens when you type a web address into a browser?' is not looking for a definition. They are checking whether the candidate's understanding has depth or only familiarity. The candidates who do well are rarely the ones who read most; they are the ones who have tried to explain.
+>
+> The habit is uncomfortable at first, because it reveals how much we did not know. But that discomfort is far better felt at a desk than in an interview room. And there is a pleasant side to it: the gaps found this way are usually small and quick to fill, once we know exactly where they are.
+
+**Q1** (main_idea) What is the central idea of the passage?
+
+- (a) Most people do not know how a zip works, which is a serious problem.
+- (b) Familiarity can feel like understanding, and trying to explain something exposes the difference.  **← answer**
+- (c) Interviewers ask unfair questions to confuse candidates.
+- (d) Reading a chapter several times is the best way to prepare.
+
+Line: “The illusion arises because familiarity feels like understanding.”
+
+Why: The zip is only the opening example; the passage is about mistaking familiarity for understanding, and using explanation to expose it. The fifth paragraph argues against rereading as a check.
+
+**Q2** (detail) What happens, according to the passage, when people try to explain how a zip works?
+
+- (a) They usually explain it correctly.
+- (b) They often lower their own rating of their understanding, without being told they were wrong.  **← answer**
+- (c) They refuse to continue.
+- (d) They become more confident.
+
+Line: “People who have just tried to explain a zip usually lower their own rating of their understanding”
+
+Why: It is stated in the third paragraph: 'the attempt itself does the teaching'.
+
+**Q3** (inference) Why might people hold their opinions on a policy 'a little less firmly' after explaining how it would work?
+
+- (a) They have been told that their opinion is wrong.
+- (b) Struggling to explain the mechanism shows them they understood it less well than they thought.  **← answer**
+- (c) They have learned that policies never work.
+- (d) They want to agree with the person asking.
+
+Line: “After struggling to explain how a policy would work, people often hold their views on it a little less firmly.”
+
+Why: It is the same discovery as with the zip: the explanation exposes gaps, and certainty falls along with the illusion of understanding. Nobody tells them they are wrong.
+
+**Q4** (vocabulary) In the sixth paragraph, 'interviews exploit this' means that interviews:
+
+- (a) take unfair advantage of nervous candidates.
+- (b) use the gap between familiarity and real understanding to test candidates.  **← answer**
+- (c) are designed to make candidates feel foolish.
+- (d) copy their questions from psychology experiments.
+
+Line: “They are checking whether the candidate's understanding has depth or only familiarity.”
+
+Why: 'This' is the illusion of explanatory depth, and 'exploit' here means make use of: the questions ask for the how, which familiarity alone cannot supply.
+
+**Q5** (attitude) How does the writer present the discomfort of explaining things aloud?
+
+- (a) As a reason to avoid the habit.
+- (b) As unpleasant but worth it, since the gaps it reveals are usually small and quick to fill.  **← answer**
+- (c) As a sign that the student is not suited to the subject.
+- (d) As something only interviewers should make candidates feel.
+
+Line: “that discomfort is far better felt at a desk than in an interview room”
+
+Why: The last paragraph admits the discomfort and then gives two reasons to accept it: better at a desk than in an interview, and the gaps are small once found.
+
+### `rd_small_teams` · Why small teams move faster · draft · 459 words
+
+> When a project falls behind, adding more people seems the natural fix. More hands should mean more work done. Yet anyone who has worked on a group assignment knows that a team of eight rarely finishes twice as fast as a team of four. Sometimes it finishes later. The reason lies less in effort than in arithmetic: the number of conversations a team needs grows much faster than the team itself.
+>
+> Consider the links between people. Two people have one link to maintain. Four people have six possible pairs. Eight people have twenty-eight. Each link is a channel through which information must flow, misunderstandings must be cleared and decisions must be agreed. As the team grows, more and more of each person's day goes into keeping these channels working, and less into the work itself.
+>
+> Adding people to a late project has a further cost. Newcomers must be taught how the project works, and the people who teach them are usually the ones who know it best, which means the most productive members slow down just when speed is needed. A well-known rule from software engineering puts it bluntly: adding people to a late software project makes it later.
+>
+> Small teams avoid much of this. With four or five people, everyone can know what everyone else is doing without a meeting. Decisions can be made in a short conversation. Responsibility is clear, because there are few places for a task to fall between. Many companies deliberately keep teams small and split large projects into pieces that small teams can own from start to finish.
+>
+> This does not mean that big projects can be done by a handful of people. Building a metro line or a national payments system needs thousands. The point is how those thousands are organised. Large projects that go well tend to be divided into parts with clear boundaries, so that most communication happens inside small groups and only a few well-defined messages pass between them.
+>
+> The same thinking applies to student projects. A group of six often works best as two groups of three, each owning a clear part with an agreed way of handing work over. One person should be responsible for how the parts fit together. The group meeting, instead of being a long discussion of everything, becomes a short check that the pieces still match.
+>
+> Growth is not the enemy. A team should grow when there is genuinely more work than it can carry. But the decision to add people should count the cost of the new conversations as well as the benefit of the new hands. The question is not only 'how much more can we do?' but 'how much more will we have to talk?'
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why large projects always fail.
+- (b) Why adding people often slows a team down, and how to organise work so that it does not.  **← answer**
+- (c) Why group assignments should be stopped.
+- (d) How metro lines are built.
+
+Line: “the number of conversations a team needs grows much faster than the team itself”
+
+Why: The passage explains the cost of more people and then how to organise large work around small teams. The fifth paragraph says big projects do need thousands, so 'always fail' is wrong.
+
+**Q2** (detail) How many possible pairs does the passage say a team of eight has?
+
+- (a) Eight
+- (b) Sixteen
+- (c) Twenty-eight  **← answer**
+- (d) Sixty-four
+
+Line: “Eight people have twenty-eight.”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why does adding newcomers to a late project slow down its best members?
+
+- (a) The best members dislike new people.
+- (b) The people who know the project best have to spend time teaching the newcomers.  **← answer**
+- (c) Newcomers take over the best members' tasks.
+- (d) The best members leave the project.
+
+Line: “the people who teach them are usually the ones who know it best”
+
+Why: Teaching takes the most productive members away from the work just when speed is needed.
+
+**Q4** (purpose) Why does the writer mention building a metro line or a national payments system?
+
+- (a) To show that small teams can build anything.
+- (b) To show that big projects do need many people, so the real question is how they are organised.  **← answer**
+- (c) To criticise government projects.
+- (d) To give examples of projects that failed.
+
+Line: “The point is how those thousands are organised.”
+
+Why: The paragraph opens by limiting the argument ('This does not mean ...') and uses the examples to move the question from how many people to how they are organised.
+
+**Q5** (application) A group of six students is struggling to finish a project. What would the writer suggest?
+
+- (a) Add two more students to the group.
+- (b) Split into two groups of three with clear parts, and make one person responsible for how the parts fit.  **← answer**
+- (c) Hold a long meeting every day to discuss everything.
+- (d) Let each student work on the whole project alone.
+
+Line: “A group of six often works best as two groups of three”
+
+Why: This is the sixth paragraph's own advice; adding people is what the passage warns against.
 
 ## Grammar
 
