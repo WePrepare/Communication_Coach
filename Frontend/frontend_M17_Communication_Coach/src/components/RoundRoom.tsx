@@ -513,7 +513,11 @@ export function RoundRoom() {
   const finish = useFinishRound(roundId);
   const round = q.data;
   const voice = useInterviewerVoice(null, { personaId: round?.partner.persona ?? null });
+  // The part on screen stays put when it is answered, so its result shows; "Next" moves on.
   const [picked, setPicked] = useState<RoundPartName | null>(null);
+  useEffect(() => {
+    if (round && picked === null && round.next !== null) setPicked(round.next);
+  }, [round, picked]);
   const at: RoundPartName | null = picked ?? round?.next ?? null;
   const part = useMemo(() => round?.parts.find((p) => p.part === at) ?? null, [round, at]);
   const allDone = !!round && round.parts.every((p) => p.status !== "todo");
