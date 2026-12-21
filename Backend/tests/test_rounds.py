@@ -64,11 +64,26 @@ def picks_of(view):
 
 
 def key_of(rnd, name):
-    """The right answers, from the bank: what a student who knew them would send."""
+    """The right answers as positions in the order the round SHOWS them: what a student who knew them would send."""
     picks = picks_of(rnd)
     if name == "grammar":
-        return [round_bank.BY_ID[i].answer for i in picks["grammar"]]
-    return [q.answer for q in round_bank.BY_ID[picks[name]].questions]
+        bank = [round_bank.BY_ID[i] for i in picks["grammar"]]
+        shown = [it["options"] for it in part(rnd, "grammar")["items"]]
+    else:
+        bank = list(round_bank.BY_ID[picks[name]].questions)
+        shown = [q["options"] for q in part(rnd, name)["questions"]]
+    return [opts.index(b.options[b.answer]) for b, opts in zip(bank, shown, strict=True)]
+
+
+def wrong_of(rnd, name):
+    """A wrong position for every question."""
+    return [(k + 1) % len(opts) for k, opts in zip(key_of(rnd, name), shown_options(rnd, name), strict=True)]
+
+
+def shown_options(rnd, name):
+    if name == "grammar":
+        return [it["options"] for it in part(rnd, "grammar")["items"]]
+    return [q["options"] for q in part(rnd, name)["questions"]]
 
 
 # ---------------------------------------------------------------- the bank
@@ -79,8 +94,52 @@ def test_every_answer_is_in_its_passage_and_has_one_right_option():
             assert q.evidence in p.text, (p.id, q.evidence)
             assert 0 <= q.answer < len(q.options) and len(set(q.options)) == len(q.options), (p.id, q.ask)
     for g in GRAMMAR:
-        assert 0 <= g.answer < len(g.options) and g.rule and g.kind in ("pick", "which"), g.id
+        assert 0 <= g.answer < len(g.options) and g.rule and g.kind in ("error", "correction", "pick", "which"), g.id
+        assert len(set(g.options)) == len(g.options), g.id
         assert g.kind != "pick" or "___" in g.text, g.id
+        if g.kind == "error":                       # the options are the sentence's own parts, then "No error"
+            assert " ".join(g.options[:-1]) == g.text and g.options[-1] == round_bank.NO_ERROR, g.id
+        if g.kind == "correction":                  # the first option keeps the bracketed part as written
+            assert g.text[g.text.index("[") + 1:g.text.index("]")] == g.options[0], g.id
+
+
+def test_reading_is_at_placement_level():
+    from backend_M17_Communication_Coach import speech_shim as sp
+    for p in READING:
+        assert 450 <= len(sp.words(p.text)) <= 650, (p.id, len(sp.words(p.text)))
+        assert len(p.questions) == 5 and all(len(q.options) == 4 for q in p.questions), p.id
+        kinds = {q.kind for q in p.questions}
+        assert "main_idea" in kinds and "inference" in kinds and kinds <= set(round_bank_kinds()), (p.id, kinds)
+        assert all(q.why for q in p.questions if q.kind != "detail"), p.id
+    assert {g.kind for g in GRAMMAR} == {"error", "correction", "pick", "which"}
+
+
+def round_bank_kinds():
+    from backend_M17_Communication_Coach.walkthrough import KIND_TIP
+    return KIND_TIP
+
+
+def test_a_round_mixes_the_kinds_of_grammar_question(client):
+    from backend_M17_Communication_Coach.round_bank import BY_ID as BANK
+    v = start_direct("round-mix")
+    kinds = [BANK[i].kind for i in v.picks["grammar"]]
+    assert len(kinds) == GRAMMAR_PER_ROUND and set(kinds) == {"error", "correction", "pick", "which"}
+
+
+def test_retired_items_still_show_an_old_round():
+    for old in (*round_bank.RETIRED_READING, *round_bank.RETIRED_GRAMMAR):
+        assert round_bank.BY_ID[old.id] is old
+        assert old not in READING and old not in GRAMMAR
+
+
+def start_direct(cid):
+    from sqlmodel import Session
+
+    from backend_M17_Communication_Coach import db
+    with Session(db.engine) as s:
+        r = rounds.start(s, cid)
+        s.expunge(r)
+        return r
 
 
 def test_ids_are_unique_and_a_round_never_runs_short():
@@ -117,7 +176,7 @@ def test_a_round_has_five_parts_in_order_and_no_score(client):
 def test_listening_counts_what_the_passage_said_and_shows_where(client):
     v = start(client, "round-listen")
     right = key_of(v, "listening")
-    wrong_first = [(right[0] + 1) % len(part(v, "listening")["questions"][0]["options"]), *right[1:]]
+    wrong_first = [wrong_of(v, "listening")[0], *right[1:]]
     got = client.post(f"/v1/coach/rounds/{v['id']}/listening", json={"answers": wrong_first, "replays": 1},
                       headers=student("round-listen")).json()
     r = part(got, "listening")["result"]
@@ -331,3 +390,110 @@ def test_delete_everything_takes_every_m17_row_about_one_student_and_nothing_els
     kept = client.get("/v1/coach/candidates/keep-me/rounds", headers=student("keep-me")).json()
     assert kept["started"] == 1
     assert client.get("/v1/coach/candidates/erase-me/rounds", headers=student("erase-me")).json()["started"] == 0
+
+
+# ---------------------------------------------------------------- the walkthrough
+def walk(client, cid, v):
+    got = client.get(f"/v1/coach/rounds/{v['id']}/walkthrough", headers=student(cid))
+    assert got.status_code == 200, got.text
+    return {s["part"]: s for s in got.json()["steps"]}, got.json()
+
+
+def test_the_walkthrough_leads_with_what_did_not_land_and_shows_where_it_came_from(client):
+    cid = "walk-kid"
+    v = start(client, cid)
+    picks = picks_of(v)
+    rc = round_bank.BY_ID[picks["reading"]]
+    wrong = wrong_of(v, "reading")[:2] + key_of(v, "reading")[2:]
+    client.post(f"/v1/coach/rounds/{v['id']}/reading", json={"answers": wrong, "reading_ms": 240_000},
+                headers=student(cid))
+    g_ids = picks["grammar"]
+    g_answers = [None, *key_of(v, "grammar")[1:]]
+    client.post(f"/v1/coach/rounds/{v['id']}/grammar", json={"answers": g_answers}, headers=student(cid))
+    prompt = round_bank.BY_ID[picks["speaking"]].text
+    client.post(f"/v1/coach/rounds/{v['id']}/speaking", json={"text": "It is my terrace at night. It is quiet and "
+                                                                     "cool up there and the city lights are far away.",
+                                                             "modality": "typed"}, headers=student(cid))
+    for text in ("Yes.", "Mostly rice.", "Not really, no.", "I guess so."):
+        client.post(f"/v1/coach/rounds/{v['id']}/talk", json={"text": text}, headers=student(cid))
+    client.post(f"/v1/coach/rounds/{v['id']}/talk/end", headers=student(cid))
+    client.post(f"/v1/coach/rounds/{v['id']}/parts/listening/skip", headers=student(cid))
+    client.post(f"/v1/coach/rounds/{v['id']}/finish", headers=student(cid))
+    steps, whole = walk(client, cid, v)
+
+    assert list(steps) == [*rounds.PARTS, "next"]
+    reading = steps["reading"]
+    assert reading["headline"] == "3 of 5 right" and len(reading["missed"]) == 2 and len(reading["landed"]) == 3
+    for m, q in zip(reading["missed"], rc.questions[:2], strict=True):
+        assert m["title"] == q.ask and m["quote"] == q.evidence and m["quote"] in rc.text
+        assert m["lines"][0].startswith("You chose:") and m["tip"] and (m["why"] or q.kind == "detail")
+    assert "words a minute" in reading["facts"][0]
+
+    grammar = steps["grammar"]
+    assert grammar["headline"] == f"{GRAMMAR_PER_ROUND - 1} of {GRAMMAR_PER_ROUND} right"
+    (miss,) = grammar["missed"]
+    first = round_bank.BY_ID[g_ids[0]]
+    assert miss["lines"][0] == "Not answered." and miss["tip"] == first.rule
+    assert "[" not in miss["title"] and "___" not in miss["title"]
+
+    assert steps["listening"]["status"] == "skipped" and steps["listening"]["missed"] == []
+    assert "counts against nothing" in steps["listening"]["say"]
+
+    talk = steps["conversation"]
+    titles = [m["title"] for m in talk["missed"]]
+    assert any("under 5 words" in t for t in titles) and any("anything back" in t for t in titles)
+    assert "Yes." in next(m["quote"] for m in talk["missed"] if "under 5 words" in m["title"])
+
+    speaking = steps["speaking"]
+    assert speaking["question"] == prompt and speaking["answer"].startswith("It is my terrace")
+    assert any(m["title"].startswith("You didn't take up") for m in speaking["missed"]) or speaking["landed"]
+
+    nxt = steps["next"]
+    assert nxt["first"]["part"] == "conversation"           # the part with the most that did not land
+    assert len({d["id"] for d in nxt["drills"]}) == len(nxt["drills"]) <= 3
+    text = json.dumps(whole).lower()
+    assert "score" not in text.replace("no round score", "") and "level" not in text and "rank" not in text
+
+
+def test_speaking_is_set_against_the_students_own_previous_round(client):
+    cid = "walk-again"
+    first = start(client, cid)
+    um = {"text": "So my favourite place is the library because it is quiet and I can focus on reading there for hours.",
+          "duration_ms": 9000, "silence_ms": 900}
+    client.post(f"/v1/coach/rounds/{first['id']}/speaking", json=um, headers=student(cid))
+    client.post(f"/v1/coach/rounds/{first['id']}/finish", headers=student(cid))
+    second = start(client, cid)
+    worse = {"text": "Um so my place is, um, the terrace because, uh, it is quiet and, um, I can think there, um, "
+                     "for a long time.", "duration_ms": 9000, "silence_ms": 900}
+    client.post(f"/v1/coach/rounds/{second['id']}/speaking", json=worse, headers=student(cid))
+    steps, _ = walk(client, cid, second)
+    fill = next(m for m in steps["speaking"]["missed"] if m["title"].startswith("Fillers per 100 words"))
+    assert "in round 1" in fill["title"] and fill["drill"]["id"] == "pause_dont_fill"
+
+
+def test_a_stranger_cannot_read_a_walkthrough(client):
+    v = start(client, "walk-owner")
+    assert client.get(f"/v1/coach/rounds/{v['id']}/walkthrough", headers=student("walk-stranger")).status_code == 403
+
+
+def test_the_right_answer_is_not_always_in_the_same_place(client):
+    """Written by hand, most answers sat second: a student would learn to pick (b). Each round shuffles them."""
+    from collections import Counter
+    v = start(client, "shuffle-kid")
+    places = Counter(key_of(v, "reading") + key_of(v, "listening") + key_of(v, "grammar"))
+    assert len(places) >= 3 and max(places.values()) < sum(places.values()) * 0.7
+    for it in part(v, "grammar")["items"]:
+        g = round_bank.BY_ID[it["id"]]
+        if g.kind == "error":
+            assert it["options"] == list(g.options)              # parts stay in sentence order, "No error" last
+        if g.kind == "correction":
+            assert it["options"][0] == g.options[0]              # "as written" stays first
+        assert sorted(it["options"]) == sorted(g.options)
+
+
+def test_an_impossible_reading_speed_is_not_shown(client):
+    v = start(client, "speed-kid")
+    got = client.post(f"/v1/coach/rounds/{v['id']}/reading", json={"answers": key_of(v, "reading"), "reading_ms": 6_000},
+                      headers=student("speed-kid")).json()
+    r = part(got, "reading")["result"]
+    assert r["reading_wpm"] is None and "faster than the passage can be read" in r["note"]

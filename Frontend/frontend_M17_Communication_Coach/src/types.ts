@@ -277,7 +277,7 @@ export interface ChoiceItem {
   evidence?: string;
   /** Grammar: the rule, shown whether the answer was right or not. */
   rule?: string;
-  kind?: "pick" | "which";
+  kind?: GrammarKind;
 }
 
 export interface ChoiceResult {
@@ -339,8 +339,12 @@ export interface PassagePart<N extends "listening" | "reading"> extends PartBase
   result?: ChoiceResult;
 }
 
+/** error: spot the part with the error · correction: best version of the [bracketed] part · pick: fill the blank ·
+ *  which: which sentence is correct. */
+export type GrammarKind = "error" | "correction" | "pick" | "which";
+
 export interface GrammarPart extends PartBase<"grammar"> {
-  items: { id: string; kind: "pick" | "which"; text: string; options: string[] }[];
+  items: { id: string; kind: GrammarKind; text: string; options: string[] }[];
   result?: ChoiceResult;
 }
 
@@ -417,5 +421,46 @@ export interface RoundHistory {
     partner: string;
     parts: Record<RoundPartName, PartSummary | null>;
   }[];
+  note: string;
+}
+
+// ---------------------------------------------------------------- the walkthrough
+export interface WalkPoint {
+  title: string;
+  lines: string[];
+  /** The words it rests on: the student's own, or the passage line the answer came from. */
+  quote: string | null;
+  why: string | null;
+  tip: string | null;
+  drill: { id: string; name: string } | null;
+  kind?: string;
+}
+
+export interface WalkStep {
+  part: RoundPartName | "next";
+  title: string;
+  status: "done" | "skipped" | "not_done";
+  headline: string;
+  missed: WalkPoint[];
+  landed: string[];
+  facts: (string | { name: string; value: number | boolean | null; unit: string; note: string | null })[];
+  /** What the partner says on this step. */
+  say: string;
+  question?: string;
+  answer?: string;
+  turn_id?: string;
+  passage_title?: string | null;
+  topic?: string;
+  first?: { part: RoundPartName; title: string; tip: string | null } | null;
+  drills?: { id: string; name: string }[];
+}
+
+export interface Walkthrough {
+  round_id: string;
+  candidate_id: string;
+  number: number;
+  status: "open" | "finished";
+  partner: { persona: string; name: string };
+  steps: WalkStep[];
   note: string;
 }

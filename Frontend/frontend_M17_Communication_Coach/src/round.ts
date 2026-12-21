@@ -20,9 +20,9 @@ export function partWhat(part: RoundPartName, partner: string): string {
     case "listening":
       return `${partner} reads a short passage aloud, about a minute. Then three questions on what you heard. You can hear it twice more.`;
     case "reading":
-      return "A short passage and three questions. The passage stays on the page. Take as long as you like.";
+      return "A passage of about five hundred words and five questions, as in a placement or CAT verbal section. The passage stays on the page.";
     case "grammar":
-      return "Eight short sentences: pick the word or the sentence that fits. Each one shows its rule after.";
+      return "Ten questions of the kind placement tests ask: spot the error, correct the underlined part, fill the blank, or pick the correct sentence. Each shows its rule after.";
     case "conversation":
       return `A relaxed chat with ${partner} about an everyday topic, about six replies. Nothing about your accent is judged.`;
   }
@@ -62,3 +62,27 @@ export const STATE_OF_PART: Record<string, string> = {
   missed: "not taken up",
   unclear: "can't tell from the words",
 };
+
+/** What a grammar question asks, by its kind. */
+export const GRAMMAR_ASK: Record<string, string> = {
+  error: "Which part has the error? If none does, choose \u201cNo error\u201d.",
+  correction: "Choose the best version of the underlined part. The first option keeps it as it is.",
+  pick: "Choose what fits the blank.",
+  which: "Which sentence is correct?",
+};
+
+/** A sentence with its [bracketed] part marked, as pieces: the marked piece is the one to underline. */
+export function marked(text: string): { text: string; mark: boolean }[] {
+  const out: { text: string; mark: boolean }[] = [];
+  const re = /\[([^\]]*)\]/g;
+  let at = 0;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m.index > at) out.push({ text: text.slice(at, m.index), mark: false });
+    out.push({ text: m[1] ?? "", mark: true });
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ text: text.slice(at), mark: false });
+  return out;
+}
+
+export const LETTERS = ["a", "b", "c", "d", "e", "f"];

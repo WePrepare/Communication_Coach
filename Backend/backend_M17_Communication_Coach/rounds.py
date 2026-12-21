@@ -50,6 +50,8 @@ SPEAKING_SHOWS = ("word_count", "pace_wpm", "time_to_first_word_ms", "pauses_ove
                   "reasons_given", "question_parts", "parts_missed", "unfinished_ending")
 #: Below this, a reading time says more about a click than about reading.
 MIN_READING_MS = 5_000
+#: Faster than this is skimming at best: no reading speed is shown for it.
+MAX_READING_WPM = 900
 
 _ASKS_BACK = re.compile(
     r"\?|\b(?:what about you|how about you|and you|do you|did you|have you|are you|would you|could you|can you|"
@@ -81,6 +83,20 @@ def _least_seen(items, seen: Counter[str], rng: random.Random, key=lambda x: x.i
     return order[:k]
 
 
+def _mixed(items, seen: Counter[str], rng: random.Random, k: int) -> list:
+    """k items, the least seen first within each kind, taken from the kinds in turn, so a round has some of each
+    (spot the error, correct it, fill the blank, which is correct) rather than whatever the shuffle gave."""
+    by_kind: dict[str, list] = {}
+    for item in sorted(items, key=lambda x: (seen[x.id], rng.random())):
+        by_kind.setdefault(item.kind, []).append(item)
+    out: list = []
+    while len(out) < k and any(by_kind.values()):
+        for kind in sorted(by_kind):
+            if by_kind[kind] and len(out) < k:
+                out.append(by_kind[kind].pop(0))
+    return out
+
+
 def open_round(db: Session, candidate_id: str) -> M17Round | None:
     return db.exec(select(M17Round).where(M17Round.candidate_id == candidate_id, M17Round.status == "open")
                    .order_by(col(M17Round.started_at).desc())).first()
@@ -100,7 +116,7 @@ def start(db: Session, candidate_id: str) -> M17Round:
         "speaking": _least_seen(SPEAKING, seen, rng)[0].id,
         "listening": _least_seen(LISTENING, seen, rng)[0].id,
         "reading": _least_seen(READING, seen, rng)[0].id,
-        "grammar": [g.id for g in _least_seen(GRAMMAR, seen, rng, k=GRAMMAR_PER_ROUND)],
+        "grammar": [g.id for g in _mixed(GRAMMAR, seen, rng, GRAMMAR_PER_ROUND)],
         "topic": topic.id,
         "partner": partner.persona,
     }
@@ -175,18 +191,43 @@ def _save(db: Session, rnd: M17Round, part: str, status: str, result: dict, turn
     return row
 
 
-def _choices(questions, answers: list[int | None]) -> tuple[list[dict], int, int]:
+def _order(rnd: M17Round, key: str, n: int, kind: str = "") -> list[int]:
+    """The order a question's options are shown in this round: position -> the bank's index. Shuffled per round, so
+    the right answer is not always in the same place. A spot-the-error question keeps its parts in sentence order,
+    and a correction keeps "as written" first, as the page says."""
+    order = list(range(n))
+    if kind == "error":
+        return order
+    rng = random.Random(f"{rnd.id}:{key}")
+    if kind == "correction":
+        rest = order[1:]
+        rng.shuffle(rest)
+        return [0, *rest]
+    rng.shuffle(order)
+    return order
+
+
+def _orders(rnd: M17Round, part: str, questions) -> list[list[int]]:
+    if part == "grammar":
+        return [_order(rnd, g.id, len(g.options), g.kind) for g in questions]
+    p = _passage(rnd, part)
+    return [_order(rnd, f"{p.id}:{i}", len(q.options)) for i, q in enumerate(questions)]
+
+
+def _choices(questions, answers: list[int | None], orders: list[list[int]]) -> tuple[list[dict], int, int]:
+    """Answers arrive as positions in the order shown; each is checked against the bank's answer."""
     if len(answers) != len(questions):
         raise RoundError(f"Send one answer for each of the {len(questions)} questions (null for none).", 422)
     items, right, answered = [], 0, 0
-    for q, chosen in zip(questions, answers, strict=True):
+    for q, chosen, order in zip(questions, answers, orders, strict=True):
         if chosen is not None and not 0 <= chosen < len(q.options):
             raise RoundError("An answer is not one of its options.", 422)
-        ok = chosen is not None and chosen == q.answer
+        ok = chosen is not None and order[chosen] == q.answer
         right += ok
         answered += chosen is not None
-        items.append({"ask": getattr(q, "ask", None) or getattr(q, "text", ""), "options": list(q.options),
-                      "chosen": chosen, "answer": q.answer, "right": ok,
+        items.append({"ask": getattr(q, "ask", None) or getattr(q, "text", ""),
+                      "options": [q.options[i] for i in order],
+                      "chosen": chosen, "answer": order.index(q.answer), "right": ok,
                       **({"evidence": q.evidence} if hasattr(q, "evidence") else {}),
                       **({"rule": q.rule, "kind": q.kind} if hasattr(q, "rule") else {})})
     return items, right, answered
@@ -195,7 +236,7 @@ def _choices(questions, answers: list[int | None]) -> tuple[list[dict], int, int
 def listening(db: Session, rnd: M17Round, answers: list[int | None], replays: int, heard: bool) -> M17RoundPart:
     _open_part(db, rnd, "listening")
     p = _passage(rnd, "listening")
-    items, right, answered = _choices(p.questions, answers)
+    items, right, answered = _choices(p.questions, answers, _orders(rnd, "listening", p.questions))
     return _save(db, rnd, "listening", "done", {
         "title": p.title, "passage": p.text, "items": items, "right": right, "answered": answered,
         "of": len(items), "replays": max(0, replays), "heard": heard,
@@ -205,19 +246,23 @@ def listening(db: Session, rnd: M17Round, answers: list[int | None], replays: in
 def reading(db: Session, rnd: M17Round, answers: list[int | None], reading_ms: int | None) -> M17RoundPart:
     _open_part(db, rnd, "reading")
     p = _passage(rnd, "reading")
-    items, right, answered = _choices(p.questions, answers)
+    items, right, answered = _choices(p.questions, answers, _orders(rnd, "reading", p.questions))
     words = len(sp.words(p.text))
     timed = reading_ms is not None and reading_ms >= MIN_READING_MS
+    wpm = round(words / (reading_ms / 60_000)) if timed else None
+    note = None
+    if not timed:
+        note = "Reading time not measured."
+    elif wpm > MAX_READING_WPM:
+        wpm, note = None, "Answered faster than the passage can be read, so no reading speed is shown."
     return _save(db, rnd, "reading", "done", {
         "title": p.title, "items": items, "right": right, "answered": answered, "of": len(items),
-        "words": words, "reading_ms": reading_ms if timed else None,
-        "reading_wpm": round(words / (reading_ms / 60_000)) if timed else None,
-        "note": None if timed else "Reading time not measured."})
+        "words": words, "reading_ms": reading_ms if timed else None, "reading_wpm": wpm, "note": note})
 
 
 def grammar(db: Session, rnd: M17Round, answers: list[int | None]) -> M17RoundPart:
     _open_part(db, rnd, "grammar")
-    items, right, answered = _choices(_items(rnd), answers)
+    items, right, answered = _choices(_items(rnd), answers, _orders(rnd, "grammar", _items(rnd)))
     return _save(db, rnd, "grammar", "done", {"items": items, "right": right, "answered": answered,
                                               "of": len(items)})
 
@@ -331,11 +376,14 @@ def _content(rnd: M17Round, part: str) -> dict:
         return {"prompt": _prompt(rnd).text, "limit_s": SPEAKING_LIMIT_S}
     if part in ("listening", "reading"):
         p = _passage(rnd, part)
+        orders = _orders(rnd, part, p.questions)
         return {"title": p.title, "text": p.text,
-                "questions": [{"ask": q.ask, "options": list(q.options)} for q in p.questions]}
+                "questions": [{"ask": q.ask, "options": [q.options[i] for i in o]}
+                              for q, o in zip(p.questions, orders, strict=True)]}
     if part == "grammar":
-        return {"items": [{"id": g.id, "kind": g.kind, "text": g.text, "options": list(g.options)}
-                          for g in _items(rnd)]}
+        items = _items(rnd)
+        return {"items": [{"id": g.id, "kind": g.kind, "text": g.text, "options": [g.options[i] for i in o]}
+                          for g, o in zip(items, _orders(rnd, "grammar", items), strict=True)]}
     return {"topic": _topic(rnd).name, "replies": CONVERSATION_REPLIES}
 
 

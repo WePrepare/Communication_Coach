@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 
 import { RoundCard } from "../components/CoachHome";
 import { PartResult } from "../components/RoundRoom";
-import { PART_ORDER, partWhat, percent, rightOf, summaryText } from "../round";
-import type { RoundPart } from "../types";
+import { StepBody, stepState } from "../components/RoundWalkthrough";
+import { GRAMMAR_ASK, PART_ORDER, marked, partWhat, percent, rightOf, summaryText } from "../round";
+import type { RoundPart, WalkStep } from "../types";
 
 const html = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>);
 
@@ -83,3 +84,60 @@ describe("the round on the coach's home page", () => {
     expect(html(<RoundCard started={3} finished={2} open={3} starting={false} onStart={() => {}} />)).toContain("Continue round 3");
   });
 });
+
+describe("grammar at placement level", () => {
+  it("underlines the bracketed part and keeps every other character", () => {
+    const text = "She prefers [working alone than working] in a group.";
+    const pieces = marked(text);
+    expect(pieces.map((p) => p.text).join("")).toBe(text.replace("[", "").replace("]", ""));
+    expect(pieces.filter((p) => p.mark).map((p) => p.text)).toEqual(["working alone than working"]);
+    expect(marked("No brackets here.")).toEqual([{ text: "No brackets here.", mark: false }]);
+  });
+
+  it("says what each kind of question asks", () => {
+    for (const k of ["error", "correction", "pick", "which"]) expect(GRAMMAR_ASK[k], k).toBeTruthy();
+    expect(GRAMMAR_ASK.error).toContain("No error");
+  });
+});
+
+describe("the walkthrough", () => {
+  const step: WalkStep = {
+    part: "reading", title: "Reading", status: "done", headline: "3 of 5 right",
+    missed: [{
+      title: "Why does the writer call credit 'a cushion'?", lines: ["You chose: \u201cIt is free\u201d", "The answer: \u201cIt protects them\u201d"],
+      quote: "not a convenience but a cushion", why: "A cushion softens a fall.", tip: "Ask what must be true.",
+      drill: { id: "signpost", name: "Signpost it" }, kind: "inference",
+    }],
+    landed: ["What is the passage mainly about?"], facts: ["Read at about 180 words a minute (523 words)."],
+    say: "In reading, 3 of 5 landed.", passage_title: "The kirana store's quiet advantage",
+  };
+
+  it("leads with what didn't land: the choice, the answer, the line, why, and what to do", () => {
+    const html = html_(<StepBody step={step} />);
+    expect(html.indexOf("What didn&#x27;t land")).toBeLessThan(html.indexOf("What landed"));
+    for (const bit of ["3 of 5 right", "You chose:", "The answer:", "not a convenience but a cushion", "A cushion softens a fall.",
+      "Ask what must be true.", "/coach/drill/signpost", "Read at about 180 words"]) expect(html, bit).toContain(bit);
+  });
+
+  it("names what is left to look at, never a mark", () => {
+    expect(stepState(step)).toBe("1 to look at");
+    expect(stepState({ ...step, missed: [] })).toBe("all landed");
+    expect(stepState({ ...step, status: "skipped" })).toBe("skipped");
+    expect(html_(<StepBody step={{ ...step, status: "skipped", missed: [], landed: [], facts: [], headline: "Reading was skipped this round." }} />))
+      .toContain("counts against nothing");
+  });
+
+  it("ends with one thing first and the drills for it", () => {
+    const next: WalkStep = { part: "next", title: "What next", status: "done", headline: "One thing first", missed: [], landed: [], facts: [],
+      say: "", first: { part: "conversation", title: "You didn't ask Ritu anything back", tip: "One question back." },
+      drills: [{ id: "three_sentences", name: "Answer in three sentences" }] };
+    const out = html_(<StepBody step={next} />);
+    expect(out).toContain("You didn&#x27;t ask Ritu anything back");
+    expect(out).toContain("/coach/drill/three_sentences");
+    expect(out.toLowerCase()).not.toMatch(/score|level|rank/);
+  });
+});
+
+function html_(node: React.ReactNode) {
+  return renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>);
+}

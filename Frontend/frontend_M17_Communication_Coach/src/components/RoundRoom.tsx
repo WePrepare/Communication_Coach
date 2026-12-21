@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 import {
   ApiError,
@@ -24,7 +24,7 @@ import {
 
 import { useAnswerPart, useEndTalk, useFinishRound, useRound, useSkipPart, useTalk } from "../api";
 import { show } from "../labels";
-import { PART_NAME, PART_ORDER, partWhat, percent, rightOf } from "../round";
+import { GRAMMAR_ASK, LETTERS, PART_NAME, PART_ORDER, marked, partWhat, percent, rightOf } from "../round";
 import type {
   AttemptBody,
   ChoiceResult,
@@ -84,7 +84,7 @@ function useSay(voice: Voice) {
   return { say, audible, speaking: voice.speakingKey !== null };
 }
 
-function PartnerFace({ round, voice, listening = false, thinking = false, caption }: {
+export function PartnerFace({ round, voice, listening = false, thinking = false, caption }: {
   round: Round; voice: Voice; listening?: boolean; thinking?: boolean; caption?: string | null;
 }) {
   const p = round.partner;
@@ -273,17 +273,31 @@ function ReadingStep({ round, part }: { round: Round; part: PassagePart<"reading
   );
 }
 
+/** A sentence with its [bracketed] part underlined. */
+export function Marked({ text }: { text: string }) {
+  return (
+    <>
+      {marked(text).map((p, i) => (p.mark ? <u key={i} className="decoration-2 underline-offset-4">{p.text}</u> : <span key={i}>{p.text}</span>))}
+    </>
+  );
+}
+
 function GrammarStep({ round, part }: { round: Round; part: GrammarPart }) {
   const answer = useAnswerPart(round.id);
   const [answers, setAnswers] = useState<(number | null)[]>(part.items.map(() => null));
   return (
-    <Card title="Pick what fits">
+    <Card title="Grammar">
       <ol className="divide-y divide-line">
         {part.items.map((g, i) => (
-          <li key={g.id} className="py-3">
-            <p className="font-medium text-ink">{i + 1}. {g.text}</p>
-            <Options name={`${round.id}-${g.id}`} options={g.options} value={answers[i] ?? null}
-              onChange={(v) => setAnswers(answers.map((a, j) => (j === i ? v : a)))} />
+          <li key={g.id} className="py-4">
+            <p className="text-sm text-ink-soft">{i + 1}. {GRAMMAR_ASK[g.kind]}</p>
+            {g.kind !== "which" && <p className="mt-1 text-ink"><Marked text={g.text} /></p>}
+            <Options
+              name={`${round.id}-${g.id}`}
+              options={g.kind === "error" ? g.options.map((o, k) => (k < g.options.length - 1 ? `(${LETTERS[k]}) ${o}` : o)) : g.options}
+              value={answers[i] ?? null}
+              onChange={(v) => setAnswers(answers.map((a, j) => (j === i ? v : a)))}
+            />
           </li>
         ))}
       </ol>
@@ -430,7 +444,7 @@ function ChoiceResultView({ r, passage }: { r: ChoiceResult; passage?: string })
       <ol className="mt-3 divide-y divide-line">
         {r.items.map((it, i) => (
           <li key={`${i}-${it.ask}`} className="py-2.5 text-sm">
-            <p className="font-medium text-ink">{i + 1}. {it.ask}</p>
+            <p className="font-medium text-ink">{i + 1}. <Marked text={it.ask} /></p>
             <p className="mt-0.5 text-ink">
               {it.chosen === null ? "Not answered." : it.right ? `Right: ${it.options[it.answer]}.` : `You chose “${it.options[it.chosen]}”. It was “${it.options[it.answer]}”.`}
             </p>
@@ -511,6 +525,7 @@ export function RoundRoom() {
   const q = useRound(roundId);
   const skip = useSkipPart(roundId);
   const finish = useFinishRound(roundId);
+  const go = useNavigate();
   const round = q.data;
   const voice = useInterviewerVoice(null, { personaId: round?.partner.persona ?? null });
   // The part on screen stays put when it is answered, so its result shows; "Next" moves on.
@@ -547,6 +562,11 @@ export function RoundRoom() {
       />
       <div className="mt-6 space-y-6">
         {!finished && <Stepper round={round} at={at} onPick={(p) => { voice.stop("pause"); setPicked(p); }} />}
+        {finished && (
+          <Link to={`/coach/round/${round.id}/walkthrough`} className="inline-flex h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-hover">
+            Walk through this round
+          </Link>
+        )}
 
         {finished || !mine ? (
           round.parts.map((p) => (
@@ -580,7 +600,7 @@ export function RoundRoom() {
             {part && part.status !== "todo" && nextTodo && (
               <Button onClick={() => setPicked(nextTodo)}>Next: {PART_NAME[nextTodo]}</Button>
             )}
-            <Button variant={allDone ? "primary" : "ghost"} disabled={finish.isPending} onClick={() => { voice.stop("pause"); finish.mutate(); }}>
+            <Button variant={allDone ? "primary" : "ghost"} disabled={finish.isPending} onClick={() => { voice.stop("pause"); finish.mutate(undefined, { onSuccess: () => go(`/coach/round/${roundId}/walkthrough`) }); }}>
               {allDone ? "Finish the round" : "Finish the round now"}
             </Button>
             {!allDone && <span className="text-sm text-ink-soft">Parts not done stay not done; they count against nothing.</span>}
@@ -589,6 +609,7 @@ export function RoundRoom() {
         )}
         {finished && (
           <div className="flex flex-wrap gap-4">
+            <Link to={`/coach/round/${round.id}/walkthrough`} className={link}>Walk through this round</Link>
             <Link to="/coach/rounds" className={link}>All your rounds</Link>
             <Link to="/coach" className={link}>Back to your coach</Link>
           </div>

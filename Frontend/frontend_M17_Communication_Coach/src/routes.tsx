@@ -9,6 +9,7 @@ import { DrillRoom } from "./components/DrillRoom";
 import { HowWeMeasure } from "./components/HowWeMeasure";
 import { Progress } from "./components/Progress";
 import { RoundRoom } from "./components/RoundRoom";
+import { RoundWalkthrough } from "./components/RoundWalkthrough";
 import { Rounds } from "./components/Rounds";
 
 export const m17Routes = (
@@ -21,5 +22,6 @@ export const m17Routes = (
     <Route path="/coach/how-we-measure" element={<HowWeMeasure />} />
     <Route path="/coach/rounds" element={<Rounds />} />
     <Route path="/coach/round/:roundId" element={<RoundRoom />} />
+    <Route path="/coach/round/:roundId/walkthrough" element={<RoundWalkthrough />} />
   </Route>
 );

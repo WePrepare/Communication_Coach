@@ -58,7 +58,12 @@ export function Rounds() {
                         <span className="block text-xs text-ink-soft">{r.topic} with {r.partner}</span>
                       </td>
                       {PART_ORDER.map((p) => <td key={p} className="py-2.5 pr-4 text-ink">{summaryText(p, r.parts[p])}</td>)}
-                      <td className="py-2.5"><Link to={`/coach/round/${r.id}`} className="font-medium text-brand underline-offset-4 hover:underline">Open</Link></td>
+                      <td className="py-2.5">
+                        <Link to={r.status === "finished" ? `/coach/round/${r.id}/walkthrough` : `/coach/round/${r.id}`}
+                          className="font-medium text-brand underline-offset-4 hover:underline">
+                          {r.status === "finished" ? "Walkthrough" : "Continue"}
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

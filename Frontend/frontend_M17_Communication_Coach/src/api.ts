@@ -25,6 +25,7 @@ import type {
   TalkReply,
   Timeline,
   Trend,
+  Walkthrough,
 } from "./types";
 
 const C = "/v1/coach";
@@ -43,6 +44,7 @@ export const m17Keys = {
   card: (cid: string) => ["m17", "card", cid] as const,
   round: (id: string) => ["m17", "round", id] as const,
   rounds: (cid: string) => ["m17", "rounds", cid] as const,
+  walkthrough: (id: string) => ["m17", "walkthrough", id] as const,
 };
 
 export function useProfile(cid: string | null) {
@@ -252,5 +254,15 @@ export function useFinishRound(roundId: string) {
       qc.setQueryData(m17Keys.round(r.id), r);
       qc.invalidateQueries({ queryKey: ["m17", "rounds"] });
     },
+  });
+}
+
+/** After a round: part by part, led by what did not land. */
+export function useWalkthrough(roundId: string | undefined) {
+  return useQuery({
+    queryKey: m17Keys.walkthrough(roundId ?? ""),
+    queryFn: () => api.get<Walkthrough>(`${C}/rounds/${encodeURIComponent(roundId ?? "")}/walkthrough`),
+    enabled: !!roundId,
+    retry: false,
   });
 }

@@ -15,15 +15,25 @@ Runs **on its own** (every other module is optional): API `:8117`, web `:5217`, 
   with a timeline, and each part of the question is checked.
 - **Listening**: someone from the interview cast reads a passage aloud (`@ai/core` voice and face); three questions on
   what was heard; the passage is shown only with the answers.
-- **Reading**: a passage and three questions; the reading time is kept.
-- **Grammar**: eight items, each showing its rule after. None marks an Indian English form wrong.
+- **Reading**: a passage of about 500 words and five questions, as in a placement or CAT verbal section a step
+  simpler (main idea, detail, inference, meaning in context, the writer's attitude); four options each.
+- **Grammar**: ten placement-style questions of four kinds (spot the error, correct the underlined part, fill the
+  blank, which sentence is correct), each showing its rule after. Items where usage is divided, or that would mark
+  an established Indian English usage wrong, are left out.
 - **Conversation**: a relaxed 1-to-1 chat with the same person on an everyday topic, about six replies. The partner is a
   model on the student's own key that only talks; with no model it asks set questions and says so. Counted from the
   student's own lines: share of the talking, reply length, questions asked back, times they asked to hear it again, and
   (unless the fluency switch is on) the wait before a reply and fillers.
 
 Every part is checked in code (`rounds.py`, `round_bank.py`, `partner.py`); each reports its own counts and nothing is
-added up: no round score, level or rank. Rounds are counted per student (`GET /v1/coach/candidates/{id}/rounds`).
+added up: no round score, level or rank. Options are shuffled per round, so the answer is not always in one place.
+Rounds are counted per student (`GET /v1/coach/candidates/{id}/rounds`).
+
+**After a round, a walkthrough** (`walkthrough.py`, `/coach/round/:id/walkthrough`): the partner goes through each part,
+led by what did not land: the question, what was chosen, the answer, the line it came from, why, and how to catch that
+kind of question next time; the speaking answer's parts and the conversation's habits, quoted; speaking and
+conversation set against the student's own previous round; and one thing to work on first, named as a skill, with
+drills. Worked out in code; the partner only reads it out.
 
 Also on every answer: **each part of a multi-part question** is checked by words (`parts.py`); an **opt-in grammar
 check** for typed answers (`grammar.py`, Settings switch; speech is never checked); a group discussion's **floor share

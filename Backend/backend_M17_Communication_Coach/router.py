@@ -25,6 +25,7 @@ routes one origin by the first segment after /v1, and ``coach`` collides with no
     POST /v1/coach/rounds/{round_id}/talk/end              the student ends the conversation
     POST /v1/coach/rounds/{round_id}/parts/{part}/skip     skipped, recorded without judgement
     POST /v1/coach/rounds/{round_id}/finish                finished as it stands
+    GET  /v1/coach/rounds/{round_id}/walkthrough           part by part, led by what did not land
     GET  /v1/coach/candidates/{id}/rounds                  how many rounds, and each part over time
     DELETE /v1/coach/candidate/{id}                        Settings > Your data: everything M17 keeps (rights)
 """
@@ -40,7 +41,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
-from . import coach, db, rights, rounds
+from . import coach, db, rights, rounds, walkthrough
 from .access import enforce_access, turns_named, visible
 from .card import stage_of
 from .drills import CATALOGUE, FLUENCY_DRILLS, RECOVERY_PHRASES
@@ -405,6 +406,13 @@ def round_finish(round_id: str, session: SessionDep,
                  principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
     rnd = _round(session, round_id, principal, act=True)
     return _round_view(session, rounds.finish(session, rnd))
+
+
+@router.get("/rounds/{round_id}/walkthrough")
+def round_walkthrough(round_id: str, session: SessionDep,
+                      principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal)
+    return walkthrough.walkthrough(session, rnd, coach.measures_of, coach.fluency_off(session, rnd.candidate_id))
 
 
 @router.get("/candidates/{candidate_id}/rounds")

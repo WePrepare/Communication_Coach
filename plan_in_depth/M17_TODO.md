@@ -30,6 +30,13 @@ we can keep track of how many such rounds candidate attends". Built on branch `c
 - Counted 2026-12-21 on Windows: backend **389 pass** (1 fails here and on `main` alike: `test_deps...` expects no
   sibling module running, and the local ones were up); ruff clean. Frontend typecheck clean, **33 tests pass**,
   `vite build` OK.
+- Later on 2026-12-21, at the user's word ("we are not testing a grade 5 student ... 2nd yr to 4th yr and beyond"):
+  reading is six CAT-style passages of 470-520 words with five questions each (every answer quotes its line and says
+  why); grammar is 39 placement-style items of four kinds, ten a round, mixed; options are shuffled per round (by hand,
+  most answers had been written second). A walkthrough after each round, led by what did not land. The first short
+  passages and school-level items are kept as `RETIRED_*` so older rounds still show. Counted: backend **397 pass**
+  (the same `test_deps` one fails here and on `main`), frontend **38 tests**, typecheck and build clean; walked in Edge
+  end to end, walkthrough included.
 - **Not done:** a real-browser run of the round (voice, face, microphone) with a real model partner; the shell's
   `src/lib/erase.ts` entry for M17; M14 sending floor share and missed entries (ask below). The partner's choice of
   cast (Meera, Deepak, Ritu, Nisha) is written in `round_bank.PARTNERS`; the content bank (6 listening, 5 reading,
