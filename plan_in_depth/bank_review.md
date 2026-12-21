@@ -2,22 +2,22 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 50 passages (44 drafts)
-- Grammar: 103 items (64 drafts)
+- Reading: 50 passages (2 drafts)
+- Grammar: 103 items (11 drafts)
 - Listening: 6 passages (live)
-- Approved drafts: 0; live pool now 6 reading, 39 grammar
+- Approved drafts: 95; live pool now 48 reading, 92 grammar
 
 ## Reading
 
-### `rc_kirana` · The kirana store's quiet advantage · live · 523 words
+### `rc_kirana` · The kirana store's quiet advantage · live · 531 words
 
-> Every few years, someone predicts the end of the neighbourhood kirana store. First it was the supermarket, then the shopping mall, and now the app that delivers groceries in ten minutes. Yet in most Indian towns the small store on the corner is still open, often run by the same family that ran it twenty years ago. Its survival is less of a mystery than it seems, because the store was never really competing on the things its rivals do best.
+> Every few years, someone predicts the end of the neighbourhood kirana store. First it was the supermarket, then the shopping mall, and now the app that delivers groceries in ten minutes. Yet in many Indian towns the small store on the corner is still open, often run by the same family that ran it twenty years ago. Its survival is less of a mystery than it seems, because the store was never really competing on the things its rivals do best.
 >
-> A supermarket wins on range and on price for large baskets. An app wins on convenience for people who plan ahead and pay by phone. The kirana store wins on something harder to copy: it knows its customers. The owner knows which household buys milk at six every morning, which student is short of money at the end of the month, and which elderly customer cannot carry a heavy bag up the stairs. This knowledge lets the store do things no algorithm is allowed to do. It gives small amounts of credit without paperwork, recorded in a notebook and settled when the salary arrives. It sends a boy with the bag. It keeps a brand of soap in stock because three families ask for it.
+> A supermarket often wins on range and on price for large baskets. An app often wins on convenience for people who plan ahead and pay by phone. The kirana store wins on something harder to copy: it knows its customers. The owner knows which household buys milk at six every morning, which student is short of money at the end of the month, and which elderly customer cannot carry a heavy bag up the stairs. This knowledge lets the store do things a standard checkout may not offer. It gives small amounts of credit without paperwork, recorded in a notebook and settled when the salary arrives. It arranges for the bag to be delivered upstairs. It keeps a brand of soap in stock because three families ask for it.
 >
-> Credit is the part outsiders tend to underestimate. For a family whose income arrives in uneven pieces, a store that lets them pay later is not a convenience but a cushion. Losing that cushion to save a few rupees on a discount would be a poor trade, and most customers know it. The relationship also works in the other direction: the owner extends credit because the customer has been coming for years, and the customer keeps coming partly because of the credit.
+> Credit is the part outsiders tend to underestimate. For a family whose income arrives in uneven pieces, a store that lets them pay later is not a convenience but a cushion. Losing that cushion to save a few rupees on a discount would be a poor trade, for a family relying on that credit. The relationship also works in the other direction: the owner extends credit because the customer has been coming for years, and the customer keeps coming partly because of the credit.
 >
-> There is also the matter of speed in the smallest sense. A customer who needs one onion, a single sachet of shampoo or a candle during a power cut will not open an app, wait for a minimum order and pay a delivery fee. The kirana store sells in the quantities people actually need, at the moment they need them, and it is usually a two-minute walk away. These sales are tiny, but there are many of them, and together they keep the store at the centre of the street's daily life.
+> There is also the matter of speed in the smallest sense. A customer who needs one onion, a single sachet of shampoo or a candle during a power cut may prefer not to open an app, wait for a minimum order and pay a delivery fee. The kirana store sells in the quantities people actually need, at the moment they need them, and it is usually a two-minute walk away. These sales are tiny, but there are many of them, and together they keep the store at the centre of the street's daily life.
 >
 > None of this means the store is safe. Its margins are thin, its rent rises with the neighbourhood, and the owner's children may not want to sit behind the counter for twelve hours a day. Many stores have adapted by doing what their rivals do: taking orders on messaging apps, accepting digital payments and listing themselves on delivery platforms. The ones that struggle are often not those that refused new technology, but those that forgot what made them useful in the first place and tried to compete only on price.
 >
@@ -26,13 +26,13 @@ Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach 
 **Q1** (main_idea) Which of the following best states the main point of the passage?
 
 - (a) Kirana stores are bound to disappear as delivery apps grow.
-- (b) Kirana stores survive mainly by offering what larger rivals cannot, such as knowing their customers and giving informal credit.  **← answer**
+- (b) Customer knowledge and informal credit can help a kirana store compete with larger rivals.  **← answer**
 - (c) Supermarkets offer better prices than kirana stores on every kind of purchase.
 - (d) Small businesses should copy the methods of large competitors as quickly as possible.
 
-Line: “the store was never really competing on the things its rivals do best”
+Line: “The kirana store wins on something harder to copy: it knows its customers.”
 
-Why: The passage keeps returning to what the store does that its rivals cannot, and ends by saying a small business survives by being good at what the large one cannot do. The first option is what the passage argues against, the third goes beyond 'large baskets', and the fourth is the opposite of the last paragraph.
+Why: Knowing particular households lets the owner offer credit and small services. The conclusion explains why copying a larger rival on price alone misses this advantage.
 
 **Q2** (detail) According to the passage, how is the store's credit recorded?
 
@@ -56,7 +56,7 @@ Line: “For a family whose income arrives in uneven pieces, a store that lets t
 
 Why: A cushion softens a fall. The sentence ties credit to income that arrives unevenly, and the next one says giving it up to save a few rupees would be a poor trade.
 
-**Q4** (inference) Which of these stores is the passage most likely to see as at risk?
+**Q4** (application) Which of these stores is the passage most likely to see as at risk?
 
 - (a) One that takes orders on messaging apps.
 - (b) One that accepts digital payments.
@@ -65,7 +65,7 @@ Why: A cushion softens a fall. The sentence ties credit to income that arrives u
 
 Line: “those that forgot what made them useful in the first place and tried to compete only on price”
 
-Why: The fourth paragraph names the stores that struggle: those that forgot what made them useful and competed only on price. Messaging apps and digital payments are listed as ways stores adapted.
+Why: The store that abandons useful services to compete only on price fits the warning. Taking digital orders or payments can coexist with personal service.
 
 **Q5** (vocabulary) In the last sentence, the writer sets 'strengths' against 'only habits'. What does 'only habits' mean here?
 
@@ -76,15 +76,15 @@ Why: The fourth paragraph names the stores that struggle: those that forgot what
 
 Line: “which of its habits are strengths and which are only habits”
 
-Why: Set against 'strengths', 'only habits' are practices kept out of routine rather than for any value they give: the same mistake the fourth paragraph describes.
+Why: The contrast is between routines that still help customers and those kept simply because they are familiar.
 
-### `rc_planning` · Why every plan runs late · live · 486 words
+### `rc_planning` · Why plans can run late · live · 486 words
 
-> Ask a group of students how long their final-year project will take, and most will give an answer that turns out to be too short. Ask them again a month before the deadline, and many will still be optimistic. This is not because students are careless. Experienced engineers, builders and governments make the same mistake, and psychologists have a name for it: the planning fallacy.
+> Ask a group of students how long their final-year project will take, and many may give an answer that turns out to be too short. Ask them again a month before the deadline, and many will still be optimistic. This is not because students are careless. Experienced engineers, builders and governments make the same mistake, and psychologists have a name for it: the planning fallacy.
 >
 > The error has a simple cause. When we estimate a task, we picture ourselves doing it. We imagine the steps in order, each one going roughly as intended, and we add up the time. What we do not picture are the interruptions: the library that is closed, the teammate who falls ill, the bug that takes three days to find. Each of these is unlikely on its own, so none of them makes it into the plan. But across a long project, it is almost certain that some of them will happen. The plan describes the best case and calls it the expected case.
 >
-> Curiously, people are much better at predicting how long other people's projects will take. When we look at someone else's plan, we do not share their detailed picture of how it will go, so we fall back on a plainer question: how long do projects like this usually take? That question, it turns out, gives far better answers. Researchers sometimes call this taking the 'outside view', as opposed to the 'inside view' we take of our own work.
+> Curiously, people can be better at predicting how long other people's projects will take. When we look at someone else's plan, we do not share their detailed picture of how it will go, so we fall back on a plainer question: how long do projects like this usually take? That question, it turns out, gives far better answers. Researchers sometimes call this taking the 'outside view', as opposed to the 'inside view' we take of our own work.
 >
 > The same gap shows up in groups. A team that discusses its plan together often becomes more confident, not less, because each member's optimistic picture supports the others. Doubts are awkward to raise once a deadline has been announced, and the person who points out a likely delay can be seen as negative rather than realistic. For this reason some teams ask one member to argue, on purpose, for everything that could go wrong, so that the delays are discussed before they arrive instead of after.
 >
@@ -99,9 +99,9 @@ Why: Set against 'strengths', 'only habits' are practices kept out of routine ra
 - (c) Why optimism should be kept out of all work.
 - (d) How to break a project into twenty pieces.
 
-Line: “psychologists have a name for it: the planning fallacy”
+Line: “Before trusting your own estimate, find out how long similar tasks have taken in the past, for you or for others, and start from that figure”
 
-Why: The passage explains why our own estimates run short and then says how to fix them. The first option is contradicted ('This is not because students are careless'), the third by the last paragraph, and the fourth is one detail that the passage in fact warns about.
+Why: The imagined sequence leaves out delays, so estimates run short. The remedy starts with the actual duration of comparable tasks.
 
 **Q2** (detail) According to the passage, why do interruptions not make it into a plan?
 
@@ -114,14 +114,14 @@ Line: “Each of these is unlikely on its own, so none of them makes it into the
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why, according to the passage, are people better at estimating other people's projects?
+**Q3** (inference) Why might a colleague unfamiliar with a project sometimes estimate its duration more accurately than its owner?
 
 - (a) They care less about how the project turns out.
 - (b) They lack a detailed picture of how it will go, so they ask how long similar projects usually take.  **← answer**
 - (c) They usually have more experience than the project's owner.
 - (d) They are naturally pessimistic about others.
 
-Line: “we do not share their detailed picture of how it will go, so we fall back on a plainer question”
+Line: “we do not share their detailed picture of how it will go, so we fall back on a plainer question: how long do projects like this usually take?”
 
 Why: Without the inside picture, the outsider asks the plainer question about similar projects, and the passage says that question gives far better answers.
 
@@ -139,7 +139,7 @@ Why: Listing the steps is the 'inside view' the passage warns about, and waiting
 **Q5** (attitude) What is the writer's attitude to optimism in the last paragraph?
 
 - (a) It is harmful and should be removed from planning.
-- (b) It helps people start and keeps them going, but it should not set the timetable.  **← answer**
+- (b) It can help people start ambitious work, but should not set the timetable.  **← answer**
 - (c) It is the main reason projects succeed.
 - (d) Only students suffer from it.
 
@@ -147,28 +147,28 @@ Line: “The aim is not to stop hoping, but to stop letting hope write the timet
 
 Why: The writer defends optimism ('not all bad') and limits it in one sentence: hope may stay, but it should not write the timetable.
 
-### `rc_maps` · What a good map leaves out · live · 486 words
+### `rc_maps` · What a good map leaves out · live · 493 words
 
 > A map of a city's metro shows lines in bright colours meeting at neat angles, with stations spaced evenly along them. Anyone who has walked between two stations knows the map is not 'accurate'. Some stations that look close are far apart; a line drawn straight may curve through half the city. Yet the map is extremely useful, and it is useful because of what it leaves out, not in spite of it.
 >
 > A traveller on the metro needs to answer a few questions: which line am I on, where do I change, and how many stops are left? The distances between stations hardly matter, and neither do the streets above. A map that showed every road and every bend would answer those questions more slowly, because the useful information would be buried in detail. The designer's real skill lies in deciding what to throw away.
 >
-> This idea reaches well beyond maps. A model in science or engineering is a kind of map: it keeps the features that matter for one purpose and drops the rest. An engineer estimating the load on a bridge may treat a moving truck as a single weight at a single point, ignoring its tyres, its driver and its colour. That is not laziness. For the question being asked, those details change nothing, and leaving them out makes the important part easier to see and to calculate.
+> This idea reaches well beyond maps. A model in science or engineering is a kind of map: it keeps the features that matter for one purpose and drops the rest. An engineer estimating the load on a bridge may treat a moving truck as a single weight at a single point, ignoring its tyres, its driver and its colour. That is not laziness. For the question being asked, those details may make little difference, and leaving them out makes the important part easier to see and to calculate.
 >
 > Every field has its own version of the metro map. An economist describes a market with a few curves that ignore the moods of individual buyers. A doctor reads a blood test that compresses a complicated body into a handful of numbers. A software engineer draws boxes and arrows that leave out almost everything the code actually does. None of these is a failure of honesty. Each is a deliberate choice about what to keep, made so that a particular decision can be taken quickly and well.
 >
-> The danger comes when a map is used for a purpose it was not made for. The metro map is excellent for planning a journey by train and poor for deciding whether to walk instead, because it hides the very distances a walker needs. In the same way, a model that works well in ordinary conditions can mislead badly in unusual ones, when a detail that was safely ignored starts to matter. The bridge engineer who treats the truck as a point is right until the truck brakes hard on a wet road.
+> The danger comes when a map is used for a purpose it was not made for. The metro map is excellent for planning a journey by train and poor for deciding whether to walk instead, because it hides the very distances a walker needs. In the same way, a model that works well in ordinary conditions can mislead badly in unusual ones, when a detail that was safely ignored starts to matter. A model of the truck’s weight alone may suit one calculation but miss the horizontal forces when the truck brakes hard on a wet road.
 >
 > So the useful question about any map or model is not 'Is it true?', since none of them is completely true. The useful question is 'What was it made for, and what did its makers decide to leave out?' A student who learns to ask that question will read graphs, reports and forecasts more wisely, and will be less surprised when a simple picture of the world turns out to be simple.
 
 **Q1** (main_idea) Which statement best captures the central idea of the passage?
 
 - (a) Metro maps should be redrawn to show real distances.
-- (b) A map or model is useful because it leaves out what does not matter for its purpose, and misleads when used for another purpose.  **← answer**
+- (b) A map or model simplifies for a purpose and can mislead when put to another use.  **← answer**
 - (c) Engineers are careless when they simplify a problem.
 - (d) Scientific models are always more accurate than maps.
 
-Line: “it is useful because of what it leaves out, not in spite of it”
+Line: “A model in science or engineering is a kind of map: it keeps the features that matter for one purpose and drops the rest.”
 
 Why: The first paragraph says the leaving out is the point, the third extends it to models, and the fourth gives the danger. No option but this one covers all three.
 
@@ -190,20 +190,20 @@ Why: The other three are the traveller's own questions in the second paragraph.
 - (c) To criticise the bridge engineer.
 - (d) To explain how brakes work.
 
-Line: “a detail that was safely ignored starts to matter”
+Line: “A model of the truck’s weight alone may suit one calculation but miss the horizontal forces when the truck brakes hard on a wet road.”
 
-Why: The example closes the paragraph about the danger of using a model outside its conditions: hard braking on a wet road is the unusual case where the ignored detail matters.
+Why: Braking introduces forces that a calculation based only on weight leaves out. The example illustrates the limits of a simplification.
 
-**Q4** (inference) Someone wants to know whether two stations are close enough to walk between. What does the passage suggest?
+**Q4** (inference) Two pairs of stations are each one stop apart on the diagram. What follows about comparing the walking distances?
 
 - (a) The metro map is the best tool for this.
-- (b) The metro map may mislead them, because it hides real distances.  **← answer**
-- (c) They should count the stops between the two stations.
-- (d) They should take the train anyway.
+- (b) Their equal spacing on the diagram does not establish equal walking distances.  **← answer**
+- (c) Counting the stops shows both walks take the same time.
+- (d) Both walks must be shorter than the train journeys.
 
-Line: “poor for deciding whether to walk instead, because it hides the very distances a walker needs”
+Line: “Some stations that look close are far apart”
 
-Why: Counting stops still relies on the map's spacing, which the first paragraph says is not real.
+Why: The diagram preserves the sequence of stops while distorting physical distances. Equal stop counts need not imply equal distances.
 
 **Q5** (attitude) Which of these would the writer most likely agree with?
 
@@ -222,11 +222,11 @@ Why: The last paragraph says no map or model is completely true, so 'worthless' 
 >
 > Boredom is not the same as rest. It is a restless state: the mind is awake, looking for something to do, and finding nothing in front of it. Faced with that, the mind tends to turn inward. It replays a conversation, rehearses a plan, wonders about a problem left unsolved. Many people report that their best ideas arrive at exactly such moments, in the shower, on a long walk, or while waiting for a delayed train, rather than at the desk where they were trying hard to think.
 >
-> There is a plain explanation for this. Focused work narrows attention to the task in hand, which is exactly what we want when solving a known problem. But new ideas often come from connecting things that do not obviously belong together, and that requires attention to wander. A mind that is constantly fed with short pieces of content never gets the chance to wander very far. It moves from one small stimulus to the next, always occupied and rarely reflective.
+> There is a plain explanation for this. Focused work narrows attention to the task in hand, which is exactly what we want when solving a known problem. But new ideas often come from connecting things that do not obviously belong together, and wandering attention may help those connections form. A mind that is constantly fed with short pieces of content may get little chance to wander very far. It moves from one small stimulus to the next, always occupied and rarely reflective.
 >
 > Children are an interesting example. Parents often notice that a child who complains of having nothing to do will, if left alone long enough, invent a game, build something out of boxes or start a long and complicated story. The complaint comes first and the invention later; the boredom seems to be the pressure that produces it. When every pause is filled for them, children may still be happy, but they get fewer chances to discover what they would have made up on their own.
 >
-> This does not mean that phones are the enemy or that every spare minute should be spent staring at a wall. Reading, music and conversation can all be valuable ways to fill time. The difference lies in whether we choose them or reach for them out of habit, simply to avoid a few seconds of discomfort. The second pattern, repeated hundreds of times a day, quietly removes the empty spaces in which reflection used to happen.
+> This does not mean that phones are the enemy or that every spare minute should be spent staring at a wall. Reading, music and conversation can all be valuable ways to fill time. The difference lies in whether we choose them or reach for them out of habit, simply to avoid a few seconds of discomfort. The second pattern, repeated throughout the day, quietly removes the empty spaces in which reflection used to happen.
 >
 > Some people respond by building small pockets of boredom back into their day: a walk without earphones, a commute spent looking out of the window, ten minutes before sleep with no screen. These are not dramatic changes, and nobody should expect a brilliant idea on the first try. The point is to give the mind room to do the slow, unplanned work that it cannot do while it is being entertained. Boredom, in this view, is not wasted time. It is time the mind uses for itself.
 
@@ -237,9 +237,9 @@ Why: The last paragraph says no map or model is completely true, so 'worthless' 
 - (c) Focused work is less useful than daydreaming.
 - (d) Boredom is a kind of rest.
 
-Line: “by escaping every empty moment we lose something we did not know we were using”
+Line: “quietly removes the empty spaces in which reflection used to happen”
 
-Why: The fourth paragraph says phones are not the enemy, the third says focused work is exactly right for a known problem, and the second says boredom is not rest.
+Why: Habitual scrolling can displace the unplanned reflection that helps ideas form. The writer still values focused work and deliberate phone use.
 
 **Q2** (detail) How does the passage describe boredom?
 
@@ -248,22 +248,22 @@ Why: The fourth paragraph says phones are not the enemy, the third says focused 
 - (c) A sign of tiredness
 - (d) A habit formed by phones
 
-Line: “It is a restless state: the mind is awake, looking for something to do”
+Line: “It is a restless state: the mind is awake, looking for something to do, and finding nothing in front of it.”
 
 Why: It is stated at the start of the second paragraph.
 
-**Q3** (inference) Why, according to the passage, do new ideas need attention to wander?
+**Q3** (inference) Why might a walk after studying two unrelated problems suggest a new solution?
 
 - (a) Because focused work is tiring.
-- (b) Because new ideas often come from connecting things that do not obviously belong together.  **← answer**
-- (c) Because the shower is relaxing.
+- (b) Because attention can move between the problems and reveal a connection.  **← answer**
+- (c) Because walking guarantees a period of complete rest.
 - (d) Because short content is harmful.
 
 Line: “new ideas often come from connecting things that do not obviously belong together”
 
-Why: The third paragraph gives the reason: connecting distant things needs attention that is not narrowed to one task.
+Why: If ideas arise from unexpected connections, a break from narrow focus may let insights from one problem help with another.
 
-**Q4** (inference) Which of these would the writer see as the kind of phone use that crowds out reflection?
+**Q4** (application) Which of these would the writer see as the kind of phone use that crowds out reflection?
 
 - (a) Choosing to read a long article on the train.
 - (b) Calling a friend for a real conversation.
@@ -291,13 +291,13 @@ Why: It suggests small steps and warns against expecting quick results: practica
 >
 > Consider what happens to rain on open ground. Much of it soaks into the soil, some is held by plants, and the rest runs off slowly into streams, ponds and low-lying land. Now cover that ground with roads, roofs and paving. Almost none of the water can soak in, so nearly all of it runs off, and it runs off quickly. A street that once handled a heavy shower without trouble now has to carry far more water in far less time.
 >
-> The timing matters as much as the amount. On open ground, the water from a storm reaches the streams over several hours, so the flow rises and falls gently. On a paved city, the same water arrives within minutes, and the peak is far higher. A drain sized for the old, slow peak may cope for years and then fail suddenly once enough new roofs and roads have been added upstream, which is why flooding can seem to appear out of nowhere in a place that was safe a decade earlier.
+> The timing matters as much as the amount. On open ground, the water from a storm may take hours to reach the streams, so the flow rises and falls gently. In a paved area, water can arrive within minutes and the peak can be far higher. A drain sized for the old, slow peak may cope for years and then fail suddenly once enough new roofs and roads have been added upstream, which is why flooding can seem to appear out of nowhere in a place that was safe a decade earlier.
 >
-> Cities once had places to put that water. Lakes, tanks and marshy areas collected the overflow and released it gradually. As land became valuable, many of these were filled in and built over, often legally and with good intentions, to provide housing or roads. Each project made sense on its own. Together, they removed the city's natural storage, and the water that used to rest in a lake now arrives in someone's ground floor.
+> Cities once had places to put that water. Lakes, tanks and marshy areas collected the overflow and released it gradually. As land became valuable, many of these were filled in and built over, often legally and with good intentions, to provide housing or roads. Each project made sense on its own. Together, they removed the city's natural storage, and the water that used to rest in a lake now enters someone's ground-floor flat.
 >
 > Drains are the obvious answer, and in many cities they are too small, too old or blocked with plastic and silt. Cleaning them before the monsoon helps. But drains alone cannot solve the problem, because a drain only moves water somewhere else, and that somewhere is often a river or a low-lying neighbourhood that floods instead. Building ever larger drains can simply pass the trouble downstream.
 >
-> The approaches that work best tend to slow the water down rather than only speeding it away. Restoring old lakes, protecting the remaining wetlands, building parks that can safely hold water for a few hours, and allowing rainwater to soak into the ground through porous paving all reduce the peak flow that overwhelms a city. None of them is as dramatic as a new tunnel, and none can be finished in a single season. That may be one reason they are chosen less often than they deserve to be.
+> The approaches that work best tend to slow the water down rather than only speeding it away. Restoring old lakes, protecting the remaining wetlands, building parks that can safely hold water for a few hours, and allowing rainwater to soak into the ground through porous paving all reduce the peak flow that overwhelms a city. None of them is as dramatic as a new tunnel, and a citywide programme may take several seasons. That may be one reason they are chosen less often than they deserve to be.
 
 **Q1** (main_idea) According to the passage, the main reason some cities flood every year is that:
 
@@ -330,39 +330,39 @@ Why: It is stated in the second paragraph.
 
 Line: “Each project made sense on its own. Together, they removed the city's natural storage”
 
-Why: The next sentence turns on 'Together': the damage is in the sum. The writer also says the projects were often legal and well meant, so they were not dishonest.
+Why: The contrast between 'each' and 'together' shows how decisions that look sensible separately can collectively remove vital storage.
 
-**Q4** (inference) Why can building ever larger drains fail to solve flooding?
+**Q4** (inference) If one district speeds up drainage while the receiving neighbourhood stays unchanged, what risk follows?
 
 - (a) Drains are too expensive to build.
 - (b) A drain moves water somewhere else, which may then flood instead.  **← answer**
 - (c) Larger drains block more easily.
 - (d) Drains stop working during the monsoon.
 
-Line: “a drain only moves water somewhere else”
+Line: “a drain only moves water somewhere else, and that somewhere is often a river or a low-lying neighbourhood that floods instead”
 
-Why: The fourth paragraph says a drain sends water to a river or a low-lying area that then floods: the trouble is passed downstream.
+Why: Moving water out faster may increase the volume reaching a low-lying district at once. The risk can shift downstream.
 
 **Q5** (inference) What does the last sentence suggest about why the slower solutions are chosen less often?
 
 - (a) They do not work.
-- (b) They are less visible, and take longer, than a single big project.  **← answer**
+- (b) They can be less visible and take several seasons to implement.  **← answer**
 - (c) They are not allowed in most cities.
 - (d) People dislike parks.
 
-Line: “None of them is as dramatic as a new tunnel, and none can be finished in a single season.”
+Line: “None of them is as dramatic as a new tunnel, and a citywide programme may take several seasons.”
 
-Why: The sentence before it names the two drawbacks: not dramatic, and not done in a season. Nothing says they fail; the passage says they work best.
+Why: Less dramatic changes that take several seasons may attract less support than a visible project.
 
-### `rc_kitchen` · The open kitchen · live · 472 words
+### `rc_kitchen` · The open kitchen · live · 466 words
 
-> In many new restaurants the kitchen is no longer hidden behind a swinging door. Diners can watch the cooks chop, stir and plate their food through a glass wall or across a counter. It is easy to see this as a fashion, a way to make dinner feel like a show. But owners who have tried it often describe a quieter effect: when the cooks and the diners can see each other, both of them behave a little differently.
+> In many new restaurants the kitchen is no longer hidden behind a swinging door. Diners can watch the cooks chop, stir and plate their food through a glass wall or across a counter. It is easy to see this as a fashion, a way to make dinner feel like a show. But consider a quieter possibility: when the cooks and the diners can see each other, both of them behave a little differently.
 >
 > For the diners, seeing the work changes how they judge the result. A plate that arrives after ten minutes feels slow when its preparation is invisible. When you have watched a cook make the sauce, rest the meat and wipe the edge of the plate, the same ten minutes feel like care. People tend to value effort they can see, and to discount effort they cannot. The food has not changed; the diner's understanding of it has.
 >
-> For the cooks, the change can be larger than expected. In a closed kitchen, the people who eat the food are an idea, a ticket on a rail. In an open one, they are faces. Cooks in such kitchens often report taking more pride in small details, partly because someone might be watching, but also because they can see a customer's reaction to the dish they made. A smile at the next table is a kind of feedback that no ticket provides.
+> For the cooks, the change can be larger than expected. In a closed kitchen, the people who eat the food are an idea, a ticket on a rail. In an open one, they are faces. Cooks in such kitchens may take more pride in small details, partly because someone might be watching, but also because they can see a customer's reaction to the dish they made. A smile at the next table is a kind of feedback that no ticket provides.
 >
-> Something similar happens to mistakes. In a hidden kitchen, a burnt batch can be thrown away and remade without anyone outside knowing. In an open one, the diners may see it happen. Owners say this tends to make kitchens more careful rather than more anxious, because the team plans its work so that fewer things go wrong in the first place. Diners, for their part, are often more forgiving than expected; seeing a cook calmly remake a dish can raise their trust instead of lowering it.
+> Something similar happens to mistakes. In a hidden kitchen, a burnt batch can be thrown away and remade without anyone outside knowing. In an open one, the diners may see it happen. The prospect of being seen may make kitchens more careful rather than more anxious, because the team plans its work so that fewer things go wrong in the first place. Diners, for their part, are often more forgiving than expected; seeing a cook calmly remake a dish can raise their trust instead of lowering it.
 >
 > There are costs. An open kitchen must be kept clean and calm at all times, since every dropped pan and raised voice is now part of the evening. Some cooks find the constant visibility tiring, and a kitchen designed to be seen may be less efficient than one designed only to cook in. Not every restaurant benefits; a busy takeaway counter has little to gain from an audience.
 >
@@ -377,9 +377,9 @@ Why: The sentence before it names the two drawbacks: not dramatic, and not done 
 
 Line: “when the cooks and the diners can see each other, both of them behave a little differently”
 
-Why: The second paragraph is about diners, the third about cooks, the last about other workplaces. The fourth option is ruled out by 'Not every restaurant benefits'.
+Why: The diner sees the effort and the cook sees the reaction. The author extends this two-way effect beyond restaurants while acknowledging costs.
 
-**Q2** (inference) According to the passage, why might a ten-minute wait feel different in an open kitchen?
+**Q2** (inference) Two diners receive identical dishes after the same wait. Only one saw the preparation. Why might that diner judge the service more favourably?
 
 - (a) The food is actually cooked faster.
 - (b) Having watched the work, the diner sees the time as care rather than delay.  **← answer**
@@ -388,13 +388,13 @@ Why: The second paragraph is about diners, the third about cooks, the last about
 
 Line: “the same ten minutes feel like care”
 
-Why: The passage says the food has not changed; only the diner's understanding of it has.
+Why: The visible work changes how the diner interprets the elapsed time even if the dish and the wait are identical.
 
 **Q3** (vocabulary) In a closed kitchen, the diners are 'a ticket on a rail'. What does this suggest?
 
 - (a) Diners pay before they eat.
 - (b) To the cooks, diners are an order to be filled rather than people they can see.  **← answer**
-- (c) Diners come to the restaurant by train.
+- (c) Cooks identify diners by where they sit in the restaurant.
 - (d) The kitchen runs on a computer system.
 
 Line: “the people who eat the food are an idea, a ticket on a rail”
@@ -404,7 +404,7 @@ Why: The next sentence gives the contrast: 'In an open one, they are faces'.
 **Q4** (detail) Which of these does the passage give as a cost of an open kitchen?
 
 - (a) The food becomes more expensive.
-- (b) Every mistake and raised voice becomes part of the diners' evening.  **← answer**
+- (b) A dropped pan or raised voice can disturb diners.  **← answer**
 - (c) Diners eat more slowly.
 - (d) Cooks receive less feedback.
 
@@ -419,21 +419,21 @@ Why: Cooks get more feedback, not less (the smile at the next table); the other 
 - (c) Visibility matters only in restaurants.
 - (d) Workers care less when they are watched.
 
-Line: “The results are mixed, but the underlying point holds”
+Line: “people tend to trust work they can see, and workers tend to care more about people they can see. Making that connection visible is sometimes worth the discomfort it brings.”
 
 Why: 'Mixed' results, 'sometimes worth the discomfort' and the takeaway counter all rule out 'every'; the last paragraph takes the idea beyond restaurants.
 
-### `rd_queues` · Why waiting feels longer than it is · draft · 493 words
+### `rd_queues` · Why waiting feels longer than it is · approved · 495 words
 
 > Anyone who has stood in a long line at a railway counter knows that ten minutes of waiting can feel like half an hour. The clock says one thing and the mind says another. This gap is not a sign of impatience or weakness. It follows from how attention works, and once it is understood, it can be managed, both by the people who wait and by the organisations that make them wait.
 >
-> The first thing that stretches time is having nothing to do. When the mind is occupied, it pays little attention to the passing minutes; when it is empty, it watches them closely. This is why many airports place shops and screens along the route to the baggage belt, and why some offices keep newspapers near the reception desk. The wait is no shorter, but less of it is noticed.
+> The first thing that stretches time is having nothing to do. When the mind is occupied, it pays little attention to the passing minutes; when it is empty, it watches them closely. This is one way that shops and screens can help passengers along the route to the baggage belt, just as newspapers can occupy visitors near an office reception desk. The wait is no shorter, but less of it is noticed.
 >
-> Uncertainty is the second. A wait of unknown length feels longer than a wait of the same length that has been announced. A passenger told that the train is twenty minutes late can plan around those twenty minutes, buy tea or make a call. A passenger told nothing keeps checking the board, and every check renews the sense of being stuck. A simple display showing how many people are ahead in a queue often does more for patience than an extra counter.
+> Uncertainty is the second. A wait of unknown length feels longer than a wait of the same length that has been announced. A passenger told that the train is twenty minutes late can plan around those twenty minutes, buy tea or make a call. A passenger told nothing keeps checking the board, and every check renews the sense of being stuck. A simple display showing how many people are ahead in a queue can make the remaining wait easier to judge.
 >
 > Fairness matters as much as length. People will accept a long wait if everyone is treated alike, and they will resent a short one if someone pushes past them. A single queue that feeds several counters is often preferred to separate lines for each counter, even when it looks longer, because nobody can end up in the slow line by bad luck. What irritates people is not only time lost but the feeling that the loss was unfair.
 >
-> There is also the question of whether the wait has begun. Waiting before a service starts feels longer than waiting during it. A clinic that takes a patient's details and blood pressure soon after arrival, even if the doctor is still busy, changes the experience: the patient now feels that something is happening. The total time may be the same, yet the complaints fall.
+> There is also the question of whether the service has begun. Waiting before a service starts feels longer than waiting during it. A clinic that takes a patient's details and blood pressure soon after arrival, even if the doctor is still busy, changes the experience: the patient now feels that something is happening. The total time may be the same, yet complaints may fall.
 >
 > Even the way a wait ends affects how it is remembered. A queue that moves steadily feels shorter than one that stands still and then lurches forward, though both take the same time in total. People also judge a whole wait partly by its last few minutes, so a smooth finish can soften the memory of a slow start.
 >
@@ -461,10 +461,10 @@ Line: “nobody can end up in the slow line by bad luck”
 
 Why: It is stated in the fourth paragraph, which even adds that the single queue may look longer.
 
-**Q3** (inference) A hospital cannot cut its waiting time. Which change would the passage expect to reduce complaints most?
+**Q3** (inference) Which change would most likely reassure patients even if a hospital cannot shorten the total wait?
 
 - (a) Taking the clock off the waiting-room wall.
-- (b) Starting each patient's check-up with a nurse soon after arrival, and showing how many are ahead.  **← answer**
+- (b) Taking initial details soon after arrival and giving a clear place in the queue.  **← answer**
 - (c) Letting regular patients go ahead of new ones.
 - (d) Asking patients to arrive earlier.
 
@@ -494,21 +494,21 @@ Line: “None of this is a trick to excuse slow service.”
 
 Why: The last paragraph warns against managing only the feeling, and says the small choices matter for waits that cannot be removed.
 
-### `rd_defaults` · The quiet power of the default option · draft · 488 words
+### `rd_defaults` · The quiet power of the default option · approved · 492 words
 
-> When a new phone asks whether to share usage data, most people tap whatever button is already highlighted. When a company enrols its staff in a savings scheme automatically, most stay in it; when joining needs a form, most never join. In each case the choice on offer is the same. What changes is which option happens if a person does nothing, and that turns out to matter a great deal.
+> When a new phone asks whether to share usage data, many people tap whatever button is already highlighted. When a company enrols its staff in a savings scheme automatically, many may stay in it; when joining needs a form, some may never join. In each case the choice on offer is the same. What changes is which option happens if a person does nothing, and that turns out to matter a great deal.
 >
 > There are several reasons defaults are so powerful. Choosing takes effort, and many decisions do not seem worth the effort at the moment they are asked. People also read a default as a quiet recommendation: if the designers set it this way, perhaps this is what most people should do. And switching away from a default can feel like taking responsibility for whatever goes wrong next, while staying with it feels safe, even when it is not.
 >
-> This makes the person who sets a default far more influential than it might appear. A form designer, a software engineer or an official who writes a rule is often making a decision for thousands of people who will never notice that a decision was made. The default for privacy settings, for the size of a portion in a canteen or for whether a newsletter box is ticked shapes behaviour more reliably than most advertising does.
+> This makes the person who sets a default far more influential than it might appear. A form designer, a software engineer or an official who writes a rule is often making a decision for thousands of people who will never notice that a decision was made. The default for privacy settings, for the size of a portion in a canteen or for whether a newsletter box is ticked can shape behaviour even when nobody discusses the setting.
 >
 > That influence can be used well. A canteen that serves a smaller portion of rice by default, while letting anyone ask for more, may reduce waste without forbidding anything. A savings scheme that enrols people automatically, while making it easy to leave, can help those who meant to save but never got round to it. In both cases nothing is taken away; only the starting point moves.
 >
-> Governments have noticed this too. Some countries make organ donation the default and ask those who object to opt out, while others ask willing donors to opt in, and the share of people registered tends to differ sharply between the two approaches. The choice remains with every individual; only the question of who must act first has changed.
+> Imagine two colleges offering a free weekly careers bulletin. At one, students who want it must sign up. At the other, everyone receives it unless they unsubscribe. A student who feels mildly interested might never take either step. Looking only at the mailing lists, a visitor could easily mistake a difference in form design for a difference in enthusiasm.
 >
 > It can also be abused. A subscription that renews silently, a box that adds insurance to a train ticket unless it is unticked, or a privacy setting that shares everything until someone finds the right menu all use the same force against the person rather than for them. The test is simple to state, if not always to apply: would most people, if they stopped to think, choose the default for themselves?
 >
-> For students who will design products, the lesson is that there is no neutral option. Leaving a box ticked or unticked is still a choice, and it will be made for every user who does not stop to look. The honest designer sets the default that serves the user, makes the alternatives easy to find, and accepts that most people will never change what they are given.
+> For students who will design products, the lesson is that there is no neutral option. Leaving a box ticked or unticked is still a choice, and it will be made for every user who does not stop to look. The honest designer sets the default that serves the user, makes the alternatives easy to find, and accepts that many people may never change what they are given.
 
 **Q1** (main_idea) Which statement best sums up the passage?
 
@@ -532,27 +532,27 @@ Line: “if the designers set it this way, perhaps this is what most people shou
 
 Why: The second paragraph gives this as one of the reasons defaults are powerful.
 
-**Q3** (inference) Why does the writer say that 'there is no neutral option'?
+**Q3** (inference) Why might the college with the longer mailing list have no more enthusiastic readers than the other?
 
 - (a) Every default is designed to cheat users.
-- (b) Whichever way a box is set, it decides the outcome for everyone who does not change it.  **← answer**
+- (b) Students who take no action are counted as subscribers at only one college.  **← answer**
 - (c) Users always notice and change defaults.
 - (d) Designers are not allowed to leave boxes empty.
 
 Line: “Leaving a box ticked or unticked is still a choice, and it will be made for every user who does not stop to look.”
 
-Why: An unticked box is a default too: most users keep it, so the designer has chosen for them either way.
+Why: An inactive student stays with the initial setting. Switching that setting can change enrolment even when interest stays constant.
 
 **Q4** (application) Which of these is a default used against the user, as the passage describes it?
 
 - (a) A canteen serving a smaller portion but giving more on request.
-- (b) A booking page that adds paid insurance unless the buyer notices and unticks it.  **← answer**
+- (b) A checkout that silently adds a paid express upgrade unless the buyer unticks it.  **← answer**
 - (c) A savings scheme that is easy to leave.
 - (d) A form that asks the user to choose before continuing.
 
 Line: “a box that adds insurance to a train ticket unless it is unticked”
 
-Why: The fifth paragraph lists this among defaults that work against the person; the canteen and the savings scheme are its examples of defaults used well.
+Why: Like the insurance box, the upgrade makes an inattentive user pay extra. An explicit choice or an easy opt-out from a useful service serves a different purpose.
 
 **Q5** (attitude) What is the writer's attitude to defaults that steer people's choices?
 
@@ -565,17 +565,17 @@ Line: “The honest designer sets the default that serves the user, makes the al
 
 Why: The writer approves of defaults that help (the canteen, the savings scheme) and condemns those that work against the person, so neither 'opposed in every case' nor 'indifferent' fits.
 
-### `rd_ratings` · What a five-star rating hides · draft · 496 words
+### `rd_ratings` · What a five-star rating hides · approved · 499 words
 
 > Before booking a hotel, ordering food or hiring a plumber, many of us now look at a number: the average rating out of five. It seems like the most efficient way to borrow the experience of thousands of strangers. Yet a little thought shows that the single number hides almost as much as it reveals, and that reading ratings well is a skill in its own right.
 >
-> Start with who writes reviews at all. Most customers never leave one. Those who do are often the ones who were delighted or furious, because a merely satisfactory meal does not move anyone to write. An average built from the two extremes can describe a place that hardly anyone actually experienced: a restaurant that is either wonderful or awful may show the same middling figure as one that is reliably ordinary.
+> Start with who writes reviews at all. Many customers never leave one. Those who do are often the ones who were delighted or furious, because a merely satisfactory meal may give a customer little reason to write. An average built from the two extremes can describe a place that hardly anyone actually experienced: a restaurant that is either wonderful or awful may show the same middling figure as one that is reliably ordinary.
 >
 > Even among those who do write, standards differ. One customer gives five stars to anything that arrives on time; another keeps five for a meal they will remember for years. The same experience can therefore earn very different numbers depending on who happens to describe it.
 >
 > Then there is the problem of what the stars are measuring. A three-star review may complain about the food, the delivery partner, the weather or the price of petrol. A hotel marked down because a guest's flight was cancelled has not become a worse hotel. The number adds together judgements about quite different things, some of which the business cannot control.
 >
-> Ratings also drift upwards. On many platforms, anything below four stars is read as a warning, so reasonable customers give five to a service that was simply fine, and sellers learn to ask for five. Over time the scale loses most of its range. The difference between 4.6 and 4.8 may mean more than the difference between three and four once did, and newcomers to a platform rarely know this.
+> Ratings can also drift upwards. On many platforms, anything below four stars is read as a warning, so reasonable customers give five to a service that was simply fine, and sellers learn to ask for five. Over time the scale loses most of its range. The difference between 4.6 and 4.8 may mean more than the difference between three and four once did, and newcomers to a platform rarely know this.
 >
 > Fake reviews add another layer. Some sellers pay for praise, some rivals post unfair complaints, and platforms spend a great deal of effort removing both. A burst of glowing reviews written in the same week, or several that repeat the same unusual phrases, is a reason to slow down rather than a reason to buy.
 >
@@ -597,24 +597,24 @@ Why: The passage lists what the number hides and then says ratings are not usele
 **Q2** (detail) According to the passage, why do average ratings often rest on extreme experiences?
 
 - (a) Platforms delete moderate reviews.
-- (b) Customers who were merely satisfied rarely write reviews.  **← answer**
+- (b) Customers with ordinary experiences may have less reason to write.  **← answer**
 - (c) Most reviews are written by the sellers.
 - (d) Moderate reviews are counted twice.
 
-Line: “a merely satisfactory meal does not move anyone to write”
+Line: “a merely satisfactory meal may give a customer little reason to write”
 
-Why: The second paragraph says the people who write are mostly the delighted and the furious.
+Why: The delighted and the furious have stronger reasons to respond, so moderate experiences may be underrepresented.
 
-**Q3** (inference) What does the writer suggest about the difference between 4.6 and 4.8 stars?
+**Q3** (inference) Why might a newcomer dismiss a difference that an experienced user of a platform takes seriously?
 
 - (a) It is too small to matter.
-- (b) Because ratings have drifted upwards, it may mark a real difference that a newcomer would underestimate.  **← answer**
+- (b) The newcomer may not realise that a narrow gap near the top can signal a meaningful difference.  **← answer**
 - (c) It proves the higher-rated seller is dishonest.
 - (d) It means the same as the gap between three and four stars has always meant.
 
-Line: “The difference between 4.6 and 4.8 may mean more than the difference between three and four once did”
+Line: “Over time the scale loses most of its range. The difference between 4.6 and 4.8 may mean more than the difference between three and four once did”
 
-Why: With most ratings squeezed between four and five, small gaps carry more meaning than they seem to, and the passage adds that newcomers rarely know this.
+Why: When ratings cluster near the top, a small gap may distinguish services that would once have been further apart.
 
 **Q4** (purpose) Why does the writer mention the hotel marked down because a guest's flight was cancelled?
 
@@ -623,22 +623,22 @@ Why: With most ratings squeezed between four and five, small gaps carry more mea
 - (c) To warn readers about airlines.
 - (d) To show that three-star reviews are usually false.
 
-Line: “some of which the business cannot control”
+Line: “A hotel marked down because a guest's flight was cancelled has not become a worse hotel. The number adds together judgements about quite different things, some of which the business cannot control.”
 
 Why: The example supports the paragraph's point that the stars add together judgements about different things, some outside the business's control.
 
-**Q5** (application) Following the writer's advice, what should you do before trusting a 4.5-star rating?
+**Q5** (application) You need a quiet room for an exam trip. How should you assess a hotel's 4.5-star rating using the writer's advice?
 
 - (a) Accept it, since 4.5 is a high average.
-- (b) Check how many people rated, and read recent complaints to see whether they would matter to you.  **← answer**
+- (b) Check the review count and read recent praise and complaints for comments about noise.  **← answer**
 - (c) Read only the five-star reviews.
 - (d) Ignore it and choose at random.
 
-Line: “looking at how many people rated, reading the most recent complaints and the most recent praise”
+Line: “looking at how many people rated, reading the most recent complaints and the most recent praise, and noticing whether the problems mentioned are ones that would matter to you”
 
-Why: This is the fifth paragraph's own advice for reading beyond the average.
+Why: The review count and recent comments help a buyer judge whether the average is representative and the complaints relevant.
 
-### `rd_wider_road` · Why a wider road fills up again · draft · 476 words
+### `rd_wider_road` · Why a wider road fills up again · approved · 476 words
 
 > When a city road is jammed every evening, the obvious answer is to make it wider. Add two lanes, the reasoning goes, and the same traffic will spread out and move faster. Many cities have done exactly this, often at great cost. Yet in a surprising number of cases, within a few years, the wider road is as crowded as the narrow one was. Transport planners have a name for what happens: induced demand.
 >
@@ -661,9 +661,9 @@ Why: This is the fifth paragraph's own advice for reading beyond the average.
 - (c) How planners decide where new housing goes.
 - (d) Why buses are better than cars.
 
-Line: “Transport planners have a name for what happens: induced demand.”
+Line: “widening a busy road in a growing city is unlikely, on its own, to end congestion for long, because it changes the behaviour that kept the congestion from being worse”
 
-Why: The passage explains the mechanism and limits its own claim in the fourth paragraph: a road may need widening for other reasons, so 'stop building roads' goes too far.
+Why: People change routes, travel times or modes when driving becomes easier. Other reasons for widening a road remain valid.
 
 **Q2** (detail) According to the passage, why did some people avoid the road before it was widened?
 
@@ -676,18 +676,18 @@ Line: “These choices are made partly because the road is slow.”
 
 Why: The second paragraph lists the choices and gives the slowness as the reason for them.
 
-**Q3** (inference) Why does the writer say each driver's decision is 'sensible for the person making it'?
+**Q3** (inference) What does the contrast between individual decisions and collective traffic imply?
 
-- (a) To blame drivers for the traffic.
-- (b) To show that the crowding comes from many reasonable choices adding up, not from bad behaviour.  **← answer**
-- (c) To argue that people should not change their travel times.
-- (d) To praise the planners who widened the road.
+- (a) The drivers deliberately create congestion.
+- (b) Reasonable choices can collectively recreate the problem that prompted the widening.  **← answer**
+- (c) The road can stay clear only if all travel times are fixed.
+- (d) The first improvement proves the planners solved congestion permanently.
 
 Line: “Each decision is sensible for the person making it, but together they fill the extra space.”
 
 Why: The sentence sets the individual ('sensible') against the total ('together they fill the extra space').
 
-**Q4** (vocabulary) In the fifth paragraph, what does 'some disappear' refer to?
+**Q4** (vocabulary) In the discussion of narrowing a road, what does 'some disappear' refer to?
 
 - (a) Some cars are taken off the roads by the police.
 - (b) Some trips are no longer made at all once the road is narrowed.  **← answer**
@@ -703,17 +703,17 @@ Why: The subject of the sentence is trips: some move, and some are simply not ma
 - (a) Nothing: more capacity always ends slowness.
 - (b) What is holding demand back now, since use may grow to fill the new capacity.  **← answer**
 - (c) Cutting access so that fewer people use the servers.
-- (d) Moving its staff to another city.
+- (d) Whether the existing traffic will be spread evenly across the new servers.
 
 Line: “it helps to ask what is holding demand back today, and what will happen when that limit is removed”
 
 Why: The last paragraph applies the road lesson to any system whose capacity is added.
 
-### `rd_targets` · When a measure becomes a target · draft · 509 words
+### `rd_targets` · When a measure becomes a target · approved · 510 words
 
-> A hospital wants shorter waiting times in its emergency ward, so it starts publishing how long patients wait before they are first seen. Within months the figure improves. Then someone notices that patients are now being 'seen' quickly by a nurse who records their name and sends them back to the bench. The number has improved; the waiting has not. The pattern is common enough to have a name, often stated as: when a measure becomes a target, it stops being a good measure.
+> Imagine a hospital that wants shorter waiting times in its emergency ward, so it starts publishing how long patients wait before they are first seen. Within months the figure improves. Then someone notices that patients are now being 'seen' quickly by a nurse who records their name and sends them back to the bench. The number has improved; the waiting has not. A figure that once revealed a problem may conceal it when improving the figure becomes the goal.
 >
-> The reason is not that people are dishonest. A number is chosen because it tracks something we care about, such as care, learning or quality. As long as nobody is rewarded for the number itself, it moves with the thing it was meant to reflect. Once careers, bonuses or reputations depend on it, people find the cheapest way to move the number, and the cheapest way is rarely the one that improves the real thing.
+> The reason is not that people are dishonest. A number is chosen because it tracks something we care about, such as care, learning or quality. When a measure is well chosen and nobody is rewarded for the number itself, it tends to move with the thing it was meant to reflect. Once careers, bonuses or reputations depend on it, people find the cheapest way to move the number, and the cheapest way is rarely the one that improves the real thing.
 >
 > Examples are easy to find. A call centre judged on the length of its calls may hang up on difficult customers. A software team judged on the number of bugs it closes may close them without fixing them, or split one bug into five. A school judged only on its pass percentage may quietly discourage weaker students from sitting the exam at all. In each case the measure was reasonable until it was used as the goal.
 >
@@ -732,7 +732,7 @@ Why: The last paragraph applies the road lesson to any system whose capacity is 
 - (c) Hospitals and call centres are usually dishonest.
 - (d) Students should ignore their marks.
 
-Line: “when a measure becomes a target, it stops being a good measure”
+Line: “A figure that once revealed a problem may conceal it when improving the figure becomes the goal.”
 
 Why: Every example shows a number improving while the real thing does not, once the number is rewarded. The passage still uses numbers ('the count can still guide us'), so 'never' goes too far, and it says the cause is not dishonesty.
 
@@ -743,24 +743,24 @@ Why: Every example shows a number improving while the real thing does not, once 
 - (c) How many nurses were on duty.
 - (d) How many patients left without being seen.
 
-Line: “The number has improved; the waiting has not.”
+Line: “patients are now being 'seen' quickly by a nurse who records their name and sends them back to the bench.”
 
 Why: Being 'seen' came to mean having a name taken down, so the figure improved while the real wait did not.
 
 **Q3** (inference) Why does the writer suggest a call centre should also watch 'whether customers have to call back'?
 
 - (a) To find customers who enjoy calling.
-- (b) Because hanging up early to shorten calls would show up as more repeat calls.  **← answer**
+- (b) Unresolved problems from shorter calls might show up as more repeat calls.  **← answer**
 - (c) Because repeat calls are cheaper to answer.
 - (d) To reward staff who make long calls.
 
 Line: “use more than one measure, so that gaming one shows up in another”
 
-Why: The third paragraph says a centre judged on call length may hang up on difficult customers. Those customers would call again, so the second measure catches the gaming of the first.
+Why: Customers whose problems remain unresolved may phone again. That makes callbacks a useful check on the incentive to end calls early.
 
 **Q4** (vocabulary) The writer calls a number 'a report from the field'. What does this mean here?
 
-- (a) A document filed by farm workers.
+- (a) A summary of the targets managers want staff to reach.
 - (b) Information about how things actually are, which stays useful only while nobody is trying to push it.  **← answer**
 - (c) A figure that has to be checked by an inspector.
 - (d) A target set by managers.
@@ -769,24 +769,24 @@ Line: “A number is a report from the field, useful exactly as long as nobody i
 
 Why: The sentence explains its own phrase: the number reports what is happening, and stops doing so once people try to make it say something.
 
-**Q5** (application) A student sets a goal of solving a hundred practice problems a month. According to the passage, when does this goal stop helping?
+**Q5** (application) A student sets a goal of reading a book a week to understand a subject. When does the target undermine the goal?
 
-- (a) When the student reaches seventy problems.
-- (b) When the student starts choosing the easiest problems just to reach the count.  **← answer**
-- (c) When the problems take longer than an hour each.
+- (a) When the student reads two related books in one week.
+- (b) When the student picks only the shortest books to meet the count, regardless of relevance.  **← answer**
+- (c) When a difficult chapter takes a whole afternoon.
 - (d) When the student shares the count with friends.
 
 Line: “It becomes a poor one if we start picking the easiest hundred to reach the count.”
 
-Why: The last paragraph applies the passage's lesson to a personal target: the count is fine until it is chased for its own sake.
+Why: Choosing books only for length is like selecting the easiest practice problems. The count improves while learning may suffer.
 
-### `rd_tacit` · What cannot be written down · draft · 472 words
+### `rd_tacit` · What cannot be written down · approved · 469 words
 
-> Some skills fit neatly into a manual. The steps for changing a car tyre or setting up an email account can be written down, followed by a stranger and checked at the end. Other skills resist this completely. An experienced mechanic can hear what is wrong with an engine before opening the bonnet, and a senior doctor can sense that a patient is more ill than the test results suggest. Ask either of them to explain how, and the answer is usually vague.
+> Some skills fit neatly into a manual. The steps for changing a car tyre or setting up an email account can be written down, followed by a stranger and checked at the end. Other skills resist a complete written account. An experienced mechanic can hear what is wrong with an engine before opening the bonnet, and a senior doctor can sense that a patient is more ill than the test results suggest. Ask either of them to explain how, and the answer is usually vague.
 >
 > This kind of knowledge is sometimes called tacit knowledge: what we know but cannot fully say. It is built from thousands of small experiences, most of them forgotten individually, that together train the eye, ear and hand. The expert is not hiding anything. The knowledge simply lives in pattern recognition rather than in rules, and patterns do not translate easily into sentences.
 >
-> For most of history, this was why trades were learned through apprenticeship. A young carpenter did not read about joints; he worked beside a master for years, watching, copying, being corrected, and slowly developing the same feel for wood. The master's comments were short and specific: 'too tight', 'feel that', 'listen'. They made sense only alongside the work itself.
+> Consider how this works in a traditional apprenticeship. A young carpenter might learn about joints by working beside a master for years, watching, copying, being corrected, and slowly developing the same feel for wood. The master's comments were short and specific: 'too tight', 'feel that', 'listen'. They made sense only alongside the work itself.
 >
 > Modern workplaces still depend on this kind of learning, though they rarely call it apprenticeship. A new engineer learns how a team really reviews code, which shortcuts are tolerated and which are dangerous, and how to tell when a manager's 'fine' means 'not fine', mostly by watching others. Documentation helps, but it captures the rules that someone thought to write down, not the judgement that decides when the rules apply.
 >
@@ -836,7 +836,7 @@ Why: Tacit knowledge cannot be fully said, so the master points at the work in f
 - (c) To show that engineers dislike code reviews.
 - (d) To argue that managers should write more documents.
 
-Line: “mostly by watching others”
+Line: “how to tell when a manager's 'fine' means 'not fine', mostly by watching others”
 
 Why: It is one of three things the fourth paragraph says a new engineer learns by watching, which documentation does not capture.
 
@@ -851,19 +851,19 @@ Line: “Sit with the person who fixes the hardest problems.”
 
 Why: This is the last paragraph's own advice; working alone is what the fifth paragraph says costs newcomers this learning.
 
-### `rd_explaining` · The zip test · draft · 453 words
+### `rd_explaining` · The zip test · approved · 464 words
 
-> Most people are confident that they understand how everyday objects work: a zip, a flush toilet, a bicycle, a ceiling fan. Ask them to rate their understanding and they will rate it fairly high. Then ask them to explain, step by step, exactly how a zip joins two pieces of cloth, and the confidence usually collapses within a minute. Psychologists call this gap the illusion of explanatory depth.
+> Most people are confident that they understand how everyday objects work: a zip, a flush toilet, a bicycle, a ceiling fan. Ask them to rate their understanding and they will rate it fairly high. Then ask them to explain, step by step, exactly how a zip joins two pieces of cloth, and the confidence may fade as soon as they have to describe the path of the teeth through the slider. Psychologists call this gap the illusion of explanatory depth.
 >
 > The illusion arises because familiarity feels like understanding. We have used zips thousands of times, we know what they look like and what they do, and that rich store of experience gives a feeling of knowing. But knowing what something does is very different from knowing how it does it. The feeling is built from the first kind of knowledge and mistaken for the second.
 >
 > The interesting part is how quickly the illusion breaks once we try to explain. Saying the steps out loud forces us to supply the links between them, and the missing links become obvious. People who have just tried to explain a zip usually lower their own rating of their understanding, without anyone telling them they were wrong. The attempt itself does the teaching.
 >
-> The same illusion appears with ideas, not only objects. Many people feel they understand how a tax policy, a vaccine or a stock market works, until asked to explain the mechanism in detail. The illusion seems to prop up people's certainty about their opinions as well. After struggling to explain how a policy would work, people often hold their views on it a little less firmly.
+> The same illusion appears with ideas, not only objects. Many people feel they understand how a library lending policy, a waiting list or a timetable works, until asked to explain the mechanism in detail. The illusion seems to prop up people's certainty about their opinions as well. After struggling to explain how a policy would work, people often hold their views on it a little less firmly.
 >
 > For students, this has a direct practical use. Reading a chapter again feels productive because the material becomes familiar, and familiarity feels like understanding. A much stronger check is to close the book and explain the idea aloud, or on paper, as if to a friend who knows nothing about it. Wherever the explanation stalls, there is a gap that rereading would have hidden.
 >
-> Interviews exploit this without saying so. An interviewer who asks 'how does a hash map handle collisions?' or 'what happens when you type a web address into a browser?' is not looking for a definition. They are checking whether the candidate's understanding has depth or only familiarity. The candidates who do well are rarely the ones who read most; they are the ones who have tried to explain.
+> Interviews exploit this without saying so. An interviewer who asks 'how does a hash map handle collisions?' or 'what happens when you type a web address into a browser?' is not looking for a definition. They are checking whether the candidate's understanding has depth or only familiarity. Practising an explanation can help candidates notice missing links before they face that kind of question in an interview.
 >
 > The habit is uncomfortable at first, because it reveals how much we did not know. But that discomfort is far better felt at a desk than in an interview room. And there is a pleasant side to it: the gaps found this way are usually small and quick to fill, once we know exactly where they are.
 
@@ -874,7 +874,7 @@ Why: This is the last paragraph's own advice; working alone is what the fifth pa
 - (c) Interviewers ask unfair questions to confuse candidates.
 - (d) Reading a chapter several times is the best way to prepare.
 
-Line: “The illusion arises because familiarity feels like understanding.”
+Line: “Saying the steps out loud forces us to supply the links between them, and the missing links become obvious.”
 
 Why: The zip is only the opening example; the passage is about mistaking familiarity for understanding, and using explanation to expose it. The fifth paragraph argues against rereading as a check.
 
@@ -885,7 +885,7 @@ Why: The zip is only the opening example; the passage is about mistaking familia
 - (c) They refuse to continue.
 - (d) They become more confident.
 
-Line: “People who have just tried to explain a zip usually lower their own rating of their understanding”
+Line: “People who have just tried to explain a zip usually lower their own rating of their understanding, without anyone telling them they were wrong.”
 
 Why: It is stated in the third paragraph: 'the attempt itself does the teaching'.
 
@@ -918,21 +918,21 @@ Why: 'This' is the illusion of explanatory depth, and 'exploit' here means make 
 - (c) As a sign that the student is not suited to the subject.
 - (d) As something only interviewers should make candidates feel.
 
-Line: “that discomfort is far better felt at a desk than in an interview room”
+Line: “that discomfort is far better felt at a desk than in an interview room. And there is a pleasant side to it: the gaps found this way are usually small and quick to fill, once we know exactly where they are.”
 
 Why: The last paragraph admits the discomfort and then gives two reasons to accept it: better at a desk than in an interview, and the gaps are small once found.
 
-### `rd_small_teams` · Why small teams move faster · draft · 459 words
+### `rd_small_teams` · Why small teams move faster · approved · 469 words
 
-> When a project falls behind, adding more people seems the natural fix. More hands should mean more work done. Yet anyone who has worked on a group assignment knows that a team of eight rarely finishes twice as fast as a team of four. Sometimes it finishes later. The reason lies less in effort than in arithmetic: the number of conversations a team needs grows much faster than the team itself.
+> When a project falls behind, adding more people seems the natural fix. More hands should mean more work done. Yet anyone who has worked on a group assignment knows that a team of eight rarely finishes twice as fast as a team of four. Sometimes it finishes later. The reason lies less in effort than in arithmetic: the number of possible pairs grows much faster than the team itself.
 >
-> Consider the links between people. Two people have one link to maintain. Four people have six possible pairs. Eight people have twenty-eight. Each link is a channel through which information must flow, misunderstandings must be cleared and decisions must be agreed. As the team grows, more and more of each person's day goes into keeping these channels working, and less into the work itself.
+> Consider the links between people. Two people have one link to maintain. Four people have six possible pairs. Eight people have twenty-eight. Each link is a potential channel for information, decisions and misunderstandings. The cost is especially high if each person must coordinate directly with every other member. As the team grows, more and more of each person's day goes into keeping these channels working, and less into the work itself.
 >
-> Adding people to a late project has a further cost. Newcomers must be taught how the project works, and the people who teach them are usually the ones who know it best, which means the most productive members slow down just when speed is needed. A well-known rule from software engineering puts it bluntly: adding people to a late software project makes it later.
+> Adding people to a late project has a further cost. Newcomers must be taught how the project works, and the people who teach them are usually the ones who know it best, which means the most productive members slow down just when speed is needed. On a software project close to its deadline, there may be too little time left to recover the hours spent on training.
 >
 > Small teams avoid much of this. With four or five people, everyone can know what everyone else is doing without a meeting. Decisions can be made in a short conversation. Responsibility is clear, because there are few places for a task to fall between. Many companies deliberately keep teams small and split large projects into pieces that small teams can own from start to finish.
 >
-> This does not mean that big projects can be done by a handful of people. Building a metro line or a national payments system needs thousands. The point is how those thousands are organised. Large projects that go well tend to be divided into parts with clear boundaries, so that most communication happens inside small groups and only a few well-defined messages pass between them.
+> This does not mean that big projects can be done by a handful of people. Building a metro line or a national payments system can require a large workforce. The point is how those people are organised. Large projects that go well tend to be divided into parts with clear boundaries, so that most communication happens inside small groups and only a few well-defined messages pass between them.
 >
 > The same thinking applies to student projects. A group of six often works best as two groups of three, each owning a clear part with an agreed way of handing work over. One person should be responsible for how the parts fit together. The group meeting, instead of being a long discussion of everything, becomes a short check that the pieces still match.
 >
@@ -945,9 +945,9 @@ Why: The last paragraph admits the discomfort and then gives two reasons to acce
 - (c) Why group assignments should be stopped.
 - (d) How metro lines are built.
 
-Line: “the number of conversations a team needs grows much faster than the team itself”
+Line: “the decision to add people should count the cost of the new conversations as well as the benefit of the new hands”
 
-Why: The passage explains the cost of more people and then how to organise large work around small teams. The fifth paragraph says big projects do need thousands, so 'always fail' is wrong.
+Why: More people bring skills but also extra coordination. Small groups with clear boundaries help manage this cost.
 
 **Q2** (detail) How many possible pairs does the passage say a team of eight has?
 
@@ -960,12 +960,12 @@ Line: “Eight people have twenty-eight.”
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why does adding newcomers to a late project slow down its best members?
+**Q3** (inference) Which cost might a manager overlook when counting the productive hours available after a group of new recruits arrives?
 
-- (a) The best members dislike new people.
-- (b) The people who know the project best have to spend time teaching the newcomers.  **← answer**
-- (c) Newcomers take over the best members' tasks.
-- (d) The best members leave the project.
+- (a) The cost of replacing workers who resign because the group has grown.
+- (b) The time experienced workers will spend training the recruits.  **← answer**
+- (c) The time recruits will spend rewriting all previous work.
+- (d) The loss of access to the original project files.
 
 Line: “the people who teach them are usually the ones who know it best”
 
@@ -978,7 +978,7 @@ Why: Teaching takes the most productive members away from the work just when spe
 - (c) To criticise government projects.
 - (d) To give examples of projects that failed.
 
-Line: “The point is how those thousands are organised.”
+Line: “Building a metro line or a national payments system can require a large workforce. The point is how those people are organised.”
 
 Why: The paragraph opens by limiting the argument ('This does not mean ...') and uses the examples to move the question from how many people to how they are organised.
 
@@ -989,13 +989,13 @@ Why: The paragraph opens by limiting the argument ('This does not mean ...') and
 - (c) Hold a long meeting every day to discuss everything.
 - (d) Let each student work on the whole project alone.
 
-Line: “A group of six often works best as two groups of three”
+Line: “A group of six often works best as two groups of three, each owning a clear part with an agreed way of handing work over. One person should be responsible for how the parts fit together.”
 
 Why: This is the sixth paragraph's own advice; adding people is what the passage warns against.
 
-### `rd_owning` · Why we overvalue what we own · draft · 454 words
+### `rd_owning` · Why we overvalue what we own · approved · 460 words
 
-> Imagine you are given a coffee mug at a college event. An hour later, someone offers to buy it. Most people ask for noticeably more money to give up the mug than they would have paid to buy the same mug in a shop. Nothing about the mug has changed in that hour. What has changed is that it is now yours. Economists call this the endowment effect: we tend to value things more simply because we own them.
+> Imagine you are given a coffee mug at a college event. An hour later, someone offers to buy it. You might ask for noticeably more money to give up the mug than you would have paid to buy the same mug in a shop. Nothing about the mug has changed in that hour. What has changed is that it is now yours. Economists call this the endowment effect: we tend to value things more simply because we own them.
 >
 > Part of the explanation is that losses feel heavier than gains of the same size. Giving up the mug registers as a loss, while buying it would have been a gain, and the mind does not treat the two equally. Selling feels like losing something; buying feels like an optional extra. The same object therefore carries two prices in our heads, depending on which side of the trade we are on.
 >
@@ -1003,7 +1003,7 @@ Why: This is the sixth paragraph's own advice; adding people is what the passage
 >
 > The effect shows up in places that matter more than mugs. People hold on to shares that have fallen, partly because selling would make a loss feel final. Homeowners often ask more for a flat than similar flats are fetching, and then wait months for a buyer who never comes. Companies keep projects alive long after they stop making sense, because shutting them down feels like giving something away.
 >
-> Sellers know this well, and many sales techniques work by giving customers a sense of ownership before any money changes hands. Free trials, generous return policies and invitations to 'try it at home' all let people start to feel that a product is theirs. Handing it back then feels like a loss, and many people keep paying rather than face it.
+> Sellers know this well, and many sales techniques work by giving customers a sense of ownership before they have made a final decision about keeping the product. Free trials, generous return policies and invitations to 'try it at home' all let people start to feel that a product is theirs. Handing it back then feels like a loss, and many people keep paying rather than face it.
 >
 > Knowing about the effect does not make it disappear, but it does suggest some useful questions. Before refusing to sell something, ask: if I did not own this, would I buy it at this price? Before keeping a subscription after its free month, ask whether you would sign up for it today. The questions are simple because they take ownership out of the picture.
 >
@@ -1027,7 +1027,7 @@ Why: The mug is only the opening example, sales techniques are one consequence a
 - (c) The buyer is offering too little.
 - (d) The mug was free.
 
-Line: “losses feel heavier than gains of the same size”
+Line: “losses feel heavier than gains of the same size. Giving up the mug registers as a loss, while buying it would have been a gain”
 
 Why: It is stated in the second paragraph.
 
@@ -1035,8 +1035,8 @@ Why: It is stated in the second paragraph.
 
 - (a) Flats are hard to sell in every city.
 - (b) She values the flat more because it is hers, and asks more than buyers pay for similar flats.  **← answer**
-- (c) Buyers do not like flats.
-- (d) She is not allowed to lower the price.
+- (c) She expects every delay to raise the market price.
+- (d) She bases her asking price entirely on recent sales.
 
 Line: “Homeowners often ask more for a flat than similar flats are fetching”
 
@@ -1051,9 +1051,9 @@ Why: The fourth paragraph gives this as an example of the endowment effect: the 
 
 Line: “Handing it back then feels like a loss”
 
-Why: They are the fifth paragraph's examples of techniques that let people feel a product is theirs before they pay.
+Why: Both approaches let a customer start treating the item as their own while they can still give it back. Giving it up may then feel costly.
 
-**Q5** (application) Which question does the writer suggest asking before keeping a subscription after its free month?
+**Q5** (detail) Which question does the writer suggest asking before keeping a subscription after its free month?
 
 - (a) How much did I enjoy the free month?
 - (b) Would I sign up for it today if I did not already have it?  **← answer**
@@ -1064,19 +1064,19 @@ Line: “ask whether you would sign up for it today”
 
 Why: The sixth paragraph's questions all take ownership out of the picture, and this is the one for subscriptions.
 
-### `rd_peak_end` · How we remember an experience · draft · 462 words
+### `rd_peak_end` · How we remember an experience · approved · 471 words
 
 > If you ask someone how a long train journey went, their answer will rarely be an average of every minute. They will tell you about the stretch where the fan stopped working, or the moment the sun rose over the fields, and about how the journey ended. Our memory of an experience is not a recording. It is a summary, and the summary leans heavily on a few moments. Two people on the same train can carry home quite different journeys.
 >
-> Researchers who study this have noticed that two moments carry special weight: the most intense point of the experience, good or bad, and the end. A holiday with one wonderful evening and a smooth journey home tends to be remembered fondly, even if several days in the middle were dull. A pleasant meal that ends with a long wait for the bill is remembered as worse than it was.
+> Researchers who study this have noticed that two moments carry special weight: the most intense point of the experience, good or bad, and the end. A holiday with one wonderful evening and a smooth journey home tends to be remembered fondly, even if several days in the middle were dull. A pleasant meal that ends with a long wait for the bill may be remembered as worse than it was.
 >
 > Duration, surprisingly, matters much less than we would expect. A long experience is not remembered as proportionally better or worse than a short one of the same quality. When people compare two unpleasant experiences, they sometimes prefer the longer one if it ended more gently, because the ending shapes the memory so strongly.
 >
-> This has practical uses. A teacher who ends a difficult class with a short, solvable problem sends students away with a better memory of the subject. A shop that resolves a complaint generously at the end can leave a customer more loyal than one who never had a problem. A presentation that finishes with a clear, confident summary is remembered better than one that trails off into questions about the projector.
+> This has practical uses. A teacher who ends a difficult class with a short, solvable problem sends students away with a better memory of the subject. A shop that resolves a complaint generously at the end can leave a customer more loyal than a customer who never had a problem. A presentation that finishes with a clear, confident summary is remembered better than one that trails off into questions about the projector.
 >
 > Interviews follow the same pattern. Candidates often worry most about their weakest answer, but an interviewer's overall impression is shaped strongly by the high point of the conversation and by how it closed. A thoughtful question asked at the end, or a crisp summary of why the candidate fits the role, can shift how the whole interview is remembered.
 >
-> There is a caution here. Designing only for the peak and the end can become a way of hiding a poor experience in the middle. A hospital that serves a good meal on the day of discharge has not improved its care. The useful lesson is not to neglect the rest, but to stop ignoring the ending, which is so often an afterthought. The middle still matters to the people living through it.
+> There is a caution here. Designing only for the peak and the end can become a way of hiding a poor experience in the middle. A hospital that serves a good meal on the day of discharge has not thereby repaired any lapses in care earlier in the stay. The useful lesson is not to neglect the rest, but to stop ignoring the ending, which is so often an afterthought. The middle still matters to the people living through it.
 >
 > For our own lives, the idea offers some comfort. A bad day can still be closed well, with a walk, a conversation or a small task finished, and that close will colour how the day is remembered. We cannot edit what happened, but we have more say than we think over the part that memory keeps.
 
@@ -1089,7 +1089,7 @@ Why: The sixth paragraph's questions all take ownership out of the picture, and 
 
 Line: “two moments carry special weight: the most intense point of the experience, good or bad, and the end”
 
-Why: The passage states the idea and then applies it to teaching, shops, presentations, interviews and our own days. The third paragraph says duration matters less, which rules out the first option.
+Why: The high or low point and the ending receive special weight in memory. Duration alone does not determine the judgement.
 
 **Q2** (detail) According to the passage, how much does the length of an experience affect how it is remembered?
 
@@ -1105,7 +1105,7 @@ Why: It is stated at the start of the third paragraph.
 **Q3** (inference) Why might a customer whose complaint was resolved generously become more loyal than one who never had a problem?
 
 - (a) Customers enjoy complaining.
-- (b) The generous resolution becomes a strong high point and a good ending to the experience.  **← answer**
+- (b) The generous resolution can stand out as both a high point and a good ending.  **← answer**
 - (c) Loyal customers are given discounts.
 - (d) The shop apologised many times.
 
@@ -1124,7 +1124,7 @@ Line: “Designing only for the peak and the end can become a way of hiding a po
 
 Why: The example follows the caution directly: the meal improves the memory, not the care.
 
-**Q5** (application) Based on the passage, what should a candidate do near the end of an interview?
+**Q5** (application) A candidate has given a strong example but stumbled on a later question. Which closing move best applies the passage's advice?
 
 - (a) Apologise for the weakest answer.
 - (b) Ask a thoughtful question or give a crisp summary of why they fit the role.  **← answer**
@@ -1135,17 +1135,17 @@ Line: “A thoughtful question asked at the end, or a crisp summary of why the c
 
 Why: The fifth paragraph says how an interview closes shapes how it is remembered.
 
-### `rd_free_apps` · What a free app costs · draft · 462 words
+### `rd_free_apps` · What a free app costs · approved · 467 words
 
-> Many of the most useful apps on a phone cost nothing to download. Maps, email, social media, games, even some study tools are free at the point of use. Yet the companies behind them employ thousands of engineers and run enormous data centres. Someone is paying for all of it. Understanding who pays, and with what, is one of the more useful things a careful user can learn.
+> Many of the most useful apps on a phone cost nothing to download. Maps, email, social media, games, even some study tools are free at the point of use. Yet even a small service can need people to maintain it and computers to keep it running. Someone is paying for all of it. Understanding who pays, and with what, is one of the more useful things a careful user can learn.
 >
-> The most common answer is advertising. An app that is free to use earns money by showing advertisements, and advertisers pay more when the advertisements reach the right people. That is why many free services collect information about what their users search for, watch, buy and where they go. The more precisely a service can describe its users, the more an advertiser will pay to reach them.
+> One common answer is advertising. An ad-funded app earns money by showing advertisements, and advertisers pay more when the advertisements reach the right people. That is why many free services collect information about what their users search for, watch, buy and where they go. The more precisely a service can describe its users, the more an advertiser will pay to reach them.
 >
-> This is sometimes summed up in a blunt phrase: if you are not paying for the product, you are the product. The phrase exaggerates, since users get real value in return, but it points at something true. In an advertising-funded service, the customer who pays is the advertiser. The user's attention and information are what is being sold, and the service is designed with that in mind.
+> One blunt way of putting it is to say that the service offers its audience for sale. The phrase exaggerates, since users get real value in return, but it points at something true. In an advertising-funded service, the customer who pays is the advertiser. What the advertiser buys is a chance to reach particular users, selected using information about them, and the service is designed with that in mind.
 >
 > That design has consequences. A service paid for by attention has a reason to keep users on it as long as possible, with endless feeds, notifications and videos that start playing on their own. Features that would help a user leave sooner, such as a feed that simply ends, are rarely added, because they work against the way the service earns money.
 >
-> Not every free app works this way. Some are paid for by a smaller number of users who buy a premium version, with the free version acting as a sample. Some are run by volunteers or funded by grants. Some are offered by a company to make its other products more attractive. Each model creates its own pressures, and none is purely generous. Knowing which model an app uses helps explain many of its design choices.
+> Not every free app works this way. Some are paid for by a smaller number of users who buy a premium version, with the free version acting as a sample. Some are run by volunteers or funded by grants. Some are offered by a company to make its other products more attractive. Each model creates its own pressures, even when the people behind it have generous intentions. Knowing which model an app uses helps explain many of its design choices.
 >
 > None of this means free apps should be avoided. They have made maps, communication and information available to people who could never have paid for them, which is a remarkable thing. The point is to use them with open eyes: to check what an app asks permission to see, to notice when a design is pulling at attention, and to decide deliberately how much time a service deserves.
 >
@@ -1158,7 +1158,7 @@ Why: The fifth paragraph says how an interview closes shapes how it is remembere
 - (c) Advertising is the only way apps can earn money.
 - (d) Students should build only paid apps.
 
-Line: “Someone is paying for all of it.”
+Line: “What the advertiser buys is a chance to reach particular users, selected using information about them, and the service is designed with that in mind.”
 
 Why: The passage explains who pays and how that shapes design. The fifth paragraph lists other models, and the sixth says free apps should not be avoided.
 
@@ -1173,18 +1173,18 @@ Line: “The more precisely a service can describe its users, the more an advert
 
 Why: It is stated at the end of the second paragraph.
 
-**Q3** (inference) Why are features like 'a feed that simply ends' rarely added to attention-funded services?
+**Q3** (inference) Why might an advertising-funded app resist a proposal to display a clear stopping point after ten posts?
 
 - (a) They are hard to build.
 - (b) They would help users leave sooner, which works against how the service earns money.  **← answer**
 - (c) Users do not want them.
 - (d) Advertisers ask for longer videos.
 
-Line: “they work against the way the service earns money”
+Line: “A service paid for by attention has a reason to keep users on it as long as possible”
 
 Why: A service paid for by attention earns more the longer users stay, so a feature that helps them leave costs it money.
 
-**Q4** (attitude) How does the writer treat the phrase 'if you are not paying for the product, you are the product'?
+**Q4** (attitude) How does the writer treat the suggestion that a service 'offers its audience for sale'?
 
 - (a) As completely accurate.
 - (b) As an exaggeration that still points at something true.  **← answer**
@@ -1202,11 +1202,11 @@ Why: The writer qualifies the phrase in the same sentence, then explains the par
 - (c) Pay for the premium version at once.
 - (d) Use it only at night.
 
-Line: “to check what an app asks permission to see”
+Line: “to check what an app asks permission to see, to notice when a design is pulling at attention, and to decide deliberately how much time a service deserves”
 
 Why: This is the sixth paragraph's advice for using free apps 'with open eyes'; the same paragraph rules out avoiding them.
 
-### `rd_teaching` · Learning by teaching · draft · 461 words
+### `rd_teaching` · Learning by teaching · approved · 461 words
 
 > Students who have helped a friend before an exam often notice something odd: they understood the topic better after explaining it than before. Teaching seems to teach the teacher. This is more than a pleasant feeling. Explaining an idea to someone else forces a kind of thinking that reading and listening rarely demand, and it leaves the explainer with a firmer grasp of the material.
 >
@@ -1244,14 +1244,14 @@ Line: “They look for the structure of the idea, the main points and how they c
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why might a student learn more from a classmate than from a teacher?
+**Q3** (inference) A lecturer and a peer tutor both know the material. Why might the tutor anticipate a beginner's difficulty sooner?
 
 - (a) Classmates know more than teachers.
 - (b) A classmate who learned the idea recently remembers what was confusing and explains steps a teacher might skip.  **← answer**
 - (c) Teachers do not like questions.
 - (d) Classmates speak more slowly.
 
-Line: “Someone who learned the idea recently remembers what was confusing about it”
+Line: “Someone who learned the idea recently remembers what was confusing about it, and is more likely to explain the step a teacher would take for granted.”
 
 Why: The fourth paragraph says the recent learner remembers the confusion and is more likely to explain the step a teacher takes for granted.
 
@@ -1348,7 +1348,7 @@ Line: “The lesson is not that every small effort grows exponentially, but that
 
 Why: The sixth paragraph sets out the limits, with cramming as an effort that does not compound.
 
-### `rd_crowds` · Why we follow the crowd · draft · 474 words
+### `rd_crowds` · Why we follow the crowd · approved · 474 words
 
 > Walking down an unfamiliar street at dinner time, most people will choose the restaurant with a queue outside over the empty one next door. The food in the empty restaurant might be better. But the queue carries information: other people, who may know more, have chosen it. Psychologists call this social proof, the tendency to treat what others are doing as a guide to what we should do, especially when we are unsure.
 >
@@ -1356,9 +1356,9 @@ Why: The sixth paragraph sets out the limits, with cramming as an effort that do
 >
 > The shortcut works best when the crowd's choices are independent: when each person decided for their own reasons and the queue simply adds them up. It works badly when everyone is copying everyone else. Then a crowd can form around very little, perhaps a few people who happened to arrive first, and grow because it is a crowd. The queue outside the restaurant may say less about the food than about the queue.
 >
-> This explains some odd events. Products that sell well early can keep selling well because they sold well early, while equally good products are never discovered. Rumours spread fastest when people see others sharing them, whether or not they are true. In emergencies, a group of bystanders sometimes does nothing, each person reading the others' calm as a sign that nothing is wrong.
+> This explains some odd events. Products that sell well early can keep selling well because they sold well early, while equally good products are never discovered. Rumours can spread quickly when people see others sharing them, whether or not they are true. In emergencies, a group of bystanders sometimes does nothing, each person reading the others' calm as a sign that nothing is wrong.
 >
-> Businesses use social proof constantly. 'Bestseller', 'most popular choice', 'four thousand students enrolled' and counts of how many people are viewing a hotel right now are all designed to make the crowd visible. Some of these numbers are honest and useful. Others are invented, or chosen carefully to give an impression that the full figures would not support.
+> Businesses use social proof constantly. 'Bestseller', 'most popular choice', 'places filling fast' and counts of how many people are viewing a hotel right now are all designed to make the crowd visible. Some of these numbers are honest and useful. Others are invented, or chosen carefully to give an impression that the full figures would not support.
 >
 > None of this means we should ignore other people; that would throw away a great deal of useful information. It means asking two quick questions before following a crowd. Do these people know something I don't, or are they also just following? And does their situation match mine? A course that suits most students may not suit one with a different goal, however many have joined it.
 >
@@ -1393,7 +1393,7 @@ Why: It is stated at the end of the fourth paragraph.
 - (c) People in queues dislike the food.
 - (d) The empty restaurant has better food.
 
-Line: “It works badly when everyone is copying everyone else.”
+Line: “Then a crowd can form around very little, perhaps a few people who happened to arrive first, and grow because it is a crowd.”
 
 Why: A queue that grows because it is a queue carries little information about the food; the passage never says the empty restaurant is better, only that it might be.
 
@@ -1419,7 +1419,7 @@ Line: “Speaking up early with a different view, or asking for opinions before 
 
 Why: The last paragraph gives this advice, because once a few people agree, disagreeing gets harder.
 
-### `rd_checklists` · The humble checklist · draft · 471 words
+### `rd_checklists` · The humble checklist · approved · 471 words
 
 > Pilots run through a checklist before every flight, even after thousands of hours in the cockpit. Surgical teams in many hospitals pause before an operation to confirm the patient's name, the procedure and the side of the body. To an outsider this can look like a lack of confidence. Experts, surely, should not need a list. In fact the checklist exists precisely because experts are human, and humans skip steps.
 >
@@ -1488,9 +1488,9 @@ Why: The 'script' is the list's questions: they give a junior member words to us
 
 Line: “name on the file, the right version attached, the question read twice”
 
-Why: It is short, used at a natural pause and written by the person doing the task; the other options are the failures the fifth paragraph describes.
+Why: The short list focuses on omissions the student can still correct before submission. An exhaustive guide or a check after marking would miss that opportunity.
 
-### `rd_writing_down` · Writing it down at work · draft · 472 words
+### `rd_writing_down` · Writing it down at work · approved · 472 words
 
 > In many teams, the most important knowledge lives in one person's head. Ask how the deployment works, why a strange setting exists or which customer needs special handling, and the answer is always the same: ask Priya. This works until Priya is on leave, busy, or gone. Then the team discovers how much it depended on her memory, and how expensive it is to rebuild what was never written down.
 >
@@ -1528,12 +1528,12 @@ Line: “the reasons are usually forgotten long before the decision is questione
 
 Why: It is stated in the third paragraph.
 
-**Q3** (inference) Why might a list of steps written by the person who just fixed a problem be worth more than a polished manual?
+**Q3** (inference) If two troubleshooting notes are equally brief and clear, why might the writer prefer one written immediately after its author fixed the fault?
 
 - (a) It is shorter to read.
 - (b) It comes from direct experience of the problem, so it is more likely to hold the steps that actually matter.  **← answer**
 - (c) Polished manuals are always wrong.
-- (d) It is quicker to write.
+- (d) It takes less space to store.
 
 Line: “written by the person who just fixed it, is worth more than a polished manual written by someone who never had to”
 
@@ -1557,11 +1557,11 @@ Why: The writer argues for documentation, then admits its costs in the sixth par
 - (c) Copy the company's existing manuals.
 - (d) Ask the most experienced colleague every question instead.
 
-Line: “Writing down what you learn in your first weeks helps you”
+Line: “Writing down what you learn in your first weeks helps you, and it helps the next newcomer even more, because you still remember what was confusing.”
 
 Why: The last paragraph says this helps the next newcomer 'even more, because you still remember what was confusing'.
 
-### `rd_putting_off` · Why we put things off · draft · 508 words
+### `rd_putting_off` · Why we put things off · approved · 509 words
 
 > Almost every student knows the pattern. An assignment is given with three weeks to spare. For two and a half weeks it sits untouched, while the student does other things, some of them useful and some not. Then, in the last few days, it is finished in a rush, often well enough to pass but rarely as well as it could have been. The question is why people who know this pattern repeat it.
 >
@@ -1573,9 +1573,9 @@ Why: The last paragraph says this helps the next newcomer 'even more, because yo
 >
 > Another useful approach is to shrink the first step until it is almost too small to refuse. 'Write the essay' is hard to begin; 'open the document and write the title' is easy. Once started, people often continue, because the unease that kept them away was mostly about starting. The goal is not to finish in one sitting but to turn an unclear task into a clear, small action.
 >
-> It also helps to make the task less uncomfortable rather than to rely on willpower. Working in the same place at the same time each day, removing the phone from the desk, or working beside a friend who is also studying all reduce the number of decisions that have to be made. Each decision is a chance to choose something easier, so fewer decisions means fewer chances to drift.
+> It also helps to make the task less uncomfortable rather than to rely on willpower. Working in the same place at the same time each day, removing the phone from the desk, or working beside a friend who is also studying all reduce the number of decisions that have to be made. Each decision is a chance to choose something easier, so fewer decisions mean fewer chances to drift.
 >
-> None of this cures the habit entirely, and occasional delay is harmless or even useful, since some ideas improve with time. The aim is not to become a different person but to notice the pattern early, understand that it is driven by feelings about the task rather than by a lack of character, and arrange things so that starting is the easy choice rather than the hard one.
+> None of this cures the habit entirely, and occasional delay can be harmless or even useful, since some ideas improve with time. The aim is not to become a different person but to notice the pattern early, understand that it is driven by feelings about the task rather than by a lack of character, and arrange things so that starting is the easy choice rather than the hard one.
 
 **Q1** (main_idea) What is the main idea of the passage?
 
@@ -1599,7 +1599,7 @@ Line: “several smaller deadlines spread across the term pull the work forward�
 
 Why: It is stated in the fourth paragraph.
 
-**Q3** (inference) Why does the writer call delay 'a way of managing mood'?
+**Q3** (inference) Why might a student who keeps a careful timetable still postpone a difficult assignment?
 
 - (a) People delay only when they are sad.
 - (b) Putting a task off removes the unease it causes straight away, even though the task remains.  **← answer**
@@ -1608,7 +1608,7 @@ Why: It is stated in the fourth paragraph.
 
 Line: “Putting it off removes the feeling at once”
 
-Why: Delay brings instant relief from the unease, which is what makes it tempting and, as the paragraph says, hard to break.
+Why: The timetable organises time but does not remove anxiety about the task. Postponing it brings immediate relief.
 
 **Q4** (vocabulary) In the fifth paragraph, what does it mean to 'shrink the first step until it is almost too small to refuse'?
 
@@ -1624,25 +1624,25 @@ Why: The paragraph's own example shows the idea: the task stays the same, only t
 **Q5** (attitude) What is the writer's attitude to occasional delay?
 
 - (a) It should be avoided at all costs.
-- (b) It is harmless or even useful, since some ideas improve with time.  **← answer**
+- (b) It can be harmless or even useful, since some ideas improve with time.  **← answer**
 - (c) It is a sign of weak character.
 - (d) It is the main reason for poor results.
 
-Line: “occasional delay is harmless or even useful, since some ideas improve with time”
+Line: “occasional delay can be harmless or even useful, since some ideas improve with time”
 
 Why: The last paragraph says this, and adds that the habit is driven by feelings, not by a lack of character.
 
-### `rd_rooftop` · The arithmetic of a rooftop · draft · 467 words
+### `rd_rooftop` · The arithmetic of a rooftop · approved · 488 words
 
-> A family thinking about solar panels for their roof faces a decision that looks simple and is not. The panels cost a large sum at the start, and in return they reduce the electricity bill every month for many years. Whether that trade makes sense depends on a handful of numbers, and on how honestly the family is willing to think about time.
+> A family thinking about solar panels for their roof faces a decision that looks simple and is not. The panels cost a large sum at the start, and in return they may reduce the electricity bill for many years. Whether that trade makes sense depends on a handful of numbers, and on how honestly the family is willing to think about time.
 >
 > The first number is the cost, including the panels, the inverter that converts their output for household use, the wiring and the installation. Subsidies, where available, reduce it. The second is how much electricity the panels will produce, which depends on the direction the roof faces, the shade from nearby buildings and trees, and how much sun the region gets across the year. The third is the price of the electricity they replace.
 >
-> From these numbers comes the payback period: the number of years before the money saved equals the money spent. A payback of five or six years on panels that last twenty-five is attractive. A payback of fifteen years, because the roof is shaded or the household uses little electricity, may not be worth the trouble. Two neighbours on the same street can reach opposite conclusions, and both can be right.
+> For a family using the electricity it generates, these numbers give a simple estimate of the payback period: the number of years before the money saved equals the money spent. Suppose the panels last twenty-five years. Recovering the initial cost in five or six years might then look attractive. A payback of fifteen years, because the roof is shaded or the household uses little electricity, may not be worth the trouble. Two neighbours on the same street can reach opposite conclusions, and both can be right.
 >
-> The payback period hides some things. It ignores the fact that money spent today could have earned interest elsewhere, which makes a long payback look better than it is. It assumes electricity prices will stay the same, when they may rise and make the panels more valuable. And it says nothing about upkeep: panels need cleaning, especially in dusty places, and inverters usually need replacing at least once during the panels' life.
+> This simple calculation holds annual savings constant and leaves out some costs. It ignores the fact that money spent today could have earned interest elsewhere, which makes a long payback look better than it is. It assumes electricity prices will stay the same, when they may rise and make the panels more valuable. And it says nothing about upkeep: panels need cleaning, especially in dusty places, and inverters may need replacing during the panels' life.
 >
-> There are also questions that are not about money. Some families value producing their own power because it reduces their dependence on an unreliable supply. Others care about the pollution avoided by burning less coal. These are real benefits, but they should be counted honestly rather than used to cover a decision that does not make financial sense.
+> There are also questions that are not about money. Some families value a system designed with battery backup because it can keep essential appliances running during power cuts. Others care about the pollution avoided by burning less coal. These are real benefits, but they should be counted honestly rather than used to cover a decision that does not make financial sense.
 >
 > The same habit of thought applies to many decisions that trade an upfront cost for a stream of later benefits: buying an expensive but efficient appliance, paying for a course, or spending a weekend automating a tedious task. In each case it helps to estimate the payback, to ask what the estimate leaves out, and to be clear about which benefits are measurable and which are matters of preference.
 >
@@ -1699,7 +1699,7 @@ Why: The other three are inputs to the payback period, listed in the second para
 - (c) As more important than any cost.
 - (d) As excuses invented by sellers.
 
-Line: “These are real benefits, but they should be counted honestly”
+Line: “These are real benefits, but they should be counted honestly rather than used to cover a decision that does not make financial sense.”
 
 Why: The fifth paragraph accepts these benefits and warns against using them to hide a decision that does not add up.
 
@@ -1774,13 +1774,13 @@ Line: “Visiting the venue beforehand, practising in similar conditions, and tr
 
 Why: These are the paragraph's own suggestions: familiarity, and reading the audience as support rather than judgement.
 
-### `rd_language_change` · Why languages never stand still · draft · 468 words
+### `rd_language_change` · Why languages never stand still · approved · 462 words
 
 > Every generation seems to believe that its language is getting worse. Older speakers complain about new slang, shortened words and borrowed phrases, and young speakers find their grandparents' expressions stiff or odd. Both are describing the same thing from different ends: a language that is changing, as every living language always has. The real puzzle is not why languages change, but why the change so often feels like decay.
 >
 > Change comes from many sources. New things need new names, so words like 'selfie' and 'download' appear. Contact between languages brings borrowings: English took thousands of words from French and Latin, and Indian languages and English have borrowed from each other for centuries. Words also drift in meaning. 'Nice' once meant foolish, and 'awful' once meant full of awe.
 >
-> Some change comes from the simple effort of speaking quickly. Long phrases shrink, sounds blur together, and what began as a careless way of saying a word becomes the normal one. 'Going to' becomes 'gonna' in casual speech. Many of the forms that are standard today began as exactly this kind of shortcut, and were once criticised by people who preferred the older, fuller version.
+> Some change comes from the simple effort of speaking quickly. Long phrases shrink, sounds blur together, and a shorter form can become the normal one. 'Going to' becomes 'gonna' in casual speech. Many of the forms that are standard today began as exactly this kind of shortcut, and were once criticised by people who preferred the older, fuller version.
 >
 > Why, then, does change feel like decay? Part of the answer is that we learn the language at a particular moment and treat that moment's version as correct. The forms we grew up with feel natural, while newer ones feel like mistakes. Another part is that language carries social signals. A new expression marks its users as young, or as part of a group, and older speakers may react to the group as much as to the words.
 >
@@ -1801,18 +1801,18 @@ Line: “The real puzzle is not why languages change, but why the change so ofte
 
 Why: The passage explains where change comes from and why it feels like decay; it never claims the language is actually getting worse.
 
-**Q2** (detail) According to the passage, what did the word 'nice' once mean?
+**Q2** (detail) Which earlier sense of 'nice' does the writer use as an example of a shift in meaning?
 
 - (a) Kind
 - (b) Foolish  **← answer**
-- (c) Precise
+- (c) Generous
 - (d) Beautiful
 
 Line: “'Nice' once meant foolish”
 
-Why: It is stated at the end of the second paragraph.
+Why: The passage pairs the earlier meaning 'foolish' with 'nice' and 'full of awe' with 'awful'.
 
-**Q3** (inference) Why might older speakers react strongly to a new expression?
+**Q3** (inference) Why might a familiar word start to annoy an older speaker when it becomes fashionable among students?
 
 - (a) New expressions are always grammatically wrong.
 - (b) The expression signals membership of a younger group, so they may be reacting to the group as much as to the words.  **← answer**
@@ -1845,11 +1845,11 @@ Line: “there is no need to feel ashamed of how you speak at home or with frien
 
 Why: The last paragraph asks students to learn formal conventions too, and calls moving between varieties a skill.
 
-### `rd_decoy` · The option nobody buys · draft · 460 words
+### `rd_decoy` · The option nobody buys · approved · 472 words
 
-> A coffee shop offers three sizes: small for one hundred rupees, medium for one hundred and sixty, and large for one hundred and seventy. Almost nobody buys the medium. Yet removing it from the menu would probably reduce the shop's sales of the large. The medium is not there to be bought. It is there to make the large look like a bargain, and it is known as a decoy.
+> Imagine a coffee shop offering three sizes: small for one hundred rupees, medium for one hundred and sixty, and large for one hundred and seventy. Suppose almost nobody buys the medium and the large holds twice as much coffee. Yet removing it from the menu would probably reduce the shop's sales of the large. The medium is not there to be bought. It is there to make the large look like a bargain, and it is known as a decoy.
 >
-> The trick works because people find it hard to judge value in isolation. Is a large coffee worth one hundred and seventy rupees? Few customers could say. But compared with a medium at one hundred and sixty, the large is obviously the better deal, and that comparison is easy. The decoy replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the better deal?'
+> The trick works because people find it hard to judge value in isolation. Is a large coffee worth one hundred and seventy rupees? Few customers could say. But compared with a medium at one hundred and sixty, the large appears to offer more coffee per rupee, and that comparison is easy. The decoy replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the better deal?'
 >
 > Decoys appear in many places once you start looking. Subscription plans often include a middle option that costs almost as much as the premium one but offers far less. Electronics shops display an expensive model next to the one they expect to sell, so that the second looks reasonable. Even a choice between two job roles can be shaped this way, when one is presented beside a clearly weaker alternative.
 >
@@ -1879,29 +1879,29 @@ Why: The coffee is the opening example; the passage explains how decoys work, wh
 - (c) The decoy is cheaper than the other options.
 - (d) Customers like to buy the middle option.
 
-Line: “The decoy replaces a hard question”
+Line: “The decoy replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the better deal?'”
 
 Why: The second paragraph explains this; the fourth adds that every price is true, so nobody is misled about facts.
 
-**Q3** (inference) Why does the writer say the medium coffee 'is not there to be bought'?
+**Q3** (inference) What could explain a fall in large coffee sales if the shop removed the medium cup without changing other prices?
 
-- (a) It is too expensive to make.
-- (b) Its purpose is to make the large look like good value by comparison, not to sell.  **← answer**
-- (c) The shop has run out of medium cups.
-- (d) Customers are not allowed to order it.
+- (a) The large would cost more to produce.
+- (b) The large would lose the nearby price comparison that made it look attractive.  **← answer**
+- (c) Customers would no longer be able to choose a size.
+- (d) The shop would necessarily sell fewer small coffees.
 
 Line: “It is there to make the large look like a bargain”
 
-Why: At one hundred and sixty rupees against one hundred and seventy, the medium makes the large look like a bargain; almost nobody buys it, yet it raises sales of the large.
+Why: Removing the medium removes a flattering comparison even if the large coffee itself stays the same.
 
-**Q4** (inference) Why are decoys 'hard to object to', according to the passage?
+**Q4** (detail) Why are decoys 'hard to object to', according to the passage?
 
 - (a) They are legal in every country.
 - (b) Every price is true, so nobody is deceived about facts; the influence comes only from the arrangement.  **← answer**
 - (c) Customers enjoy them.
 - (d) Only small shops use them.
 
-Line: “Every price on the menu is true.”
+Line: “Every price on the menu is true. The influence comes entirely from the way the options are arranged.”
 
 Why: There is no false claim to point at: the choice is shaped by arrangement alone, and the customer feels they chose carefully.
 
@@ -1916,19 +1916,19 @@ Line: “If a basic plan covers everything you use, the premium plan's features 
 
 Why: The fifth paragraph's defence: decide what you need first, before comparing the options with each other.
 
-### `rd_little_learning` · The trouble with a little learning · draft · 459 words
+### `rd_little_learning` · The trouble with a little learning · approved · 462 words
 
-> There is a familiar figure in many classrooms and offices: the person who has read one article on a subject and speaks about it with complete confidence, while those who have studied it for years hedge every sentence. It is tempting to put this down to personality. But it reflects something more general about how confidence and knowledge are related, and it affects almost everyone at some point.
+> There is a familiar figure in many classrooms and offices: the person who has read one article on a subject and speaks about it with complete confidence, while those who have studied it for years hedge every sentence. It is tempting to put this down to personality. But it reflects something more general about how confidence and knowledge are related, and it can affect learners at different stages.
 >
 > The difficulty is that the skills needed to do something well are often the same skills needed to judge whether it has been done well. A beginner writing an essay may not see that its argument is weak, because seeing the weakness requires the very understanding the beginner lacks. Without that understanding, the essay looks fine, and confidence follows. The same is true of code, of a business plan or of a spoken answer in an interview: the gaps are invisible to the person who cannot yet see them.
 >
-> As knowledge grows, confidence often falls before it rises again. The learner begins to see how large the subject is, how many exceptions there are and how much experts still disagree. This middle stage can be discouraging, and some people give up during it, mistaking their new awareness of difficulty for a sign that they are getting worse.
+> As knowledge grows, confidence can fall before it rises again. The learner begins to see how large the subject is, how many exceptions there are and how much experts still disagree. This middle stage can be discouraging, and some people give up during it, mistaking their new awareness of difficulty for a sign that they are getting worse.
 >
 > Experts, at the other end, sometimes err in the opposite direction. Because a task is easy for them, they assume it is easy for others, and they underestimate how much they know that beginners do not. This can make them poor teachers, skipping steps that seem obvious, and it can make them too modest about their own ability compared with others.
 >
 > The pattern has practical costs. A new team member who is confidently wrong may push a poor plan past more careful colleagues. A candidate who has learned a few interview answers may feel ready long before they are. And a capable student in the discouraging middle stage may underrate themselves and stop applying for opportunities they could win.
 >
-> No one escapes this entirely, but some habits help. Seeking feedback from people who know more is the most direct, because they can see the weaknesses we cannot. Testing ourselves on unfamiliar problems, rather than ones we have already practised, shows the real edges of our knowledge. And noticing the feeling of certainty, especially about a subject we have only just met, is a useful warning sign.
+> Several habits can help learners check whether this pattern applies to them. Seeking feedback from people who know more is the most direct, because they can see the weaknesses we cannot. Testing ourselves on unfamiliar problems, rather than ones we have already practised, shows the real edges of our knowledge. And noticing the feeling of certainty, especially about a subject we have only just met, is a useful warning sign.
 >
 > It is worth remembering that the discomfort of realising how much you do not know is usually a sign of progress, not failure. The beginner who feels confident has not yet seen the size of the field. The learner who feels uncertain has. Confidence that returns after that stage, built on real understanding, is the kind worth having.
 
@@ -1939,7 +1939,7 @@ Why: The fifth paragraph's defence: decide what you need first, before comparing
 - (c) Why experts make poor teachers.
 - (d) How to write a strong essay.
 
-Line: “it reflects something more general about how confidence and knowledge are related”
+Line: “As knowledge grows, confidence can fall before it rises again.”
 
 Why: The passage says this is more than personality, and covers beginners, the middle stage and experts; poor teaching is one example.
 
@@ -1987,26 +1987,26 @@ Line: “the discomfort of realising how much you do not know is usually a sign 
 
 Why: The last paragraph says so directly: the uncertain learner has seen the size of the field.
 
-### `rd_wrong_fears` · Why we fear the wrong things · draft · 465 words
+### `rd_wrong_fears` · Why we fear the wrong things · approved · 459 words
 
-> After a plane crash makes the news, many people feel nervous about flying, though they will happily drive to the airport on roads that are far more dangerous, mile for mile. After a rare shark attack, beaches empty, while far more common dangers at the same beach, such as strong currents, get little attention. Our sense of risk, it seems, is not a careful calculation.
+> After a plane crash makes the news, many people feel nervous about flying, even if they give little thought to the everyday risks of driving to the airport. A report of a shark sighting can make a swimmer more anxious than a familiar warning about strong currents, even without any information about their relative frequency. Our sense of risk, it seems, is not a careful calculation.
 >
 > One reason is that we judge how likely something is by how easily examples come to mind. Dramatic events are vivid and widely reported, so they are easy to recall, and their very vividness makes them feel common. Ordinary dangers that kill people quietly, one at a time, rarely make headlines, so they feel rarer than they are. Psychologists call this the availability heuristic.
 >
 > Control matters too. Many people feel safer driving than being driven, and safer in a car than in a plane, partly because they are in charge. A risk we choose and control feels smaller than one imposed on us, even when the numbers say otherwise. The same goes for familiarity: we tend to fear new technologies more than old habits that are far more harmful.
 >
-> These biases are not stupid. In the world our ancestors lived in, paying attention to vivid, dramatic dangers was often sensible, and there were no statistics to consult. The trouble is that modern news brings us vivid stories from all over the world, so the rare events that once happened far away now arrive on every phone, and our sense of their frequency grows accordingly.
+> These biases are not stupid. If a danger suddenly appears nearby, it can make sense to pay close attention to it before there is time to gather figures. The trouble is that modern news brings us vivid stories from all over the world, so accounts of rare events far away can reach us within minutes, and our sense of their frequency grows accordingly.
 >
 > Misjudging risk has real costs. Money and attention flow towards dramatic dangers while common ones go unaddressed. Individuals avoid useful activities out of fear while ignoring everyday habits, such as riding without a helmet, that matter far more. Organisations can fall into this too, protecting heavily against a rare, memorable failure while neglecting a routine one that happens every month. The memorable failure gets a committee; the routine one gets a shrug.
 >
-> Correcting for this does not mean ignoring feelings. It means pausing, when a risk feels large, to ask how common it actually is, and comparing it with the ordinary risks we accept without thought. Where numbers exist, they are worth looking up. Where they do not, asking how often the thing has happened among people we know can be a reasonable substitute for how vivid it feels. Over time, the habit makes our worries match the world a little more closely.
+> Correcting for this does not mean ignoring feelings. It means pausing, when a risk feels large, to ask how common it actually is, and comparing it with the ordinary risks we accept without thought. Where numbers exist, they are worth looking up. Where they do not, it is better to acknowledge uncertainty than to treat a memorable incident as a reliable estimate. Over time, the habit makes our worries match the world a little more closely.
 >
 > For engineers and planners, the lesson is especially important. Systems should be designed around the failures that are likely, not only around the ones that make good stories. The dull, frequent problem that slowly wears down a service is often more dangerous to it than the dramatic one that everyone has prepared for.
 
 **Q1** (main_idea) What is the main idea of the passage?
 
 - (a) Flying is the safest way to travel.
-- (b) Our sense of risk is shaped by vividness, control and familiarity rather than by how common a danger actually is.  **← answer**
+- (b) Vividness, control and familiarity can distort our judgement of how common a danger is.  **← answer**
 - (c) News channels should stop reporting accidents.
 - (d) Engineers ignore common failures.
 
@@ -2025,21 +2025,21 @@ Line: “Dramatic events are vivid and widely reported, so they are easy to reca
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why does the writer say these biases 'are not stupid'?
+**Q3** (inference) What distinction explains why a sensible reaction to a nearby threat can mislead someone reading the news?
 
 - (a) They are usually correct today.
-- (b) Paying attention to vivid dangers made sense when there were no statistics, even if it misleads us now.  **← answer**
+- (b) An immediate threat may demand attention, but a vivid report from elsewhere does not establish local frequency.  **← answer**
 - (c) Statistics are unreliable.
 - (d) Dramatic events are the most dangerous ones.
 
-Line: “paying attention to vivid, dramatic dangers was often sensible, and there were no statistics to consult”
+Line: “modern news brings us vivid stories from all over the world, so accounts of rare events far away can reach us within minutes”
 
-Why: The fourth paragraph defends the bias for the world it grew up in, then explains why modern news turns it against us.
+Why: Urgency can explain why we pay attention. Distance and the choice of which stories to report make that attention an unreliable measure of local risk.
 
 **Q4** (vocabulary) What does the phrase 'kill people quietly, one at a time' suggest about ordinary dangers?
 
 - (a) They are less deadly than dramatic ones.
-- (b) They cause many deaths, but spread out and unreported, so they do not feel as common as they are.  **← answer**
+- (b) Their effects are spread out and attract less attention, so they may seem rarer than they are.  **← answer**
 - (c) They happen only at night.
 - (d) They affect only older people.
 
@@ -2058,7 +2058,7 @@ Line: “Systems should be designed around the failures that are likely, not onl
 
 Why: The last paragraph applies the passage's lesson to engineering.
 
-### `rd_feedback` · Feedback that helps · draft · 453 words
+### `rd_feedback` · Feedback that helps · approved · 453 words
 
 > Most people say they want feedback, and most people dread receiving it. The two are not contradictory. Useful feedback can change how we work for years; badly given feedback can sting for days and change nothing. The difference between the two rarely lies in how kind or harsh it is. It lies in how specific it is, when it arrives and what the person can do with it.
 >
@@ -2096,7 +2096,7 @@ Line: “'Your presentation was good' feels pleasant and teaches nothing.”
 
 Why: It is stated at the start of the second paragraph.
 
-**Q3** (inference) Why is 'You are disorganised' less useful than describing what happened in the report?
+**Q3** (inference) Why might a writer receiving the comment 'You are disorganised' leave the report unchanged?
 
 - (a) It is shorter.
 - (b) It judges the person, who is then likely to defend themselves rather than change the work.  **← answer**
@@ -2129,15 +2129,15 @@ Line: “the most useful first response is usually a question that makes the fee
 
 Why: The sixth paragraph recommends a question that turns a vague comment into something usable.
 
-### `rd_small_talk` · The use of small talk · draft · 480 words
+### `rd_small_talk` · The use of small talk · approved · 484 words
 
 > Many students, especially those who think of themselves as practical, regard small talk as a waste of time. Why discuss the weather or the traffic when there is work to do? Yet in most workplaces, a few minutes of light conversation before a meeting, in a corridor or over tea does real work. It simply does work that is harder to see than a finished report.
 >
 > The first thing small talk does is signal friendliness at low cost. A question about someone's weekend asks for nothing important and risks nothing, but it shows interest in the person rather than only in what they can do. Over many such moments, people come to see each other as colleagues rather than as functions, and that changes how they behave when something goes wrong.
 >
-> It also builds a channel before it is needed. When a problem arises, people turn first to those they already know. Someone who has chatted with a person in the accounts team over tea can send a quick message to sort out a delay; someone who has never spoken to them must write a formal email and wait. The informal network, built from small conversations, is often how work actually gets done.
+> It also builds a channel before it is needed. When a problem arises, people turn first to those they already know. Someone who has chatted with a person in the accounts team over tea can send a quick message to sort out a delay; a newcomer without that contact may have to send a formal request and wait. The informal network, built from small conversations, is often how work actually gets done.
 >
-> Small talk carries information too. A remark that a client seemed unhappy, that a project is behind schedule or that someone is thinking of leaving often travels first through casual conversation. People who avoid such conversations are not only less liked; they are often less informed, and they find out about changes later than everyone else.
+> Small talk carries information too. A remark that a client seemed unhappy, that a project is behind schedule or that someone is thinking of leaving often travels first through casual conversation. A colleague who relies entirely on scheduled briefings may not hear that news until the next meeting, even when other members of the team are already acting on it.
 >
 > For people who find it difficult, it helps to know that small talk follows a simple pattern. It begins with something shared and safe: the place, the event, the weather, the food. It moves through a question that invites more than a one-word answer, such as 'How did you end up working on this?' And it ends gracefully, with a reason to leave that does not suggest boredom. None of this requires brilliance, only attention.
 >
@@ -2152,7 +2152,7 @@ Why: The sixth paragraph recommends a question that turns a vague comment into s
 - (c) Interviews should start without small talk.
 - (d) Quiet people should avoid office conversations.
 
-Line: “It simply does work that is harder to see than a finished report.”
+Line: “The informal network, built from small conversations, is often how work actually gets done.”
 
 Why: Each later paragraph names one kind of hidden work: friendliness, a channel for problems, and information.
 
@@ -2167,7 +2167,7 @@ Line: “People tend to remember a conversation as pleasant when they did much o
 
 Why: It is stated in the sixth paragraph.
 
-**Q3** (inference) Why might a colleague who avoids small talk find out about changes later than others?
+**Q3** (inference) Why might two equally attentive colleagues who attend all the same meetings hear about a delay at different times?
 
 - (a) They are not invited to meetings.
 - (b) News such as an unhappy client or a delayed project often travels first through casual conversation.  **← answer**
@@ -2189,10 +2189,10 @@ Line: “When a problem arises, people turn first to those they already know.”
 
 Why: The paragraph's example shows the 'channel': a quick message to someone already known, instead of a formal email and a wait.
 
-**Q5** (application) According to the last paragraph, how should a candidate treat the first minute or two of light talk in an interview?
+**Q5** (application) An interviewer opens with a friendly question about the journey. How should the candidate respond?
 
 - (a) As noise to get through quickly.
-- (b) As part of the interview, since the interviewer is forming an impression of what working together would be like.  **← answer**
+- (b) Answer briefly and warmly, treating the exchange as part of the interview.  **← answer**
 - (c) As a chance to list their achievements.
 - (d) As a time to ask about salary.
 
@@ -2200,17 +2200,17 @@ Line: “The interviewer is forming a first impression of what the candidate wou
 
 Why: The paragraph ends: 'In a sense, it is the first answer.'
 
-### `rd_lifts` · How the lift shaped the city · draft · 460 words
+### `rd_lifts` · How the lift shaped the city · approved · 466 words
 
-> Before the safety lift, the height of a building was limited less by engineering than by legs. Few people wanted to climb more than five or six flights of stairs every day, so most buildings stopped around there. The upper floors of a tall building were the least desirable, rented cheaply to those who could not afford the lower ones. The invention of a lift that would not fall if its cable broke changed all of this.
+> Before the safety lift, the height of a building was limited less by engineering than by legs. Few people wanted to climb more than five or six flights of stairs every day, so most buildings stopped around there. The upper floors of a tall building were often the least desirable, rented cheaply to those who could not afford the lower ones. The invention of a lift with a brake designed to catch it if its cable broke changed all of this.
 >
-> Once a safe lift existed, height stopped being a burden and became an attraction. The top floors, with their light, views and quiet, became the most valuable rather than the least. Buildings grew taller as fast as engineers could find ways to support them, and the familiar skylines of the world's great cities began to take shape. A small device for moving people up and down had reorganised the value of space.
+> Once a safe lift existed, height stopped being a burden and became an attraction. The top floors, with their light, views and quiet, could command higher rents than floors below. Buildings grew taller as fast as engineers could find ways to support them, and the familiar skylines of the world's great cities began to take shape. A small device for moving people up and down had reorganised the value of space.
 >
 > The lift also changed how cities spread. A city that can build upwards can fit far more people and offices onto the same land, close to transport and to each other. Without lifts, the same population would need to spread outwards, with longer journeys and more land covered by buildings. Much of what makes dense cities efficient, from short commutes to busy shops, depends on this quiet machine.
 >
 > There are costs as well. Tall buildings need lifts that work reliably, and a building whose lifts fail can trap elderly or disabled residents on upper floors. They need pumps to push water to the top, and plans for escaping a fire when the lifts cannot be used. In cities where maintenance is poor, the convenience of height can turn into a daily struggle.
 >
-> The story of the lift is a good example of how a modest invention can have effects far larger than its creators imagined. Nobody designing a safety brake for a lifting platform set out to change the shape of cities, the price of land or the way people live. The effects came from countless decisions by builders, buyers and planners, each responding to what had become possible.
+> The story of the lift is a good example of how a modest invention can have effects far larger than its creators imagined. A designer working on a safety brake for a lifting platform might not anticipate changes in the shape of cities, the price of land or the way people live. The effects came from countless decisions by builders, buyers and planners, each responding to what had become possible.
 >
 > Similar stories can be told about other technologies. The shipping container, a simple standard box, changed world trade by making it cheap to move goods between ships, trains and lorries. Mobile phones changed how small businesses find customers. In each case, the device itself was not the whole story. What mattered was how people reorganised their lives and work around it.
 >
@@ -2227,21 +2227,21 @@ Line: “A small device for moving people up and down had reorganised the value 
 
 Why: The dangers of height and the shipping container are parts of the argument, not its subject.
 
-**Q2** (detail) Before safe lifts, which floors of a tall building were the least desirable?
+**Q2** (detail) Which floors does the writer say were often least desirable before safe lifts?
 
 - (a) The ground floor
 - (b) The upper floors  **← answer**
 - (c) The middle floors
 - (d) The basement
 
-Line: “The upper floors of a tall building were the least desirable”
+Line: “The upper floors of a tall building were often the least desirable”
 
 Why: It is stated in the first paragraph; the second says the safe lift reversed it.
 
-**Q3** (inference) Why would a city without lifts need longer journeys for the same population?
+**Q3** (inference) Why might a city forced to limit building heights find it harder to keep commutes short as its population grows?
 
 - (a) Its roads would be narrower.
-- (b) Without tall buildings, people and offices would spread outwards over more land, further from each other.  **← answer**
+- (b) If offices and homes spread outwards, more people may live far from work.  **← answer**
 - (c) It would have fewer trains.
 - (d) People would walk more slowly.
 
@@ -2260,7 +2260,7 @@ Line: “What mattered was how people reorganised their lives and work around it
 
 Why: The sixth paragraph opens 'Similar stories can be told about other technologies'.
 
-**Q5** (application) According to the last paragraph, what extra question should an engineer ask about a new design?
+**Q5** (detail) According to the last paragraph, what extra question should an engineer ask about a new design?
 
 - (a) How cheaply can it be made?
 - (b) What will people do differently once it exists?  **← answer**
@@ -2271,9 +2271,9 @@ Line: “what people will do differently once it exists”
 
 Why: The last paragraph calls this the harder, easily ignored question.
 
-### `rd_sorting_waste` · Sorting waste at the source · draft · 471 words
+### `rd_sorting_waste` · Sorting waste at the source · approved · 478 words
 
-> Every household produces a mix of waste: food scraps, paper, plastic, glass, batteries and things that fit no category at all. When all of it goes into a single bag, it becomes very hard to do anything with except bury or burn it. When it is separated at home, into wet waste and dry waste at the very least, much of it can be composted, recycled or sold. The difference is made in the kitchen, not at the dump.
+> Every household produces a mix of waste: food scraps, paper, plastic, glass, batteries and things that fit no category at all. When all of it goes into a single bag, it becomes very hard to do anything with except bury or burn it. When it is separated at home, with food scraps kept apart from dry recyclables and used batteries set aside for separate collection, much of it can be composted, recycled or sold. The difference is made in the kitchen, not at the dump.
 >
 > The reason is simple. Food scraps mixed with paper make the paper too dirty to recycle, and plastic mixed with food is expensive to clean. Once materials are mixed, separating them again takes labour, water and machinery, and often costs more than the materials are worth. Separating them at the source, when each item is in someone's hand, costs only a few seconds.
 >
@@ -2281,7 +2281,7 @@ Why: The last paragraph calls this the harder, easily ignored question.
 >
 > Dry waste has its own economy. Paper, cardboard, metal and many plastics have buyers, and in many cities an informal network of waste pickers and small dealers collects, sorts and sells them. These workers recover a great deal of material, often in difficult and unsafe conditions and for little pay. Clean, separated dry waste makes their work faster, safer and more valuable.
 >
-> Why, then, do so many households still use one bin? Habit is part of it, and so is doubt: people suspect that the collection truck mixes everything together anyway, so their effort is wasted. Sometimes the suspicion is justified. Separation at home only works if collection, transport and processing keep the streams apart, and a household that sees its sorted bags thrown into one truck soon stops sorting.
+> Why, then, do so many households still use one bin? Habit is part of it, and so is doubt: people suspect that the collection truck mixes everything together anyway, so their effort is wasted. Sometimes the suspicion is justified. Separation at home only works if collection, transport and processing keep the streams apart, and a household that sees collectors empty both bags into the same compartment may stop sorting.
 >
 > This makes waste a good example of a system problem. No single household, collector or official can solve it alone, and each can blame the others for failing. Improvements usually come when several parts change together: households sort, collectors keep the streams separate, local composting takes the wet waste, and dealers are paid fairly for the dry. Each part makes the others worthwhile.
 >
@@ -2294,7 +2294,7 @@ Why: The last paragraph calls this the harder, easily ignored question.
 - (c) Waste pickers should be replaced by machines.
 - (d) Plastic should never be used.
 
-Line: “The difference is made in the kitchen, not at the dump.”
+Line: “Separation at home only works if collection, transport and processing keep the streams apart”
 
 Why: The first paragraphs argue for sorting at home; the fifth and sixth add that it depends on collection and processing.
 
@@ -2305,20 +2305,20 @@ Why: The first paragraphs argue for sorting at home; the fifth and sixth add tha
 - (c) It dries out and disappears.
 - (d) It is collected by dealers.
 
-Line: “it rots without air and produces methane”
+Line: “it rots without air and produces methane, a gas that warms the planet far more strongly than carbon dioxide does, along with liquid that can seep into groundwater.”
 
 Why: It is stated in the third paragraph.
 
-**Q3** (inference) Why does a household that sees its sorted bags thrown into one truck 'soon stop sorting'?
+**Q3** (inference) Why might showing residents that a collection truck has separate compartments encourage them to continue sorting?
 
-- (a) Sorting takes too much time.
-- (b) It concludes that its effort is wasted, since the streams are mixed again.  **← answer**
-- (c) The truck driver tells it to stop.
-- (d) It runs out of bags.
+- (a) It makes the sorting itself take less time.
+- (b) It reassures them that their work will not be undone during collection.  **← answer**
+- (c) It guarantees a fixed price for all dry waste.
+- (d) It makes sorting at home unnecessary.
 
 Line: “people suspect that the collection truck mixes everything together anyway, so their effort is wasted”
 
-Why: Seeing the mixing confirms the doubt the fifth paragraph describes.
+Why: If residents doubt whether separate bags stay separate, seeing how collection works can address that doubt.
 
 **Q4** (vocabulary) What does the writer mean by calling waste 'a system problem'?
 
@@ -2331,32 +2331,32 @@ Line: “No single household, collector or official can solve it alone”
 
 Why: The sixth paragraph explains the phrase in the sentence that follows it, and ends 'Each part makes the others worthwhile'.
 
-**Q5** (application) According to the last paragraph, where is it often cheapest to solve a problem in a system?
+**Q5** (application) Several offices submit forms to a central team that spends hours repairing missing entries. Where would the writer look for a low-cost fix first?
 
 - (a) At the final stage, where all the parts come together.
-- (b) At the earliest stage, where a little care costs seconds.  **← answer**
+- (b) At the entry stage, with a quick check before each form is submitted.  **← answer**
 - (c) Wherever the most money is available.
 - (d) At the stage with the most workers.
 
 Line: “the cheapest place to solve a problem is often the earliest one”
 
-Why: It is the same point as sorting in the kitchen: seconds early instead of hours later.
+Why: A check as each form is filled in resembles separating materials at the source. It can save a much larger repair job downstream.
 
-### `rd_libraries` · What a library is for now · draft · 454 words
+### `rd_libraries` · What a library is for now · approved · 466 words
 
 > When almost any fact can be found on a phone in seconds, it is reasonable to ask what libraries are for. If their purpose was only to store information and lend it out, the internet would have made them obsolete. Yet in many towns and colleges, libraries remain crowded, especially around exam time. The crowds suggest that libraries were never only about information.
 >
-> One thing a library offers is space: quiet, free, and available to anyone. For a student who shares a small home with a large family, or lives in a noisy hostel, a desk in a library may be the only place to study for long hours without interruption. The value of this is hard to see from a comfortable room, but it is very real for those who have no alternative.
+> One thing a library offers is space: often quiet and available without a charge to readers. For a student who shares a small home with a large family, or lives in a noisy hostel, a desk in a library may be the only place to study for long hours without interruption. The value of this is hard to see from a comfortable room, but it is very real for those who have no alternative.
 >
-> Libraries also offer a kind of attention that is increasingly rare. A phone holds every book ever written alongside every notification, video and message. A library holds books and almost nothing else, and its rules, its silence and the example of other people working all push the reader towards sustained concentration. People sometimes go to a library not to find information but to escape it.
+> Libraries also offer a kind of attention that is increasingly rare. A phone can place a textbook beside a stream of messages, videos and notifications. A library reading room can give a reader a break from these interruptions because its rules, its silence and the example of other people working all push the reader towards sustained concentration. People sometimes go to a library not to find information but to escape it.
 >
-> Then there is the matter of finding the right thing rather than any thing. A search engine is excellent at answering a precise question and poor at suggesting what to ask. A well-organised library, and a good librarian, can lead a student from a vague interest to the books that define a field, including some they would never have thought to search for. Browsing a shelf is a way of discovering questions as well as answers.
+> Then there is the matter of finding the right thing rather than just anything. A search engine may be more helpful with a precise question than with deciding what to ask in the first place. A well-organised library, and a good librarian, can lead a student from a vague interest to the books that define a field, including some they would never have thought to search for. Browsing a shelf is a way of discovering questions as well as answers.
 >
 > Access is another reason. Many important books and journals are expensive, and a single subscription can cost more than a student spends on food in a month. Libraries pool resources so that one copy serves many readers. For students without money to spare, this is not a convenience but the difference between reading a book and never seeing it.
 >
 > None of this means libraries can stay as they were. Many have added computers, internet access, digital loans and spaces for group work, and some host workshops, exhibitions and talks. The most successful seem to understand that their purpose is not to defend the printed book but to give people what they need in order to learn, whatever form that takes.
 >
-> For students, the practical point is that a library is a tool worth using deliberately. Going there to study is a choice to remove distractions. Asking a librarian for help is a way to search better. And reading something found by browsing, rather than by searching, is a way to meet ideas that no algorithm would have offered.
+> For students, the practical point is that a library is a tool worth using deliberately. Going there to study is a choice to remove distractions. Asking a librarian for help is a way to search better. And reading something found by browsing, rather than by searching, is a way to meet ideas a search might have missed.
 
 **Q1** (main_idea) What is the main idea of the passage?
 
@@ -2369,27 +2369,27 @@ Line: “The crowds suggest that libraries were never only about information.”
 
 Why: Each later paragraph names something a library offers beyond information: space, attention, guidance, access.
 
-**Q2** (detail) According to the passage, what is a search engine poor at?
+**Q2** (detail) Which task does the writer suggest a search engine may be less helpful with?
 
 - (a) Answering precise questions.
 - (b) Suggesting what to ask.  **← answer**
 - (c) Finding books.
-- (d) Working quickly.
+- (d) Returning results quickly.
 
-Line: “A search engine is excellent at answering a precise question and poor at suggesting what to ask.”
+Line: “A search engine may be more helpful with a precise question than with deciding what to ask in the first place.”
 
 Why: It is stated in the fourth paragraph.
 
 **Q3** (inference) Why might people go to a library 'not to find information but to escape it'?
 
 - (a) Libraries have no books worth reading.
-- (b) Its quiet and lack of notifications help them concentrate, unlike a phone full of distractions.  **← answer**
+- (b) Its reading room can help them focus away from digital distractions.  **← answer**
 - (c) They are hiding from their families.
 - (d) The internet is too slow at home.
 
 Line: “its rules, its silence and the example of other people working all push the reader towards sustained concentration”
 
-Why: The paragraph sets the phone, with every notification, against the library, with books and almost nothing else.
+Why: Escaping information here means reducing competing demands on attention so the reader can concentrate on one source.
 
 **Q4** (attitude) What is the writer's attitude to libraries that add computers, digital loans and group spaces?
 
@@ -2409,17 +2409,17 @@ Why: The sixth paragraph begins 'None of this means libraries can stay as they w
 - (c) To argue that hostels are better than homes.
 - (d) To explain why libraries are crowded only at exam time.
 
-Line: “it is very real for those who have no alternative”
+Line: “a desk in a library may be the only place to study for long hours without interruption”
 
 Why: The example illustrates the first thing a library offers: space, which matters most to those without it.
 
-### `rd_good_enough` · When good enough is best · draft · 481 words
+### `rd_good_enough` · When good enough is best · approved · 480 words
 
 > Choosing a phone, a laptop or even a place to eat can take hours if we insist on finding the best option. There are dozens of models, hundreds of reviews and endless comparisons. Some people enjoy this, but many find that the search leaves them tired and, oddly, less satisfied with what they finally choose. The problem may lie not in the options but in the goal of finding the very best.
 >
 > Psychologists distinguish between two styles of choosing. Maximisers try to find the best possible option and keep searching in case something better exists. Satisficers set a standard of what would be good enough and take the first option that meets it. The word combines 'satisfy' and 'suffice', and it describes a strategy rather than laziness: a satisficer can have very high standards, as long as they are fixed in advance.
 >
-> Research on these styles has found something surprising. Maximisers often end up with objectively better options, a slightly better phone or a slightly higher starting salary. Yet they tend to feel less happy with their choices, more troubled by regret and more likely to wonder about the options they did not take. The extra searching buys a better result and a worse feeling about it.
+> Consider what can happen when two graduates compare job offers. A maximiser may secure a higher starting salary than a classmate who stopped searching earlier. Yet maximisers can feel less happy with their choices, more troubled by regret and more likely to wonder about the options they did not take. The extra searching can buy a better result and a worse feeling about it.
 >
 > Part of the reason is that every choice now has a long shadow of alternatives. When there were three phones to choose from, comparing them was easy and finished quickly. With a hundred, there is always another one that might have been better, and the effort spent searching makes the chooser feel that the result ought to be perfect. Anything less feels like a failure, even when it is perfectly fine.
 >
@@ -2432,26 +2432,26 @@ Why: The example illustrates the first thing a library offers: space, which matt
 **Q1** (main_idea) What is the main idea of the passage?
 
 - (a) People should always choose the cheapest option.
-- (b) Searching for the very best often brings regret, and choosing by a good-enough standard works better for most decisions.  **← answer**
+- (b) Searching for the best can bring regret, so the effort spent choosing should match the importance of the decision.  **← answer**
 - (c) Satisficers have low standards.
 - (d) Students should accept the first job offer they receive.
 
-Line: “The problem may lie not in the options but in the goal of finding the very best.”
+Line: “The skill lies in matching effort to importance”
 
 Why: The second paragraph says satisficers can have very high standards, and the last advises accepting an offer that meets your standards, not simply the first.
 
-**Q2** (detail) According to the passage, what do maximisers often achieve?
+**Q2** (detail) What combination of outcomes does the example of the graduates illustrate?
 
 - (a) Better results, but less satisfaction with them.  **← answer**
 - (b) Worse results, but more satisfaction.
 - (c) Faster decisions.
 - (d) Fewer regrets.
 
-Line: “Maximisers often end up with objectively better options”
+Line: “The extra searching can buy a better result and a worse feeling about it.”
 
-Why: The third paragraph: 'The extra searching buys a better result and a worse feeling about it.'
+Why: A higher salary can coexist with lingering doubt about offers that were passed up.
 
-**Q3** (inference) Why does a large number of choices make people feel that a result 'ought to be perfect'?
+**Q3** (inference) Why might a chooser who read far more reviews feel particularly disappointed by a minor flaw?
 
 - (a) Shops promise perfect products.
 - (b) The long search makes them feel the effort should be repaid with a perfect choice, and another option always seems possible.  **← answer**
@@ -2484,13 +2484,13 @@ Line: “accepting an offer that meets those standards”
 
 Why: The last paragraph applies the idea to placement season.
 
-### `rd_repair` · The repair shop on the corner · draft · 454 words
+### `rd_repair` · The repair shop on the corner · approved · 468 words
 
-> In most Indian towns there is a small shop, sometimes no more than a counter under a staircase, where phones, mixers, fans and televisions are brought back to life. The person behind the counter may have no formal training in electronics. Yet with a soldering iron, a few spare parts and a great deal of patience, they fix devices that the manufacturer's service centre has declared beyond repair.
+> In many Indian towns there is a small shop, sometimes no more than a counter under a staircase, where phones, mixers, fans and televisions are brought back to life. The person behind the counter may have no formal training in electronics. Yet with a soldering iron, a few spare parts and a great deal of patience, they fix devices that the manufacturer's service centre has declared beyond repair.
 >
 > These shops survive because repair is often far cheaper than replacement. A cracked screen, a worn charging port or a burnt capacitor can make a device useless, though the rest of it works perfectly. Replacing one small part costs a fraction of a new device, and for many households that difference matters a great deal. The repair shop turns a large expense into a small one.
 >
-> Repair also keeps a surprising amount of waste out of landfills. Electronic waste contains metals that are valuable and others that are toxic, and much of it is handled unsafely when thrown away. A phone that is repaired and used for another three years is three years of new manufacturing avoided, along with the mining, energy and transport that a new phone requires.
+> Repair also keeps a surprising amount of waste out of landfills. Electronic waste contains metals that are valuable and others that are toxic, and much of it is handled unsafely when thrown away. If a repair lets someone use the same phone for three more years, it can delay the need for a replacement. Making a new phone requires raw materials, energy and transport, even if the old one still works apart from a single faulty part.
 >
 > Manufacturers have not always made this easy. Some devices are glued shut, use unusual screws or tie parts together with software so that a replacement from another source will not work. Official repair can be expensive, and spare parts and repair manuals are sometimes unavailable to independent shops. Campaigners in several countries have argued for a 'right to repair', asking that manufacturers make parts, tools and information available to everyone.
 >
@@ -2522,14 +2522,14 @@ Line: “A cracked screen, a worn charging port or a burnt capacitor can make a 
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why does a phone used for three more years mean 'three years of new manufacturing avoided'?
+**Q3** (inference) How could repairing one faulty part reduce demand for materials even if the owner eventually buys another phone?
 
-- (a) Repaired phones cannot be sold.
-- (b) The owner does not need a new phone in that time, so the mining, energy and transport for one are not needed.  **← answer**
-- (c) Factories close when phones are repaired.
-- (d) Repair shops make phones themselves.
+- (a) The repaired phone would need no further maintenance.
+- (b) Using it longer can reduce how often a replacement must be made.  **← answer**
+- (c) All its parts can then be reused indefinitely.
+- (d) Repair eliminates the cost of transporting spare parts.
 
-Line: “along with the mining, energy and transport that a new phone requires”
+Line: “If a repair lets someone use the same phone for three more years, it can delay the need for a replacement.”
 
 Why: Each extra year of use postpones buying a replacement, and with it the costs of making one.
 
@@ -2555,9 +2555,9 @@ Line: “This is the same loop that engineers use when debugging software”
 
 Why: The sixth paragraph describes the owner's loop and then names it as the engineer's loop too.
 
-### `rd_meetings` · Why meetings run long · draft · 454 words
+### `rd_meetings` · Why meetings run long · approved · 454 words
 
-> A meeting scheduled for an hour almost always takes an hour, even when the decision it was called to make could have been reached in fifteen minutes. A meeting scheduled for thirty minutes on the same topic often finishes in thirty. This pattern is so common that it has a name, borrowed from an old observation about government offices: work expands to fill the time available for its completion.
+> A meeting scheduled for an hour can easily take an hour, even when the decision it was called to make could have been reached in fifteen minutes. A meeting scheduled for thirty minutes on the same topic often finishes in thirty. A useful way to describe the pattern is that the amount of time we reserve for a task can influence how much time we take to do it.
 >
 > Part of the reason is that the time limit acts as a target rather than a ceiling. If an hour has been set aside, there seems no hurry to decide, so discussion wanders, points are repeated and side topics are raised. Nobody wants to be the person who ends a meeting early when everyone has blocked the time, and so the conversation expands to the edge of the slot.
 >
@@ -2576,9 +2576,9 @@ Why: The sixth paragraph describes the owner's loop and then names it as the eng
 - (a) Meetings should be banned at work.
 - (b) Work, including meetings, tends to fill the time given to it, so purpose, size and time limits should be set with care.  **← answer**
 - (c) Large teams are always inefficient.
-- (d) Government offices are slow.
+- (d) Written updates should replace every decision meeting.
 
-Line: “work expands to fill the time available for its completion”
+Line: “the amount of time we reserve for a task can influence how much time we take to do it”
 
 Why: The sixth paragraph says meetings are useful when people need to think together, so banning them goes too far.
 
@@ -2593,7 +2593,7 @@ Line: “ends when the decision is made”
 
 Why: It is stated in the third paragraph.
 
-**Q3** (inference) Why might people who attend a meeting only to listen still make it longer?
+**Q3** (inference) Why might a manager underestimate the cost of inviting six observers to a short decision meeting?
 
 - (a) They ask to leave early.
 - (b) They feel they should contribute something, so they add points of their own.  **← answer**
@@ -2608,8 +2608,8 @@ Why: Each contribution adds time, and the fourth paragraph shows how a round of 
 
 - (a) The meeting aims to use all the time set aside, instead of treating it as the most it may take.  **← answer**
 - (b) The meeting must end before the time limit.
-- (c) The meeting room has a low ceiling.
-- (d) Targets are discussed in the meeting.
+- (c) The meeting must reach its decision before a deadline is announced.
+- (d) The team treats the allotted time as a minimum that must be exceeded.
 
 Line: “If an hour has been set aside, there seems no hurry to decide”
 
@@ -2626,17 +2626,17 @@ Line: “an update that can be read in two minutes”
 
 Why: The sixth paragraph lists such an update among things a short written message can handle.
 
-### `rd_cooling` · Keeping cool before air conditioning · draft · 456 words
+### `rd_cooling` · Keeping cool before air conditioning · approved · 463 words
 
 > Long before electric fans and air conditioners, people in hot parts of India built houses that stayed bearable through long summers. Walking into an old courtyard house or a stone mansion in Rajasthan on a hot afternoon can still be a surprise: the air inside is noticeably cooler than the street outside, without a machine in sight. The cooling comes from the design itself.
 >
-> Thick walls are one part of the answer. Stone and mud absorb heat slowly during the day, so the inside stays cool until well after the outside has heated up. By the time the warmth reaches the inner rooms, it is evening, and the night air can carry it away. Thin modern walls, by contrast, pass heat through quickly, and rooms behind them warm up almost as fast as the day does.
+> Thick walls are one part of the answer. Thick stone or earthen walls can store heat and delay its passage into a room. Where days are hot and nights are cool, the warmth may reach the inner rooms only in the evening, when ventilation can carry it away. The timing matters as much as the thickness of the wall. A room used mainly in the afternoon may benefit even if the same wall releases warmth after the occupants leave for the day.
 >
 > Courtyards help in another way. Warm air rises out of an open courtyard, drawing cooler air in through rooms and corridors to replace it. In the morning the courtyard, shaded by the surrounding walls, holds a pocket of cool air from the night. Plants, and a small pool of water where there is one, cool the air further as water evaporates.
 >
 > Even the windows were designed for heat. Small openings high in the walls let hot air escape, while carved stone screens called jaalis broke the sunlight into small patches and let breezes pass through. Deep verandas and overhanging roofs kept direct sun off the walls during the hottest hours. Each feature did a small part of the work, and together they did a great deal.
 >
-> Many modern buildings ignore these lessons. Large glass fronts, thin walls and sealed windows are cheap to build and look modern, but they trap heat and rely on air conditioning to make them usable. The result is high electricity bills, and the heat pumped out of air-conditioned buildings warms the streets around them, making the city hotter for everyone outside.
+> Many modern buildings ignore these lessons. Large unshaded glass fronts may admit enough heat to make a room uncomfortable, especially if the building has no way of letting hot air escape. The result is high electricity bills, and the heat pumped out of air-conditioned buildings warms the streets around them, making the city hotter for everyone outside.
 >
 > Architects have begun to return to some older ideas, combined with new materials. Shaded windows, light-coloured roofs that reflect sunlight, walls that store and release heat slowly, and layouts that let air flow through rooms all reduce the need for machines. None of these ideas is new. What is new is the willingness to treat them as engineering rather than as old-fashioned decoration.
 >
@@ -2656,13 +2656,13 @@ Why: The passage explains walls, courtyards and windows, then what modern buildi
 **Q2** (detail) According to the passage, how do thick walls help keep a house cool?
 
 - (a) They reflect all sunlight.
-- (b) They absorb heat slowly, so the inside stays cool until evening, when night air can carry the heat away.  **← answer**
+- (b) They can store heat and delay the warming of the rooms inside.  **← answer**
 - (c) They contain water pipes.
 - (d) They block all breezes.
 
-Line: “Stone and mud absorb heat slowly during the day”
+Line: “Thick stone or earthen walls can store heat and delay its passage into a room.”
 
-Why: It is explained in the second paragraph.
+Why: A delay in heat reaching the interior can allow cooler evening air to remove it.
 
 **Q3** (inference) Why would a house cooled by its design 'keep working when the electricity fails'?
 
@@ -2686,26 +2686,26 @@ Line: “What is new is the willingness to treat them as engineering rather than
 
 Why: The paragraph lists features that 'reduce the need for machines': their value is in what they do, not how they look.
 
-**Q5** (application) According to the last paragraph, what should a designer ask before reaching for a larger machine?
+**Q5** (application) A designer is choosing how to cool a sunlit workshop. Which question best applies the final paragraph?
 
 - (a) How much the machine costs.
-- (b) Whether the shape of the thing itself could do some of the work.  **← answer**
+- (b) Could changing the shape of the roof shade the windows and reduce the cooling load?  **← answer**
 - (c) Which company makes the best machines.
 - (d) How old the design is.
 
 Line: “it is worth asking whether the shape of the thing itself could do some of the work”
 
-Why: It is the paragraph's own advice: a problem can sometimes be designed away.
+Why: Shaping the roof to reduce direct sunlight asks the structure to do part of the work before adding power.
 
-### `rd_forecast` · What a chance of rain means · draft · 470 words
+### `rd_forecast` · What a chance of rain means · approved · 479 words
 
-> A weather forecast that says there is a sixty per cent chance of rain tomorrow is one of the most commonly misunderstood statements people hear. Some think it means rain will fall over sixty per cent of the area; others, that it will rain for sixty per cent of the day. Neither is right. It means that, on days with conditions like tomorrow's, rain falls at a given place about six times out of ten.
+> Imagine a forecast for a particular town square over the next day. It gives a sixty per cent chance of measurable rain at that spot. Such a forecast is easy to misread. Some think it means rain will fall over sixty per cent of the area; others, that it will rain for sixty per cent of the day. Neither is right. It means that, on days with conditions like tomorrow's, rain falls at a given place about six times out of ten.
 >
-> Forecasts are built this way because the atmosphere cannot be predicted exactly. Forecasters run computer models of the weather many times, each starting from slightly different measurements, because the measurements themselves are never perfect. If most runs produce rain, the chance is high; if they disagree, it is lower. The percentage is an honest summary of that uncertainty.
+> Forecasts are built this way because the atmosphere cannot be predicted exactly. Forecasters run computer models of the weather many times, each starting from slightly different measurements, because the measurements themselves are never perfect. A spread of outcomes helps forecasters judge the uncertainty in their starting assumptions. The percentage is an honest summary of that uncertainty.
 >
 > People often judge a forecast unfairly. If it said sixty per cent and the day stayed dry, they say the forecast was wrong. But a sixty per cent chance means it will stay dry on about four days out of ten that look like this one. A single dry day cannot show that the forecast was wrong, any more than a single coin landing on heads shows that the coin is unfair.
 >
-> The right way to judge a forecaster is over many forecasts. If, across all the days they gave sixty per cent, it rained on roughly six in ten, the forecaster is well calibrated, and their numbers can be trusted. If it rained on only three in ten, they are overstating the risk. This kind of checking is how weather services improve their models year after year.
+> The right way to judge a forecaster is over many forecasts. If, across all the days they gave sixty per cent, it rained on roughly six in ten, the forecaster is well calibrated, for this particular probability, though other percentages still need checking. If it rained on only three in ten, they are overstating the risk. This kind of checking is how weather services improve their models year after year.
 >
 > Useful decisions come from combining the chance with the cost of being wrong. A twenty per cent chance of rain may not justify carrying an umbrella on a short walk, but it may well justify moving a wedding out of an open field. The same chance leads to different actions because the consequences differ. A forecast gives the odds; the person deciding must supply the stakes.
 >
@@ -2735,12 +2735,12 @@ Line: “each starting from slightly different measurements, because the measure
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) A forecaster said 'sixty per cent chance of rain' and the day stayed dry. What follows, according to the passage?
+**Q3** (inference) Two forecasters each give rain a sixty per cent chance for a day that stays dry. What can we conclude about their reliability?
 
-- (a) The forecast was wrong.
-- (b) That day alone cannot show the forecast was wrong, since dry days are expected about four times in ten.  **← answer**
-- (c) The forecaster should be replaced.
-- (d) It will rain the next day instead.
+- (a) Both forecasters consistently overestimate rain.
+- (b) We cannot judge either forecaster's calibration on that one outcome.  **← answer**
+- (c) Their forecasts must be equally reliable over time.
+- (d) Both should predict rain for the next day.
 
 Line: “A single dry day cannot show that the forecast was wrong”
 
@@ -2768,15 +2768,15 @@ Line: “A forecast gives the odds; the person deciding must supply the stakes.�
 
 Why: The fifth paragraph uses this very chance to show that the same odds lead to different actions.
 
-### `rd_qwerty` · Why the keyboard looks the way it does · draft · 456 words
+### `rd_qwerty` · Why the keyboard looks the way it does · approved · 462 words
 
-> The letters on almost every keyboard in the world begin, along the top row, with Q, W, E, R, T and Y. Few people have ever asked why. The arrangement is not the easiest to learn, nor, by many accounts, the fastest to type on. It is simply the one everybody uses, and that turns out to be the most important fact about it.
+> On many English-language keyboards the top row of letters starts with Q, W, E, R, T and Y. Few people have ever asked why. Whether that arrangement is the easiest to learn or the fastest to type on is disputed. It is simply very widely used, and that turns out to be the most important fact about it.
 >
 > The layout dates from the early days of mechanical typewriters in the nineteenth century. It is often said that the letters were arranged to slow typists down so the machines would not jam, though historians disagree about how true this is. What is clear is that the arrangement was settled for the machines and needs of that time, not for the computers and phones on which most typing now happens.
 >
-> Other layouts have been designed since, some arranged so that the most common letters sit under the strongest fingers. Their supporters claim they are more comfortable and somewhat faster. Yet they have never come close to replacing the familiar arrangement. The reason is not that the new layouts are worse, but that switching has costs that no single person can avoid.
+> Other layouts have been designed since, some arranged so that the most common letters sit under the strongest fingers. Their supporters claim they are more comfortable and somewhat faster. Yet they have never come close to replacing the familiar arrangement. One reason is that switching has costs even for someone who prefers the alternative.
 >
-> Consider what a switch would require. Millions of people have spent years learning to type without looking, and that skill would be lost overnight. Every shared computer in an office or library would need to suit everyone at once. Training courses, manuals and keyboards would all need replacing. For any one person, learning a new layout means being slow and frustrated for months, while everyone around them continues with the old one.
+> Consider what a switch would require. Millions of people have spent years learning to type without looking, and those familiar finger movements would not transfer unchanged to a new arrangement. Every shared computer in an office or library would need to suit everyone at once. A software setting can change what the keys type, but the printed labels may still show the old arrangement. Training materials and shared equipment would have to accommodate users with different habits. Even in a single office, colleagues might switch desks several times a week.
 >
 > Economists call this kind of situation path dependence: a choice made early, for reasons that may no longer matter, shapes what is possible later because so much gets built on top of it. Once enough people, machines and habits depend on a standard, its value comes less from its own design than from the fact that everybody already uses it. Being shared becomes its greatest strength.
 >
@@ -2802,20 +2802,20 @@ Why: The keyboard is the main example; the passage is about path dependence, wit
 - (c) Who invented the keyboard.
 - (d) How many people use the layout.
 
-Line: “historians disagree about how true this is”
+Line: “It is often said that the letters were arranged to slow typists down so the machines would not jam, though historians disagree about how true this is.”
 
 Why: The second paragraph reports the jamming story and the disagreement about it.
 
-**Q3** (inference) Why has no better layout replaced the familiar one?
+**Q3** (inference) Why might even an office that can switch layouts with a software setting retain its current layout?
 
 - (a) The newer layouts are much worse.
-- (b) Switching would cost people their typing habits and mean replacing shared equipment, a cost nobody can avoid alone.  **← answer**
+- (b) Staff have learned particular movements and shared keyboards may show conflicting labels.  **← answer**
 - (c) Keyboards cannot be manufactured differently.
 - (d) The law forbids other layouts.
 
-Line: “switching has costs that no single person can avoid”
+Line: “A software setting can change what the keys type, but the printed labels may still show the old arrangement.”
 
-Why: The third paragraph says the new layouts are not worse; the fourth lists the costs of switching.
+Why: Changing the setting does not retrain users or change printed labels, so switching can still disrupt work.
 
 **Q4** (vocabulary) What does 'being shared becomes its greatest strength' mean?
 
@@ -2832,16 +2832,16 @@ Why: The sentence before it explains the phrase.
 
 - (a) Choose quickly and change it later if needed.
 - (b) Choose carefully now, since the format may stay in use for decades and be costly to change.  **← answer**
-- (c) Copy the keyboard layout.
+- (c) Optimise only for the first company that will use it.
 - (d) Let each company use its own format.
 
 Line: “Choosing carefully at the start is far cheaper than trying to change course once a whole system depends on the choice.”
 
 Why: The last paragraph names data formats as exactly this kind of choice.
 
-### `rd_multitasking` · The myth of multitasking · draft · 469 words
+### `rd_multitasking` · The myth of multitasking · approved · 467 words
 
-> Many students study with a phone beside the book, a chat window open and music playing, and feel that they are getting several things done at once. It certainly feels efficient. But for tasks that need thought, the mind does not really work on two things at once. What feels like multitasking is usually rapid switching, and each switch has a cost that is easy to miss.
+> Many students study with a phone beside the book, a chat window open and music playing, and feel that they are getting several things done at once. It certainly feels efficient. But for tasks that need thought, it is often difficult to keep attention on both activities at once. What feels like multitasking is usually rapid switching, and each switch has a cost that is easy to miss.
 >
 > When attention moves from one task to another, it takes time to settle. The mind has to recall where it was, what it was trying to do and what the next step was. For a simple task this takes a moment; for a hard problem, such as a proof or a tricky piece of code, it can take several minutes to rebuild the chain of thought. A quick look at a message can cost far more time than the look itself.
 >
@@ -2849,7 +2849,7 @@ Why: The last paragraph names data formats as exactly this kind of choice.
 >
 > Some combinations do work. People can walk and talk, or listen to music while doing a routine task, because one of the activities needs little attention. The trouble arises when both tasks demand thought: reading while following a conversation, or writing while answering messages. Then the two compete for the same limited attention, and both are done worse than either would be alone.
 >
-> Oddly, people who switch tasks often believe they are especially good at it. The feeling of being busy is mistaken for being productive, and the small rewards of each new message keep the habit going. When their work is compared with work done in focused blocks, the switchers usually turn out to have done less, and done it less well, than they thought.
+> Oddly, people who switch tasks often believe they are especially good at it. The feeling of being busy is mistaken for being productive, and the small rewards of each new message keep the habit going. A student who has been busy all afternoon may find that very little of the hardest problem is actually finished, despite having cleared every message.
 >
 > The practical alternative is to batch similar tasks and protect blocks of focused time. Reading or problem-solving can be done in uninterrupted sessions of thirty to ninety minutes, with the phone in another room and notifications off. Messages can be answered together at set times. The total time spent may be the same, but far less of it is lost to the cost of starting again.
 >
@@ -2858,13 +2858,13 @@ Why: The last paragraph names data formats as exactly this kind of choice.
 **Q1** (main_idea) What is the main point of the passage?
 
 - (a) Students should never listen to music.
-- (b) Doing two thoughtful tasks at once is really switching between them, which costs time and quality; focused blocks work better.  **← answer**
+- (b) Switching between demanding tasks can cost time and quality, so focused blocks can work better.  **← answer**
 - (c) Phones should be banned in colleges.
 - (d) Some people are naturally good at multitasking.
 
 Line: “What feels like multitasking is usually rapid switching, and each switch has a cost that is easy to miss.”
 
-Why: The fourth paragraph says music with a routine task is fine, and the fifth says those who think they are good at switching usually are not.
+Why: Switching requires rebuilding a line of thought. Routine activities are a contrast, and protected study blocks reduce repeated restarts.
 
 **Q2** (detail) According to the passage, which combination of activities can work?
 
@@ -2877,7 +2877,7 @@ Line: “listen to music while doing a routine task”
 
 Why: The fourth paragraph says it works because one of the activities needs little attention; the others pair two tasks that both need thought.
 
-**Q3** (inference) Why can a quick look at a message cost 'far more time than the look itself'?
+**Q3** (inference) Why might the same brief interruption cost more during a proof than during a routine filing task?
 
 - (a) Messages are usually long.
 - (b) After the look, the mind has to rebuild its chain of thought, which can take minutes for a hard problem.  **← answer**
@@ -2906,19 +2906,19 @@ Why: The last paragraph rejects 'old-fashioned' outright and calls it 'learning'
 - (c) Study two subjects at the same time.
 - (d) Study only late at night.
 
-Line: “Messages can be answered together at set times.”
+Line: “Reading or problem-solving can be done in uninterrupted sessions of thirty to ninety minutes, with the phone in another room and notifications off. Messages can be answered together at set times.”
 
 Why: This is the sixth paragraph's practical alternative.
 
-### `rd_passwords` · Why we reuse passwords · draft · 457 words
+### `rd_passwords` · Why we reuse passwords · approved · 453 words
 
-> Security experts have repeated the same advice for years: use a different, strong password for every account. Most people know this advice, and most people ignore it. They use the same few passwords everywhere, often variations on a name, a date or a favourite word. It is tempting to call this carelessness, but it is better understood as a reasonable response to an unreasonable demand.
+> Security experts have repeated the same advice for years: use a different, strong password for every account. Many people know this advice yet still use the same few passwords everywhere, often variations on a name, a date or a favourite word. It is tempting to call this carelessness, but it is better understood as a reasonable response to an unreasonable demand.
 >
-> The average person now has dozens of accounts, for email, banking, shopping, college portals, games and countless apps. Remembering a different, random password for each is beyond almost anyone's memory. Faced with an impossible task, people do what humans always do: they find a shortcut. Reusing a password is that shortcut, and it saves real effort every single day. The cost, when it comes, arrives later and somewhere else, which makes it easy to ignore.
+> One student may have dozens of accounts, for email, banking, shopping, college portals, games and countless apps. Remembering a different, random password for each is beyond almost anyone's memory. Faced with an impossible task, people do what humans always do: they find a shortcut. Reusing a password is that shortcut, and it saves real effort every single day. The cost, when it comes, arrives later and somewhere else, which makes it easy to ignore.
 >
-> The danger lies in how one leak spreads. When a website is hacked, its list of usernames and passwords may be published or sold. Attackers then try those same combinations on other services, such as email and banking, using automated tools that can test millions of logins. A password reused on a small, poorly protected website can open the door to an important account elsewhere.
+> The danger lies in how one leak spreads. When a website is hacked, its list of usernames and passwords may be published or sold. Attackers then try those same combinations on other services, such as email and banking, putting other accounts that share those details at risk. A password reused on a small, poorly protected website can open the door to an important account elsewhere.
 >
-> This is why the important accounts matter most. An email account is especially valuable to an attacker, because it is usually where password reset links are sent. Whoever controls someone's email can often take over most of their other accounts. Protecting it with a unique password and a second step of verification, such as a code sent to a phone, removes a large share of the risk.
+> This is why the important accounts matter most. An email account is especially valuable to an attacker, because it is usually where password reset links are sent. Access to a mailbox may therefore put other accounts linked to it at risk. Protecting it with a unique password and a second step of verification, such as a code sent to a phone, removes a large share of the risk.
 >
 > Password managers offer a practical way out. They generate a strong, different password for each account, store them securely and fill them in automatically, so that the user needs to remember only one strong master password. They are not perfect, and they concentrate risk in one place, but for most people they are far safer than reusing a handful of familiar words.
 >
@@ -2948,16 +2948,16 @@ Line: “it is usually where password reset links are sent”
 
 Why: It is stated in the fourth paragraph.
 
-**Q3** (inference) How can a password reused on a small website put a bank account at risk?
+**Q3** (inference) Why does a student benefit from giving the college portal and email account different passwords?
 
-- (a) Small websites share passwords with banks.
-- (b) If the small site is hacked, attackers can try the same login on other services, including the bank.  **← answer**
-- (c) Banks check passwords on other sites.
-- (d) Small websites are owned by banks.
+- (a) It prevents the college portal from ever losing data.
+- (b) A password exposed by one service would not also be the password for the other.  **← answer**
+- (c) It eliminates the need to protect the email account.
+- (d) It makes the student's email address private.
 
 Line: “Attackers then try those same combinations on other services”
 
-Why: The third paragraph describes the leak spreading: the same username and password tried elsewhere by automated tools.
+Why: The danger described depends on reusing the same details. A unique password limits the impact of a leak at another site.
 
 **Q4** (attitude) What is the writer's view of password managers?
 
@@ -2966,7 +2966,7 @@ Why: The third paragraph describes the leak spreading: the same username and pas
 - (c) They are the only safe choice, and only for experts.
 - (d) They should be banned because they concentrate risk.
 
-Line: “They are not perfect, and they concentrate risk in one place, but for most people they are far safer”
+Line: “They are not perfect, and they concentrate risk in one place, but for most people they are far safer than reusing a handful of familiar words.”
 
 Why: The writer names the drawback and still recommends them as a practical way out.
 
@@ -2981,7 +2981,7 @@ Line: “It is more useful to ask why the secure path was harder than the insecu
 
 Why: The last paragraph turns the lesson to software builders: blaming users is easy, redesigning the path is useful.
 
-### `rd_used_books` · The second life of a textbook · draft · 472 words
+### `rd_used_books` · The second life of a textbook · approved · 473 words
 
 > At the end of every semester, piles of textbooks change hands outside colleges. Seniors sell to juniors, small shops buy and resell, and some books pass through four or five owners before they fall apart. This informal market rarely gets much attention, yet it saves students a great deal of money and quietly teaches some useful lessons about how prices are set.
 >
@@ -2993,7 +2993,7 @@ Why: The last paragraph turns the lesson to software builders: blaming users is 
 >
 > The market depends heavily on trust and information. Buyers cannot easily check whether pages are missing or whether the edition matches the syllabus, and sellers know more about the book than buyers do. This kind of gap, where one side knows more than the other, appears in many markets, from used cars to second-hand phones, and it explains why buyers often pay less than an honest seller's book is worth.
 >
-> Online groups and college notice boards have made the market more efficient. A student can now post a photograph, the edition number and the price, and reach hundreds of buyers in minutes. Better information narrows the gap between buyer and seller, and prices settle closer to what the books are really worth. Some colleges also run book banks that lend textbooks for a semester for a small deposit.
+> Online groups and college notice boards have made the market more efficient. A student can now post a photograph, the edition number and the price, and reach potential buyers beyond their own class. Better information narrows the gap between buyer and seller, and prices settle closer to what the books are really worth. Some colleges also run book banks that lend textbooks for a semester for a small deposit.
 >
 > There is a small lesson in economics here, available to any student who has bought or sold a used book. Prices reflect timing, information and trust as much as the object itself. And a market that seems minor, carried out with cash on a pavement, can make a real difference to how much a degree costs and who can afford to study comfortably.
 
@@ -3004,7 +3004,7 @@ Why: The last paragraph turns the lesson to software builders: blaming users is 
 - (c) Why publishers release new editions.
 - (d) How to write notes in a textbook.
 
-Line: “quietly teaches some useful lessons about how prices are set”
+Line: “Prices reflect timing, information and trust as much as the object itself.”
 
 Why: New editions and margin notes are parts of the story; the last paragraph states the lesson about timing, information and trust.
 
@@ -3026,9 +3026,9 @@ Why: It is stated in the second paragraph.
 - (c) Honest sellers ask for less.
 - (d) Old books lose all their value.
 
-Line: “sellers know more about the book than buyers do”
+Line: “Buyers cannot easily check whether pages are missing or whether the edition matches the syllabus, and sellers know more about the book than buyers do”
 
-Why: Not knowing whether pages are missing, the buyer discounts every book, honest or not.
+Why: If a buyer cannot tell which copies have defects, the risk of a bad purchase may reduce the offer even for a sound copy.
 
 **Q4** (attitude) How does the writer present the debate about frequent new editions?
 
@@ -3048,11 +3048,11 @@ Why: The writer gives both sides without choosing between them, then turns to th
 - (c) Students discuss books in class.
 - (d) The author answers questions.
 
-Line: “Underlined passages, notes in the margin and a senior's summary written on the inside cover”
+Line: “Underlined passages, notes in the margin and a senior's summary written on the inside cover can save hours, or mislead badly if the earlier reader misunderstood.”
 
 Why: The 'conversation' is with the earlier reader, through the marks they left.
 
-### `rd_asking_questions` · The craft of asking a good question · draft · 470 words
+### `rd_asking_questions` · The craft of asking a good question · approved · 470 words
 
 > Most interview advice is about answering questions, but the questions a candidate asks can matter just as much. Near the end of many interviews comes the invitation: 'Do you have any questions for us?' A surprising number of candidates say no, or ask something they could have found on the company's website in a minute. Both answers waste a chance to show how the candidate thinks.
 >
@@ -3108,30 +3108,30 @@ Why: The precise question is praised for pinpointing the gap; the vague one give
 - (c) It should be the first question asked.
 - (d) It shows the candidate is well prepared.
 
-Line: “though they are perfectly reasonable things to discuss once an offer is near”
+Line: “Asking about salary or leave in the first conversation can suggest that these are the candidate's main interests, though they are perfectly reasonable things to discuss once an offer is near”
 
 Why: The sixth paragraph is about timing, not about whether salary may be discussed at all.
 
-**Q5** (application) An interviewer mentions that the team is growing. Which question would make the impression the passage describes?
+**Q5** (application) An interviewer mentions that the team has just begun mentoring new recruits. Which follow-up best shows attention to that detail?
 
 - (a) What is the salary for this role?
-- (b) What kind of problems is the team growing to solve?  **← answer**
+- (b) How do mentors help new recruits tackle their first project?  **← answer**
 - (c) What does your company do?
 - (d) How many days of leave do I get?
 
 Line: “what kind of problems is it growing to solve?”
 
-Why: The last paragraph gives this as a question that grows out of the conversation and shows attention.
+Why: Like the question about team growth, this question develops a detail just heard and asks about the work itself.
 
-### `rd_crop_mix` · Why farmers do not grow just one crop · draft · 499 words
+### `rd_crop_mix` · Why farmers do not grow just one crop · approved · 527 words
 
 > From a train window, a field of a single crop stretching to the horizon looks efficient. One crop means one set of tools, one kind of knowledge and one market to sell in. Yet many small farmers in India deliberately grow several crops on the same land, sometimes in the same field, and they often have good reasons. Their choices say a lot about how to live with uncertainty.
 >
-> The first reason is risk. A single crop can be ruined by one bad season, one pest or one collapse in its price. A farmer who grows a cereal, a pulse and a vegetable is unlikely to lose all three at once. The total harvest in a good year may be a little lower than a single well-chosen crop would give, but the bad years are far less disastrous. For a family with little savings, avoiding disaster matters more than maximising the average.
+> The first reason is risk. A single crop can be ruined by one bad season, one pest or one collapse in its price. A farmer who grows a cereal, a pulse and a vegetable may still harvest two if a pest attacks just one. The total harvest in a good year may be a little lower than a single well-chosen crop would give, but a poor year for one crop can be less disastrous. For a family with very little money in reserve, avoiding disaster matters more than maximising the average.
 >
-> The second is the soil. Growing the same crop year after year can draw the same nutrients out of the soil and let pests that feed on that crop build up. Rotating crops, or growing some together, can break this cycle. Pulses, for example, add nitrogen to the soil through their roots, which benefits the crop that follows them. The mix is not only a hedge against bad luck; it can make the land itself healthier.
+> The second is the soil. Growing the same crop year after year can draw the same nutrients out of the soil and let pests that feed on that crop build up. Rotating crops, or growing some together, can break this cycle. For example, a pulse crop can leave nitrogen in its roots and other plant remains. As these break down in the soil, some of that nitrogen may become available to the next crop. The mix is not only a hedge against bad luck; it can make the land itself healthier.
 >
-> There is also the household to feed. A farmer who grows only a cash crop must buy almost all of the family's food, and is exposed if food prices rise while the crop's price falls. Growing some food crops alongside means that, whatever the market does, the family eats. Many farmers keep a small patch for this purpose even when most of their land goes to a crop grown for sale.
+> There is also the household to feed. A farmer who grows only a cash crop must buy almost all of the family's food, and is exposed if food prices rise while the crop's price falls. Growing some food crops alongside can reduce the family's dependence on market prices when those food crops do well. Many farmers keep a small patch for this purpose even when most of their land goes to a crop grown for sale.
 >
 > Specialising has real advantages too, and many farmers do it. A single crop can be cheaper to grow at scale, easier to sell in bulk and better suited to machines. Where irrigation is reliable, crop insurance is available and markets are close, the case for specialising grows stronger. The right mix depends on how much risk a farmer can afford to carry.
 >
@@ -3150,25 +3150,25 @@ Line: “Their choices say a lot about how to live with uncertainty.”
 
 Why: The passage gives the farmers' reasons, then links them to investing and to careers.
 
-**Q2** (detail) According to the passage, how do pulses benefit the crop that follows them?
+**Q2** (detail) How can a pulse crop help the crop that follows it, according to the passage?
 
 - (a) They keep pests away.
-- (b) They add nitrogen to the soil through their roots.  **← answer**
+- (b) Nitrogen in its plant remains may become available as they break down.  **← answer**
 - (c) They provide shade.
 - (d) They use less water.
 
-Line: “Pulses, for example, add nitrogen to the soil through their roots”
+Line: “As these break down in the soil, some of that nitrogen may become available to the next crop.”
 
-Why: It is stated in the third paragraph.
+Why: The passage identifies nitrogen released from the remains of the previous crop as a possible benefit.
 
-**Q3** (inference) Why might a family with little savings prefer a mix of crops even if it gives a slightly lower harvest in good years?
+**Q3** (inference) Which consideration might make a household with very little money in reserve turn down a slightly higher average yield from a single crop?
 
 - (a) Mixed crops are easier to sell.
-- (b) Avoiding a disastrous year matters more to them than a slightly higher average.  **← answer**
+- (b) The family may be unable to absorb a season in which the single crop fails.  **← answer**
 - (c) The government requires it.
 - (d) Mixed crops grow faster.
 
-Line: “For a family with little savings, avoiding disaster matters more than maximising the average.”
+Line: “For a family with very little money in reserve, avoiding disaster matters more than maximising the average.”
 
 Why: Without savings, one ruined season can be catastrophic, so protection against the worst year outweighs a better average.
 
@@ -3179,7 +3179,7 @@ Why: Without savings, one ruined season can be catastrophic, so protection again
 - (c) It is only for large companies.
 - (d) It should be banned.
 
-Line: “Specialising has real advantages too, and many farmers do it.”
+Line: “Where irrigation is reliable, crop insurance is available and markets are close, the case for specialising grows stronger.”
 
 Why: The fifth paragraph gives the case for specialising and the conditions that strengthen it.
 
@@ -3192,19 +3192,19 @@ Why: The fifth paragraph gives the case for specialising and the conditions that
 
 Line: “Building a few related skills, while still going deep in one”
 
-Why: The paragraph adds that diversifying 'is not about doing everything', which rules out the first option.
+Why: The student keeps one area of depth while adding related skills that could help if demand changes. Trying to learn everything misses that balance.
 
-### `rd_notes` · Notes by hand and notes by keyboard · draft · 451 words
+### `rd_notes` · Notes by hand and notes by keyboard · approved · 452 words
 
-> In many lecture halls, a row of laptops glows while a few students write in notebooks. The laptop users can type almost every word the lecturer says. The notebook users cannot keep up and must decide what to write down. It seems obvious that the typists end up with better notes. Yet when students are tested later on what they understood, the advantage often goes the other way.
+> In many lecture halls, a row of laptops glows while a few students write in notebooks. The laptop users can type almost every word the lecturer says. The notebook users cannot keep up and must decide what to write down. It seems obvious that the typists end up with better notes. Yet the student with a shorter set of notes may have done more work to understand the argument.
 >
 > The explanation lies in what each method makes the student do. Typing is fast enough to record a lecture nearly word for word, and that is exactly what many students do, transcribing without thinking much about meaning. Writing by hand is slower, so the writer is forced to listen, decide what matters, and put it in their own words. That act of choosing and rephrasing is itself a form of learning.
 >
-> Several studies comparing the two have suggested that hand-written notes are shorter but more useful for understanding ideas, while typed notes contain more words but less processing. When typists were asked to avoid copying word for word, many still did, because the habit is hard to resist when the keyboard can keep up. Having every word on the page also felt safer, even when it helped less.
+> Imagine a lecturer comparing two ways of scheduling a project. One student types every sentence of the comparison. Another writes a short heading for each method and notes the trade-off between them. The first student has more words to search later. The second has already had to decide which difference matters. A complete transcript can feel reassuring even if the student has yet to identify the point of the comparison.
 >
 > None of this means laptops are useless for notes. Typed notes are easier to search, edit, share and keep organised, and for students with certain disabilities they may be the only practical choice. The problem is not the keyboard itself but the temptation it creates. A student who types in their own words, summarising rather than transcribing, can gain much of the benefit of handwriting.
 >
-> The laptop also brings distraction. A notebook does not receive messages or open new tabs. Classroom studies have suggested that a laptop open to other things affects not only its owner but also the students sitting behind, who can see its screen. A device meant for notes easily becomes a window onto everything else.
+> The laptop also brings distraction. A notebook does not receive messages or open new tabs. A video playing on a laptop can draw the attention of the students sitting behind its owner as well as that of the owner. A device meant for notes easily becomes a window onto everything else.
 >
 > The most important step may come after the lecture rather than during it. Notes reviewed and rewritten within a day, with gaps filled and questions marked, are far more useful than notes that are never opened again. Whether a student writes or types, the learning happens in the effort to make sense of the material, and that effort can happen at any stage.
 >
@@ -3232,16 +3232,16 @@ Line: “Typed notes are easier to search, edit, share and keep organised”
 
 Why: It is stated in the fourth paragraph.
 
-**Q3** (inference) Why do typists often copy a lecture word for word even when asked not to?
+**Q3** (inference) Why might the student with fewer notes on scheduling find it easier to compare the methods immediately after class?
 
-- (a) They do not understand the lecture.
-- (b) The keyboard is fast enough to keep up, so the habit of transcribing is hard to resist.  **← answer**
-- (c) Lecturers ask them to.
-- (d) Their laptops copy automatically.
+- (a) Shorter notes always contain fewer factual mistakes.
+- (b) Organising the contrast required identifying the crucial difference during the lecture.  **← answer**
+- (c) The lecturer gave that student an extra example.
+- (d) Typing prevents a student from organising ideas.
 
-Line: “the habit is hard to resist when the keyboard can keep up”
+Line: “The second has already had to decide which difference matters.”
 
-Why: Speed makes copying possible, and the third paragraph says the habit persisted even after the instruction.
+Why: The student who identified the trade-off has already done part of the reasoning required for a comparison.
 
 **Q4** (purpose) Why does the writer mention the students sitting behind a laptop user?
 
@@ -3250,7 +3250,7 @@ Why: Speed makes copying possible, and the third paragraph says the habit persis
 - (c) To argue that laptop screens are too bright.
 - (d) To show that students share notes.
 
-Line: “affects not only its owner but also the students sitting behind, who can see its screen”
+Line: “A video playing on a laptop can draw the attention of the students sitting behind its owner as well as that of the owner.”
 
 Why: The example widens the cost of distraction beyond the owner.
 
@@ -3265,7 +3265,7 @@ Line: “A student who types in their own words, summarising rather than transcr
 
 Why: It combines the fourth paragraph's advice with the sixth's: review within a day.
 
-### `rd_sleep` · Sleep and learning · draft · 461 words
+### `rd_sleep` · Sleep and learning · approved · 472 words
 
 > Students preparing for an important exam often treat sleep as the first thing to sacrifice. An extra three hours of study at night seems like a clear gain, while the cost, feeling a little tired the next day, seems small. Yet a good deal of research on memory suggests that this trade is often a poor one, because sleep is not simply time away from learning. It is part of how learning works.
 >
@@ -3275,9 +3275,9 @@ Why: It combines the fourth paragraph's advice with the sixth's: review within a
 >
 > Lack of sleep, by contrast, affects attention, mood and judgement. A tired student reads the same paragraph three times without taking it in, makes careless errors in calculations and finds it harder to stay calm under pressure. An exam taken after a night of little sleep tests not only what the student knows but how well a tired brain can retrieve it, and the second can undo much of the first.
 >
-> This does not mean that every late night is a mistake. Sometimes there is no alternative, and occasional short nights do little lasting harm. The problem is a pattern of cutting sleep to make room for study, which tends to produce diminishing returns: each extra hour awake is less productive than the last, while the cost to the next day keeps rising.
+> This does not mean that every late night is a mistake. A student may have an unavoidable deadline, and a single difficult evening does not determine an entire term's results. The problem is a pattern of cutting sleep to make room for study, which tends to produce diminishing returns: each extra hour awake is less productive than the last, while the cost to the next day keeps rising.
 >
-> A more effective plan usually spreads study over many days, with regular sleep, rather than concentrating it in the final nights. Material reviewed several times, with sleep in between, is remembered far better than material crammed once. The total hours may be similar, but their effect is very different, because each night of sleep helps to fix what was learned that day.
+> A more effective plan usually spreads study over many days, with regular sleep, rather than concentrating it in the final nights. Material reviewed several times, with sleep in between, may be easier to recall than material studied just once in a rush. The total hours may be similar, but their effect is very different, because each night of sleep helps to fix what was learned that day.
 >
 > The same applies to interview preparation. A candidate who practises for weeks and sleeps well before the interview is likely to think more clearly than one who stays up all night revising answers. The final night is better spent resting than learning something new, so that the mind can bring everything it already knows into the room the next morning.
 
@@ -3288,9 +3288,9 @@ Why: It combines the fourth paragraph's advice with the sixth's: review within a
 - (c) Exams should be held in the afternoon.
 - (d) Late nights always ruin exam results.
 
-Line: “It is part of how learning works.”
+Line: “this trade is often a poor one, because sleep is not simply time away from learning. It is part of how learning works.”
 
-Why: The fifth paragraph says occasional short nights do little lasting harm, so 'always' is wrong.
+Why: The passage links sleep to retaining and retrieving material. It describes a trade-off without predicting the result of every exam.
 
 **Q2** (detail) According to the passage, what happens to new information during the day?
 
@@ -3299,11 +3299,11 @@ Why: The fifth paragraph says occasional short nights do little lasting harm, so
 - (c) It is all forgotten by evening.
 - (d) It becomes clearer over time without sleep.
 
-Line: “new information is held in a fragile form”
+Line: “new information is held in a fragile form. Much of it is lost unless it is consolidated”
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why might an exam taken after a sleepless night not show what a student really knows?
+**Q3** (inference) Two students know the material equally well. Why might the one who stayed awake all night perform worse on the same paper?
 
 - (a) The questions are harder in the morning.
 - (b) A tired brain retrieves knowledge less well, so the exam also tests tiredness.  **← answer**
@@ -3318,7 +3318,7 @@ Why: The fourth paragraph says the tiredness can undo much of what the student k
 
 - (a) Each extra hour of late study gives less benefit than the one before.  **← answer**
 - (b) Students do worse every year.
-- (c) Books are returned to the library late.
+- (c) Time spent revising earlier material increases each evening.
 - (d) Sleep becomes less useful over time.
 
 Line: “each extra hour awake is less productive than the last”
@@ -3336,19 +3336,19 @@ Line: “The final night is better spent resting than learning something new”
 
 Why: The last paragraph applies the passage to interview preparation.
 
-### `rd_street_food` · The arithmetic of a street food stall · draft · 464 words
+### `rd_street_food` · The arithmetic of a street food stall · approved · 470 words
 
 > A stall selling pav bhaji or dosa on a busy street can look like the simplest business imaginable: a cart, a stove and a cook. Yet behind it lies a set of careful calculations about cost, time and location that would be familiar to any business student. Many stall owners have never studied economics formally, but they practise it every day, often with remarkable precision.
 >
-> Location is the first decision, and often the most important. A stall near a college gate, a bus stop or an office building at lunchtime can sell many times more than the same stall a few streets away. Owners watch where people pass, at what hours and with how much time to spare. Some move their carts through the day, following the crowds from morning offices to evening markets. A good spot, once found, is guarded carefully.
+> Location is the first decision, and often the most important. A stall near a college gate, a bus stop or an office building at lunchtime may attract more lunchtime customers than the same stall a few streets away. Owners watch where people pass, at what hours and with how much time to spare. Some move their carts through the day, following the crowds from morning offices to evening markets. A good spot, once found, is guarded carefully.
 >
-> The menu is kept short for a reason. A few dishes, made again and again, mean fewer ingredients to buy, less waste and faster service. Speed matters because a stall's income depends on how many customers it can serve during the busiest hour. A dish that takes ten minutes to prepare loses customers to the stall next door that takes three. Many owners prepare parts of each dish before the rush for exactly this reason.
+> The menu is kept short for a reason. A few dishes, made again and again, mean fewer ingredients to buy, less waste and faster service. Speed matters because a stall's income depends on how many customers it can serve during the busiest hour. Imagine two neighbouring stalls. If a dish takes ten minutes at one and three at the other, a customer on a short break may choose the faster stall. Many owners prepare parts of each dish before the rush for exactly this reason.
 >
 > Prices are set with the neighbourhood in mind. A stall near a college charges what students can pay, and makes its profit from volume rather than margin. Many owners keep prices steady even when ingredient costs rise a little, adjusting portion sizes slightly instead, because regular customers notice a price increase far more than a slightly smaller serving. Changing the price is a decision taken carefully, and rarely.
 >
 > Trust is a large part of the business. Customers return to a stall that is clean, consistent and fair, and they tell others. An owner who remembers regulars and their preferences builds a loyalty that no advertising could buy. Many stalls survive for decades on reputation alone, passed down within families along with the recipes.
 >
-> The work is also hard and uncertain. Rain, festivals, road works or a new rule about where vendors may stand can wipe out a week's income. Most stall owners have no insurance and little savings, and they depend on daily sales to pay for the next day's ingredients. The skill with which they manage these risks, with little margin for error, is easy to underestimate.
+> The work is also hard and uncertain. Rain, festivals, road works or a new rule about where vendors may stand can wipe out a week's income. An owner with limited savings and no insurance may depend on today's sales to pay for tomorrow's ingredients. The skill with which they manage these risks, with little margin for error, is easy to underestimate.
 >
 > For students, a street food stall is a small, visible lesson in running a business. The same questions apply to a startup: where are the customers, what do they need, how quickly can it be delivered, what price will they accept, and how is trust built? The cart is small, but the thinking behind a successful one is not.
 
@@ -3374,7 +3374,7 @@ Line: “A few dishes, made again and again, mean fewer ingredients to buy, less
 
 Why: It is stated in the third paragraph.
 
-**Q3** (inference) Why might an owner make portions slightly smaller rather than raise the price?
+**Q3** (inference) If costs rise briefly, which assumption might lead a vendor to protect the posted price rather than the portion size?
 
 - (a) Smaller portions are healthier.
 - (b) Regular customers notice a price rise far more than a slightly smaller serving.  **← answer**
@@ -3383,7 +3383,7 @@ Why: It is stated in the third paragraph.
 
 Line: “regular customers notice a price increase far more than a slightly smaller serving”
 
-Why: Keeping the price steady protects the trust of regulars, who are the stall's income.
+Why: The writer contrasts how readily regulars notice the two changes. A temporary change in portion size might attract less attention.
 
 **Q4** (attitude) How does the writer regard street food stall owners?
 
@@ -3396,30 +3396,30 @@ Line: “The skill with which they manage these risks, with little margin for er
 
 Why: The first paragraph says they practise economics 'with remarkable precision'.
 
-**Q5** (application) According to the last paragraph, which question applies to both a stall and a startup?
+**Q5** (application) A student is planning a printing service near a college. Which question applies the passage's lesson about location and demand?
 
-- (a) How many carts can we buy?
-- (b) Where are the customers, and what do they need?  **← answer**
-- (c) Which festival is next?
-- (d) How large should the stove be?
+- (a) Which printer looks most impressive in a display?
+- (b) Where do students pass between classes, and which documents do they need quickly?  **← answer**
+- (c) Which colour should the shop sign be?
+- (d) How many machines would fill the available space?
 
 Line: “where are the customers, what do they need”
 
-Why: It is the first of the questions the paragraph lists for both.
+Why: The stall owner studies both foot traffic and what customers need during a short break. A printing service can ask the same questions.
 
-### `rd_qr_payments` · The QR code on the vegetable cart · draft · 459 words
+### `rd_qr_payments` · The QR code on the vegetable cart · approved · 459 words
 
-> A few years ago, a vegetable seller in an Indian town would almost certainly have dealt only in cash. Today, many carts carry a small printed square, a QR code, and customers pay by pointing a phone at it. The change happened remarkably fast, and it shows how a technology spreads when it fits the needs of the people who use it rather than asking them to change.
+> Imagine a vegetable seller who once had to carry a bag of coins to give customers change on every sale. Today, many carts carry a small printed square, a QR code, and customers can scan it with a payment app and confirm the amount. The change happened remarkably fast, and it shows how a technology spreads when it fits the needs of the people who use it rather than asking them to change.
 >
 > For the seller, the advantages are practical. There is no need to keep change ready, no risk of counterfeit notes and less cash to carry home at night. Payments arrive directly in a bank account, which over time creates a record of income. That record can matter: it may help a small trader show a lender that the business is steady enough to deserve a loan.
 >
 > For customers, the attraction is convenience. Small payments that once required finding exact change can be made in seconds, and a phone is something most people now carry everywhere. Because the same method works at a cart, a pharmacy and a large shop, people do not need to learn a different system for each place, and the habit spreads quickly once it starts. Each new seller who accepts it makes it more useful to every customer.
 >
-> Several conditions made this possible. Cheap smartphones and inexpensive mobile data put the necessary tools in millions of pockets. A common system allowed payments to move between different banks and apps, so a seller did not need to ask which app a customer used. And the cost to the seller was close to nothing: a printed code and a phone, with no special machine to buy.
+> Several conditions made this possible. Cheap smartphones and inexpensive mobile data put the necessary tools in millions of pockets. A common payment system let customers of different banks use the same printed code with compatible apps. And the cost to the seller was close to nothing: a printed code and a phone, with no special machine to buy.
 >
 > There are drawbacks. People without smartphones, or who are uncomfortable with them, can be left behind, and some older customers still prefer cash. Network problems can stop a payment at the worst moment. Fraud is a growing concern, as tricksters invent new ways to fool people into sending money, often by pretending that a payment request is a refund.
 >
-> There is also a question of privacy and records. A digital payment leaves a trace in a way that cash does not. For many people this is welcome, since it builds a history and reduces theft. For others it raises worries about how the records will be used. As with most technologies, the benefits and costs fall differently on different people.
+> There is also a question of privacy and records. A digital payment leaves a trace in a way that cash does not. For many people this is welcome, since it builds a history and can mean carrying less cash. For others it raises worries about how the records will be used. As with most technologies, the benefits and costs fall differently on different people.
 >
 > For students who will design products, the lesson is about fit. The QR code did not succeed because it was technically impressive; it is in fact a simple idea. It succeeded because it cost the seller almost nothing, worked with what customers already had and solved small, everyday problems. The most successful technologies often ask the least of the people who adopt them.
 
@@ -3432,7 +3432,7 @@ Why: It is the first of the questions the paragraph lists for both.
 
 Line: “it shows how a technology spreads when it fits the needs of the people who use it rather than asking them to change”
 
-Why: The last paragraph says the QR code is a simple idea, not an advanced one.
+Why: The code fits an existing routine without requiring a special machine. The writer also acknowledges access, network and privacy concerns.
 
 **Q2** (detail) According to the passage, how can a record of digital payments help a small trader?
 
@@ -3445,16 +3445,16 @@ Line: “it may help a small trader show a lender that the business is steady en
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why did a common system between banks and apps matter to sellers?
+**Q3** (inference) What inconvenience could the common payment system spare a seller serving customers of several banks?
 
-- (a) It made payments slower but safer.
-- (b) A seller could accept payment from any customer without asking which app they used.  **← answer**
-- (c) It forced customers to change banks.
-- (d) It let sellers charge extra fees.
+- (a) Checking whether each transaction went through.
+- (b) Displaying a separate code for every compatible app.  **← answer**
+- (c) Finding a working network connection.
+- (d) Checking the amount a customer paid.
 
-Line: “so a seller did not need to ask which app a customer used”
+Line: “A common payment system let customers of different banks use the same printed code with compatible apps.”
 
-Why: Without it, each seller would have needed a separate arrangement for each app, which would have slowed adoption.
+Why: If several compatible apps can read one code, the seller need not display a different one for each app.
 
 **Q4** (attitude) How does the writer present the question of privacy around digital payments?
 
@@ -3465,7 +3465,7 @@ Why: Without it, each seller would have needed a separate arrangement for each a
 
 Line: “the benefits and costs fall differently on different people”
 
-Why: The sixth paragraph gives both the welcome side (history, less theft) and the worry.
+Why: A payment history and less cash to carry may appeal to some people, while others worry about how the records will be used.
 
 **Q5** (application) According to the last paragraph, what should a product designer take from this example?
 
@@ -3478,19 +3478,19 @@ Line: “The most successful technologies often ask the least of the people who 
 
 Why: The paragraph lists the three reasons the QR code succeeded.
 
-### `rd_city_noise` · The cost of a noisy city · draft · 460 words
+### `rd_city_noise` · The cost of a noisy city · approved · 462 words
 
-> Horns, construction, generators, loudspeakers and traffic combine in many Indian cities into a noise that rarely stops. Most residents stop noticing it, the way one stops noticing a clock ticking. But not noticing a sound is not the same as being unaffected by it. Noise has costs that build up quietly, and they are easy to overlook precisely because people adapt to it.
+> Horns, construction, generators, loudspeakers and traffic combine in many Indian cities into a noise that rarely stops. Some residents stop noticing it, the way one stops noticing a clock ticking. But not noticing a sound is not the same as being unaffected by it. Noise has costs that build up quietly, and they are easy to overlook precisely because people adapt to it.
 >
 > The most obvious cost is to sleep. Noise at night, even when it does not fully wake a person, can make sleep lighter and more broken. Over months, poorer sleep affects mood, concentration and health. Residents of busy roads often report feeling tired despite spending enough hours in bed, without connecting it to the traffic outside the window.
 >
 > Noise also affects concentration and learning. Students trying to study near a busy road or a construction site must work harder to keep their attention on a page. Schools located beside heavy traffic have to compete with it in every lesson. Even when nobody complains, the constant effort of filtering out sound is tiring, and some of the attention spent on it is lost to the work. A quiet room is, in this sense, a study aid.
 >
-> There are effects on health beyond sleep. Long exposure to loud noise is linked by public health bodies to raised stress and, over many years, to problems with blood pressure and the heart. Hearing itself can be damaged by repeated exposure to very loud sounds, such as loudspeakers at close range or heavy machinery, and that damage does not recover.
+> There are effects on health beyond sleep. For a resident trying to rest or concentrate, the strain of living with persistent noise can itself be a source of stress. Hearing itself can be damaged by repeated exposure to very loud sounds, such as loudspeakers at close range or heavy machinery, and some damage can be permanent.
 >
-> Part of the problem is that noise is a shared cost created by individual choices. A driver who sounds the horn gains a tiny advantage, perhaps a second or two, while everyone nearby bears a small cost. Because each person's contribution seems trivial, no one feels responsible for the total. Economists call this kind of cost an externality: a cost borne by others that the person causing it does not pay.
+> Part of the problem is that noise is a shared cost created by individual choices. A driver who sounds the horn gains a tiny advantage, perhaps a second or two, while everyone nearby bears a small cost. Each driver's contribution may seem trivial in isolation, even as repeated horn blasts disrupt an entire street. Economists call this kind of cost an externality: a cost borne by others that the person causing it does not pay.
 >
-> Solutions exist, and some cities have tried them. Rules on horn use, limits on loudspeakers at night, quieter road surfaces, barriers along highways and trees that absorb sound can all help. Many of these measures are cheap compared with the costs of the noise itself, which are paid in sleep, health and lost attention. What they need is enforcement, and a shared understanding that quiet is not a luxury but a part of a healthy city.
+> Solutions exist, and some cities have tried them. Rules on horn use, limits on loudspeakers at night, quieter road surfaces, barriers along highways and building layouts that shield quieter rooms can all help. Many of these measures are cheap compared with the costs of the noise itself, which are paid in sleep, health and lost attention. What they need is enforcement, and a shared understanding that quiet is not a luxury but a part of a healthy city.
 >
 > For engineers and planners, noise is a reminder that systems have side effects that are easy to ignore because no one measures them. A road designed only for speed and capacity may create a burden on everyone living beside it. Good design counts these hidden costs alongside the visible benefits, before the concrete is poured.
 
@@ -3512,22 +3512,22 @@ Why: The first paragraph says not noticing a sound is not the same as being unaf
 - (c) It is not affected at all.
 - (d) It lasts longer.
 
-Line: “can make sleep lighter and more broken”
+Line: “Noise at night, even when it does not fully wake a person, can make sleep lighter and more broken.”
 
 Why: It is stated in the second paragraph.
 
-**Q3** (inference) Why does no single driver feel responsible for the noise of horns?
+**Q3** (inference) Why might a driver who dislikes a noisy street still see little reason to change their own use of the horn?
 
 - (a) Horns are required by law.
 - (b) Each person's contribution seems trivial, though together they create a large shared cost.  **← answer**
 - (c) Drivers cannot hear their own horns.
 - (d) The noise is caused only by construction.
 
-Line: “Because each person's contribution seems trivial, no one feels responsible for the total.”
+Line: “Each driver's contribution may seem trivial in isolation, even as repeated horn blasts disrupt an entire street.”
 
 Why: The driver gains a second or two while the cost is spread over everyone nearby.
 
-**Q4** (vocabulary) In the fifth paragraph, what is an 'externality'?
+**Q4** (vocabulary) What does 'externality' refer to in the example of a driver sounding a horn?
 
 - (a) A cost borne by others that the person causing it does not pay.  **← answer**
 - (b) A tax on loud vehicles.
@@ -3553,15 +3553,15 @@ Why: The paragraph warns that a road designed only for speed and capacity can bu
 
 **`ge_neither_nor`** · error · live
 
-Neither the manager nor the interns was told about the change in the deadline until Friday morning.
+Neither the trainees nor the interns was told about the change in the deadline until Friday morning.
 
-- (a) Neither the manager nor the interns
+- (a) Neither the trainees nor the interns
 - (b) was told about  **← answer**
 - (c) the change in the deadline
 - (d) until Friday morning.
 - (e) No error
 
-Rule: With neither ... nor, the verb agrees with the nearer subject: 'the interns were told'.
+Rule: Both subjects are plural. The verb must be plural too, so write 'were told'.
 
 **`ge_one_of`** · error · live
 
@@ -3625,12 +3625,12 @@ Rule: After a preposition such as 'between', use the object form: between you an
 
 **`ge_no_sooner`** · error · live
 
-No sooner did the results come out when the website crashed under the traffic.
+On Monday, no sooner did the results come out when the website crashed under the surge in traffic.
 
-- (a) No sooner did the results come out
-- (b) when the website  **← answer**
-- (c) crashed under
-- (d) the traffic.
+- (a) On Monday,
+- (b) no sooner did the results come out when  **← answer**
+- (c) the website crashed
+- (d) under the surge in traffic.
 - (e) No error
 
 Rule: The pairs are fixed: 'no sooner ... than' and 'hardly ... when'. Here: no sooner did the results come out than the website crashed.
@@ -3669,7 +3669,7 @@ The selection panel comprises of five members from three departments.
 - (d) from three departments.
 - (e) No error
 
-Rule: 'Comprise' takes no 'of': the panel comprises five members (or 'consists of', 'is made up of').
+Rule: Here the whole is the subject and the members are the parts. Write 'the panel comprises five members' or 'the panel consists of five members'.
 
 **`gc_not_only`** · correction · live
 
@@ -3680,7 +3680,7 @@ Rule: 'Comprise' takes no 'of': the panel comprises five members (or 'consists o
 - (c) She not only designed the app but also  **← answer**
 - (d) She designed not only the app but also
 
-Rule: What follows 'not only' and 'but also' should be the same kind of thing: 'designed the app' and 'marketed it'.
+Rule: Keeping 'she' first lets 'not only' and 'but also' introduce matching verbs, 'designed' and 'marketed'. Fronting 'not only' would require 'did she design'.
 
 **`gc_parallel_list`** · correction · live
 
@@ -3702,7 +3702,7 @@ Rule: Items in a list take the same form: how to write, test and document.
 - (c) Walking into the lab, burnt wire's smell
 - (d) Having walked into the lab, the smell of burnt wire
 
-Rule: An opening '-ing' phrase describes the subject that comes right after it. The smell did not walk in, so the walkers need their own clause.
+Rule: In this sentence the person walking must be named. The smell cannot walk, so 'As we walked into the lab' supplies the missing subject.
 
 **`gc_prefer_to`** · correction · live
 
@@ -3717,14 +3717,14 @@ Rule: 'Prefer A to B': she prefers working alone to working in a group. ('Would 
 
 **`gc_fewer`** · correction · live
 
-[Less people] applied this year, so the interviews finished early.
+[Fewer of the applicant] met the revised entry requirements this year.
 
-- (a) Less people
-- (b) Fewer people  **← answer**
-- (c) Lesser people
-- (d) Few of people
+- (a) Fewer of the applicant
+- (b) Fewer applicants  **← answer**
+- (c) Fewer applicant
+- (d) Fewer of applicants
 
-Rule: 'Fewer' for things you can count (people, bugs); 'less' for amounts (time, water).
+Rule: 'Applicants' is a plural count noun. 'Fewer applicants' compares the number with a previous year. After 'of the' the count noun must also be plural.
 
 **`gc_effect`** · correction · live
 
@@ -3735,29 +3735,29 @@ The new rules had a major [affect on] how the teams were marked.
 - (c) effect over
 - (d) affect over
 
-Rule: 'Effect' is the noun (a major effect on); 'affect' is the verb (the rules affect the marks).
+Rule: Here 'a major' calls for a noun meaning a result. The usual phrase is 'an effect on'. The verb 'affect' would fit 'The rules affected the marks'.
 
 **`gc_if_had`** · correction · live
 
-[If he studies harder last semester,] he would have cleared the exam.
+He did no revision and failed. [If he studies harder last semester,] he would have cleared the exam.
 
 - (a) If he studies harder last semester,
 - (b) If he had studied harder last semester,  **← answer**
-- (c) If he would have studied harder last semester,
-- (d) If he studied harder last semester,
+- (c) If he had study harder last semester,
+- (d) If he has studied harder last semester,
 
 Rule: For a past that did not happen: if + had + past participle, then would have + past participle.
 
 **`gc_than_by`** · correction · live
 
-The data shows that the app is used [more by students than teachers].
+The survey found that the app was used [more often by students then by teachers].
 
-- (a) more by students than teachers
-- (b) more by students than by teachers  **← answer**
-- (c) by students more than teachers
-- (d) more by students then by teachers
+- (a) more often by students then by teachers
+- (b) more often by students than by teachers  **← answer**
+- (c) more often by students as by teachers
+- (d) more often by students to by teachers
 
-Rule: Keep both sides of a comparison the same shape: by students ... by teachers. Without the second 'by', it can read as 'more than teachers use students'.
+Rule: 'More often' introduces a comparison, so use 'than'. 'Then' indicates time or sequence. Repeating 'by' makes the two groups easy to compare.
 
 **`gc_who_believed`** · correction · live
 
@@ -3765,10 +3765,10 @@ The director, [whom the board believed would resign,] stayed on for another year
 
 - (a) whom the board believed would resign,
 - (b) who the board believed would resign,  **← answer**
-- (c) whom the board believed to resign,
+- (c) whom the board believed would resigned,
 - (d) who the board believed that would resign,
 
-Rule: 'Who' is the subject of 'would resign'; 'the board believed' is an aside. Take it out and you get 'who would resign'.
+Rule: The relative pronoun is the subject of 'would resign'. Read the embedded clause as 'he would resign', so the corresponding form is 'who'.
 
 **`gc_each_has`** · correction · live
 
@@ -3783,14 +3783,14 @@ Rule: 'Each' is the subject and is singular: each of the proposals has. 'Its own
 
 **`gc_wordy`** · correction · live
 
-[Due to the fact that the server was down,] the demo was postponed.
+[Due to the fact the server being down,] the demo was postponed.
 
-- (a) Due to the fact that the server was down,
+- (a) Due to the fact the server being down,
 - (b) Because the server was down,  **← answer**
-- (c) Due to the server being down due to which,
+- (c) Because of the server was down,
 - (d) Owing to the server was down,
 
-Rule: 'Due to the fact that' says 'because' in six words. The last two options are not grammatical.
+Rule: 'Because' introduces the full clause 'the server was down'. With 'because of' or 'owing to', use a noun phrase such as 'the outage'.
 
 **`gc_senior_to`** · correction · live
 
@@ -3801,29 +3801,29 @@ She is [senior to me by two years and junior than] my brother.
 - (c) senior than me by two years and junior to
 - (d) senior from me by two years and junior to
 
-Rule: 'Senior', 'junior', 'superior', 'inferior' and 'prior' take 'to', never 'than'.
+Rule: To compare two people in this construction, use 'senior to' and 'junior to'. The age difference is given separately by 'by two years'.
 
 **`gc_neither_of`** · correction · live
 
-[Neither of the two solutions are] efficient enough for this input.
+[Neither of the two solution is] efficient enough for this input.
 
-- (a) Neither of the two solutions are
+- (a) Neither of the two solution is
 - (b) Neither of the two solutions is  **← answer**
-- (c) None of the two solutions is
-- (d) Neither of the two solution is
+- (c) Neither of the two solution has
+- (d) Neither of the two solutions be
 
-Rule: 'Neither' means 'not either one' and takes a singular verb; 'none' is for more than two.
+Rule: After 'of the two' the count noun must be plural. 'Neither of the two solutions is' uses a standard singular verb. The error being tested is the noun form.
 
 **`gc_that_whether`** · correction · live
 
-The manager asked the team [that whether they could finish] the work by Friday.
+The manager needed to know [whether the work could be finish] by Friday.
 
-- (a) that whether they could finish
-- (b) whether they could finish  **← answer**
-- (c) if whether they can finish
-- (d) that they could finish whether
+- (a) whether the work could be finish
+- (b) whether the work could be finished  **← answer**
+- (c) whether the work could finished
+- (d) whether the work could been finished
 
-Rule: 'Whether' already introduces the question; 'that whether' says it twice.
+Rule: The work receives the action, so use the passive 'could be finished'. 'Whether' introduces the uncertainty.
 
 **`gp_even_though`** · pick · live
 
@@ -3838,14 +3838,14 @@ Rule: A full clause (subject + verb) follows 'even though' or 'although'; 'despi
 
 **`gp_future_perfect`** · pick · live
 
-By the time the auditors arrive, we ___ all the files.
+By the time the auditors arrive tomorrow, we ___ reviewing the files for exactly a week.
 
-- (a) will finish
-- (b) will have finished  **← answer**
-- (c) have finished
-- (d) would finish
+- (a) will have
+- (b) will have been  **← answer**
+- (c) have been
+- (d) will being
 
-Rule: For something done before a moment in the future, use will have + past participle.
+Rule: The week of work leads up to a future point. The future perfect continuous uses 'will have been' followed by 'reviewing'.
 
 **`gp_high_time`** · pick · live
 
@@ -3895,12 +3895,12 @@ Rule: 'Deny' is followed by an -ing form (or a 'that' clause): he denied having 
 
 I would rather you ___ the presentation tomorrow.
 
-- (a) give
+- (a) to give
 - (b) gave  **← answer**
 - (c) will give
-- (d) have given
+- (d) giving
 
-Rule: 'Would rather' + another person takes the past form for a present or future wish: I'd rather you gave it tomorrow.
+Rule: With a different subject, 'would rather you gave' expresses a preference about tomorrow. The past form here refers to a future action.
 
 **`gp_not_until`** · pick · live
 
@@ -3909,20 +3909,20 @@ Not until the results were announced ___ how close the vote had been.
 - (a) we realised
 - (b) did we realise  **← answer**
 - (c) we did realise
-- (d) had we realised
+- (d) did we realised
 
-Rule: When a sentence opens with 'not until', 'never' or 'only then', the verb comes before the subject: did we realise.
+Rule: After the opening 'Not until' clause, put the auxiliary before the subject. Use the base form after 'did', giving 'did we realise'.
 
 **`gp_had_been`** · pick · live
 
-Had the bug been reported earlier, the release ___ delayed.
+Had the bug been reported earlier, yesterday's release ___ delayed by two hours.
 
-- (a) would not be
+- (a) would not have
 - (b) would not have been  **← answer**
 - (c) will not be
 - (d) had not been
 
-Rule: 'Had the bug been reported' is a past condition that did not happen, so the result is would have + past participle.
+Rule: Both the condition and its result refer to the past. The release received the action, so the passive result is 'would not have been delayed'.
 
 **`gp_conjunction`** · pick · live
 
@@ -3955,7 +3955,7 @@ Which sentence is correct?
 - (c) The team has submitted it's' final report.
 - (d) The team has submitted their's final report.
 
-Rule: 'Its' (no apostrophe) means belonging to it; 'it's' means 'it is'. 'Their's' is never a word.
+Rule: 'Its' marks possession. 'It's' means 'it is' or 'it has'. Neither contraction fits before 'final report', and 'theirs' takes no apostrophe.
 
 **`gw_look_forward`** · which · live
 
@@ -3977,7 +3977,7 @@ Which sentence is correct?
 - (c) Please find attached the documents which you asked.
 - (d) Please find attached of the documents you asked for.
 
-Rule: 'What' cannot follow a noun as a relative pronoun, and 'ask' needs 'for' when it means requesting something.
+Rule: The documents are what the reader requested. Here 'asked for' means 'requested', so write 'the documents you asked for'. A relative 'what' cannot follow 'the documents' here.
 
 **`gw_like_with_like`** · which · live
 
@@ -4002,7 +4002,7 @@ The quality of the answers submitted in the mock tests vary from week to week.
 
 Rule: The subject is 'the quality', which is singular; 'of the answers submitted in the mock tests' only describes it: the quality varies.
 
-**`ge_both_were`** · error · draft
+**`ge_both_were`** · error · approved
 
 Both the design and the testing of the module was completed before the deadline.
 
@@ -4014,7 +4014,7 @@ Both the design and the testing of the module was completed before the deadline.
 
 Rule: Two things joined by 'both ... and' make a plural subject: the design and the testing were completed.
 
-**`ge_ravi_and_me`** · error · draft
+**`ge_ravi_and_me`** · error · approved
 
 The manager praised Ravi and I for finishing the audit early.
 
@@ -4024,9 +4024,9 @@ The manager praised Ravi and I for finishing the audit early.
 - (d) the audit early.
 - (e) No error
 
-Rule: After a verb, use the object form. Take away 'Ravi and' and you get 'praised me', so 'Ravi and me'.
+Rule: Ravi and the speaker are the objects of 'praised'. Removing 'Ravi and' gives 'praised me', so write 'Ravi and me'.
 
-**`ge_used_to`** · error · draft
+**`ge_used_to`** · error · approved
 
 I am used to wake up early, so the eight o'clock lectures do not bother me.
 
@@ -4038,7 +4038,7 @@ I am used to wake up early, so the eight o'clock lectures do not bother me.
 
 Rule: 'Be used to' means 'be accustomed to', and its 'to' is a preposition: I am used to waking up. ('I used to wake up' is different: a past habit.)
 
-**`ge_if_will`** · error · draft
+**`ge_if_will`** · error · approved
 
 If it will rain tomorrow, the match will be moved indoors.
 
@@ -4048,16 +4048,16 @@ If it will rain tomorrow, the match will be moved indoors.
 - (d) moved indoors.
 - (e) No error
 
-Rule: In an if-clause about the future, use the present: if it rains tomorrow, the match will be moved.
+Rule: This is a straightforward prediction about the weather. Use 'if it rains tomorrow' for the condition and 'will be moved' for the result.
 
-**`ge_furniture`** · error · draft
+**`ge_furniture`** · error · approved
 
-The furniture in the new office are more comfortable than the old.
+The furniture in the new office are more comfortable than the furniture in the old office.
 
 - (a) The furniture
 - (b) in the new office
 - (c) are  **← answer**
-- (d) more comfortable than the old.
+- (d) more comfortable than the furniture in the old office.
 - (e) No error
 
 Rule: 'Furniture' is uncountable and takes a singular verb: the furniture is.
@@ -4086,7 +4086,7 @@ The reason for the delay was due to a shortage of trained staff.
 
 Rule: 'The reason' already names the cause, so 'was due to' says it twice: the reason for the delay was a shortage of trained staff.
 
-**`ge_strict_ok`** · error · draft
+**`ge_strict_ok`** · error · approved
 
 The new manager is very strict and expects everyone to be punctual and disciplined.
 
@@ -4110,7 +4110,7 @@ The number of errors in the report was surprisingly small.
 
 Rule: Correct as it stands: 'the number of errors' is one number, so 'was' is right.
 
-**`ge_since_ok`** · error · draft
+**`ge_since_ok`** · error · approved
 
 She has been working at the firm since she graduated in 2022.
 
@@ -4134,7 +4134,7 @@ Unless you do not submit the form by Friday, your application will not be proces
 
 Rule: 'Unless' already means 'if not', so 'unless you do not' is a double negative: unless you submit the form by Friday.
 
-**`ge_could_not_hardly`** · error · draft
+**`ge_could_not_hardly`** · error · approved
 
 He was so tired that he could not hardly keep his eyes open.
 
@@ -4146,7 +4146,7 @@ He was so tired that he could not hardly keep his eyes open.
 
 Rule: 'Hardly' is already negative, so 'could not hardly' is a double negative: he could hardly keep his eyes open.
 
-**`ge_once_will_be`** · error · draft
+**`ge_once_will_be`** · error · approved
 
 The bus will leave once all the passengers will be seated.
 
@@ -4156,33 +4156,33 @@ The bus will leave once all the passengers will be seated.
 - (d) seated.
 - (e) No error
 
-Rule: After 'once', 'when', 'as soon as' and 'until' about the future, use the present: once all the passengers are seated.
+Rule: In this future time clause use 'once all the passengers are seated'. The main clause 'will leave' already locates the event in the future.
 
-**`ge_insisted_on`** · error · draft
+**`ge_insisted_on`** · error · approved
 
-The manager insisted on him to finish the report before leaving.
+The manager of the audit team insisted to finish the report before the deadline.
 
-- (a) The manager insisted
-- (b) on him
-- (c) to finish the report  **← answer**
-- (d) before leaving.
+- (a) The manager
+- (b) of the audit team
+- (c) insisted to finish  **← answer**
+- (d) the report before the deadline.
 - (e) No error
 
-Rule: 'Insist on' is followed by an -ing form: insisted on his finishing the report (or insisted that he finish it).
+Rule: Use 'insist on' followed by an -ing form for an activity. Write 'insisted on finishing the report'.
 
-**`ge_only_one_who`** · error · draft
+**`ge_only_one_who`** · error · approved
 
-She is the only one of the interns who have completed the certification.
+She is the only intern in this intake who have completed the certification.
 
-- (a) She is the only one
-- (b) of the interns
+- (a) She is the only intern
+- (b) in this intake
 - (c) who have  **← answer**
 - (d) completed the certification.
 - (e) No error
 
-Rule: 'Who' refers to 'the only one', which is singular: the only one of the interns who has completed it.
+Rule: The relative pronoun refers to the singular 'intern', so write 'who has completed'.
 
-**`ge_distance_is`** · error · draft
+**`ge_distance_is`** · error · approved
 
 Ten kilometres are a long distance to walk in this heat.
 
@@ -4194,7 +4194,7 @@ Ten kilometres are a long distance to walk in this heat.
 
 Rule: A distance, a sum of money or a stretch of time taken as one whole takes a singular verb: ten kilometres is a long distance.
 
-**`ge_the_more`** · error · draft
+**`ge_the_more`** · error · approved
 
 The more you practise, more confident you will feel in the interview.
 
@@ -4218,18 +4218,18 @@ If only I knew about the workshop earlier, I would have attended it.
 
 Rule: For a past that did not happen, 'if only' takes 'had' + past participle: if only I had known earlier, I would have attended.
 
-**`gc_more_faster`** · correction · draft
+**`gc_more_faster`** · correction · approved
 
 The new build is [more faster than] the old one.
 
 - (a) more faster than
 - (b) faster than  **← answer**
-- (c) more fast than
+- (c) more fastest than
 - (d) much more faster than
 
-Rule: Use either -er or 'more', never both: faster than.
+Rule: 'Faster' is already the comparative of 'fast'. Use 'faster than' without an extra 'more'.
 
-**`gc_whoever`** · correction · draft
+**`gc_whoever`** · correction · approved
 
 [Whomever] wins the hackathon will get an internship offer.
 
@@ -4240,7 +4240,7 @@ Rule: Use either -er or 'more', never both: faster than.
 
 Rule: The word is the subject of 'wins', so it takes the subject form: whoever wins.
 
-**`gc_worse`** · correction · draft
+**`gc_worse`** · correction · approved
 
 The results [were worst than] we had expected.
 
@@ -4249,9 +4249,9 @@ The results [were worst than] we had expected.
 - (c) were more worse than
 - (d) were badder than
 
-Rule: 'Worse' compares two things; 'worst' is the extreme among three or more: worse than we had expected.
+Rule: The comparison with what we expected needs the comparative of 'bad', which is 'worse'. 'Worst' is the superlative.
 
-**`gc_lying`** · correction · draft
+**`gc_lying`** · correction · approved
 
 [Laying on the sofa,] he fell asleep within minutes.
 
@@ -4262,7 +4262,7 @@ Rule: 'Worse' compares two things; 'worst' is the extreme among three or more: w
 
 Rule: 'Lie' (to rest flat) gives 'lying'; 'lay' (to put something down) gives 'laying'. He was resting, so lying.
 
-**`gc_noun_list`** · correction · draft
+**`gc_noun_list`** · correction · approved
 
 The role requires [creativity, patience and to be able to work] under pressure.
 
@@ -4273,7 +4273,7 @@ The role requires [creativity, patience and to be able to work] under pressure.
 
 Rule: Items in a list take the same form: three nouns, creativity, patience and the ability.
 
-**`gc_so_that`** · correction · draft
+**`gc_so_that`** · correction · approved
 
 The lecture was [so interesting as] nobody left before the end.
 
@@ -4282,9 +4282,9 @@ The lecture was [so interesting as] nobody left before the end.
 - (c) such interesting that
 - (d) so interesting than
 
-Rule: 'So + adjective' is followed by 'that': so interesting that nobody left. ('Such' goes with a noun: such an interesting lecture that ...)
+Rule: The second clause gives the result of the lecture being so interesting. Use 'so interesting that'. With a noun the pattern is 'such an interesting lecture that'.
 
-**`gc_not_to`** · correction · draft
+**`gc_not_to`** · correction · approved
 
 The doctor advised him [to not to eat] fried food for a month.
 
@@ -4295,7 +4295,7 @@ The doctor advised him [to not to eat] fried food for a month.
 
 Rule: The negative infinitive is 'not to' + verb: advised him not to eat. 'To not to' repeats 'to'.
 
-**`gc_beside`** · correction · draft
+**`gc_beside`** · correction · approved
 
 Every evening he walked [besides] the river to clear his head.
 
@@ -4306,7 +4306,7 @@ Every evening he walked [besides] the river to clear his head.
 
 Rule: 'Beside' means next to; 'besides' means in addition to.
 
-**`gc_tastes`** · correction · draft
+**`gc_tastes`** · correction · approved
 
 The biryani at the canteen tastes [deliciously] on Fridays.
 
@@ -4317,7 +4317,7 @@ The biryani at the canteen tastes [deliciously] on Fridays.
 
 Rule: After 'taste', 'look', 'sound', 'feel' and 'smell' used like this, an adjective describes the subject: it tastes delicious.
 
-**`gc_regardless`** · correction · draft
+**`gc_regardless`** · correction · approved
 
 [Irregardless of the result,] the team will present its findings on Friday.
 
@@ -4350,7 +4350,7 @@ Rule: Each comparison needs its own word: as good as, if not better than. Withou
 
 Rule: 'Being that' and 'being as' are not standard for 'because'; 'due to' needs a noun (due to her late arrival).
 
-**`gc_like_brothers`** · correction · draft
+**`gc_like_brothers`** · correction · approved
 
 [Like his brother, Arun's handwriting] is very neat.
 
@@ -4372,7 +4372,7 @@ Rule: Compare like with like, handwriting with handwriting: 'like his brother's'
 
 Rule: Correct as written: an opening 'scarcely' takes 'had I', and pairs with 'when' (as 'no sooner' pairs with 'than').
 
-**`gc_were_issued`** · correction · draft
+**`gc_were_issued`** · correction · approved
 
 The guidelines [which was issued] last week apply to every department.
 
@@ -4394,18 +4394,18 @@ Ravi is [taller than any] student in his class.
 
 Rule: Ravi is himself a student in the class and cannot be taller than himself: taller than any other student.
 
-**`gp_if_crashes`** · pick · draft
+**`gp_if_crashes`** · pick · approved
 
-If the server crashes again, we ___ from the backup.
+If the server crashes again tonight, we ___ the files from yesterday's backup.
 
-- (a) will restore it  **← answer**
-- (b) would restore it
-- (c) would have restored it
-- (d) restored it
+- (a) will restore  **← answer**
+- (b) will restoring
+- (c) will have restore
+- (d) restored
 
-Rule: A real possibility in the future: if + present, then 'will': if it crashes, we will restore it.
+Rule: This is a plan for a possible future event. The modal 'will' takes the base form 'restore'.
 
-**`gp_accustomed_to`** · pick · draft
+**`gp_accustomed_to`** · pick · approved
 
 After a year in Bengaluru, she is accustomed ___ long commutes.
 
@@ -4416,7 +4416,7 @@ After a year in Bengaluru, she is accustomed ___ long commutes.
 
 Rule: The phrase is 'accustomed to', like 'used to'.
 
-**`gp_consistent_with`** · pick · draft
+**`gp_consistent_with`** · pick · approved
 
 These results are not consistent ___ last year's data.
 
@@ -4427,7 +4427,7 @@ These results are not consistent ___ last year's data.
 
 Rule: 'Consistent with' means in agreement with.
 
-**`gp_accused_of`** · pick · draft
+**`gp_accused_of`** · pick · approved
 
 The contractor was accused ___ using cheaper material than agreed.
 
@@ -4438,7 +4438,7 @@ The contractor was accused ___ using cheaper material than agreed.
 
 Rule: You are accused of something (and charged with it).
 
-**`gp_applies_to`** · pick · draft
+**`gp_applies_to`** · pick · approved
 
 The new leave policy applies ___ all employees, including interns.
 
@@ -4449,7 +4449,7 @@ The new leave policy applies ___ all employees, including interns.
 
 Rule: A rule applies to people; a person applies for a job.
 
-**`gp_extend`** · pick · draft
+**`gp_extend`** · pick · approved
 
 On behalf of the team, I would like to ___ our thanks to the organisers.
 
@@ -4460,9 +4460,9 @@ On behalf of the team, I would like to ___ our thanks to the organisers.
 
 Rule: You extend thanks, an invitation or a welcome. 'Expand' is to grow larger, 'expend' is to spend, and 'extent' is a noun.
 
-**`gp_pool`** · pick · draft
+**`gp_pool`** · pick · approved
 
-The two departments agreed to ___ their resources for the project.
+To create one shared budget, the two departments agreed to ___ their funds.
 
 - (a) pool  **← answer**
 - (b) pull
@@ -4471,7 +4471,7 @@ The two departments agreed to ___ their resources for the project.
 
 Rule: To pool resources is to put them together for shared use.
 
-**`gp_because`** · pick · draft
+**`gp_because`** · pick · approved
 
 The lecture was cancelled ___ the professor was unwell.
 
@@ -4482,29 +4482,29 @@ The lecture was cancelled ___ the professor was unwell.
 
 Rule: 'Because' joins a clause (the professor was unwell); 'because of' and 'due to' need a noun (because of the professor's illness).
 
-**`gp_neednt`** · pick · draft
+**`gp_neednt`** · pick · approved
 
-You ___ submit the form in person; you can email it instead.
+Submitting the form in person is optional. You ___ do so because you can email it instead.
 
 - (a) needn't  **← answer**
 - (b) mustn't
 - (c) can't
-- (d) shouldn't
+- (d) needn't to
 
-Rule: 'Needn't' means it is not necessary; 'mustn't' means it is not allowed.
+Rule: Optional means you may choose whether to deliver it yourself. 'Needn’t' removes an obligation. 'Mustn’t' would prohibit it.
 
-**`gp_no_use`** · pick · draft
+**`gp_no_use`** · pick · approved
 
 It's no use ___ about the mistake now; let's fix it.
 
 - (a) worrying  **← answer**
-- (b) to worry
+- (b) to worrying
 - (c) worry
 - (d) worried
 
-Rule: 'It's no use' and 'it's no good' are followed by an -ing form.
+Rule: In the expression 'it is no use worrying', the -ing form names the activity that would achieve nothing.
 
-**`gp_wish_had`** · pick · draft
+**`gp_wish_had`** · pick · approved
 
 I wish I ___ more time to prepare for this interview.
 
@@ -4515,7 +4515,7 @@ I wish I ___ more time to prepare for this interview.
 
 Rule: A wish about the present takes the past form: I wish I had more time.
 
-**`gp_put_off`** · pick · draft
+**`gp_put_off`** · pick · approved
 
 The meeting has been put ___ until next week because the client is travelling.
 
@@ -4526,7 +4526,7 @@ The meeting has been put ___ until next week because the client is travelling.
 
 Rule: To put something off is to postpone it.
 
-**`gp_fill_in`** · pick · draft
+**`gp_fill_in`** · pick · approved
 
 Please fill ___ the form and hand it to the receptionist.
 
@@ -4537,7 +4537,7 @@ Please fill ___ the form and hand it to the receptionist.
 
 Rule: You fill in a form (fill out, in American English).
 
-**`gp_not_a_single`** · pick · draft
+**`gp_not_a_single`** · pick · approved
 
 Not a single bug ___ found in the final round of testing.
 
@@ -4548,7 +4548,7 @@ Not a single bug ___ found in the final round of testing.
 
 Rule: 'Not a single bug' is singular: not a single bug was found.
 
-**`gp_scissors`** · pick · draft
+**`gp_scissors`** · pick · approved
 
 The scissors ___ on the second shelf, next to the tape.
 
@@ -4559,18 +4559,18 @@ The scissors ___ on the second shelf, next to the tape.
 
 Rule: 'Scissors', 'trousers' and 'spectacles' are plural nouns: the scissors are (but 'a pair of scissors is').
 
-**`gp_so_that`** · pick · draft
+**`gp_so_that`** · pick · approved
 
 She left an hour early ___ she would not miss the train.
 
 - (a) so that  **← answer**
-- (b) such that
+- (b) so as that
 - (c) in order
 - (d) so as
 
-Rule: 'So that' + a clause gives a purpose: so that she would not miss it. ('In order' and 'so as' take 'to': so as not to miss it.)
+Rule: 'So that' introduces the full purpose clause 'she would not miss the train'. With an infinitive, write 'so as not to miss the train'.
 
-**`gp_whose`** · pick · draft
+**`gp_whose`** · pick · approved
 
 The professor, ___ book we studied last term, is giving the lecture today.
 
@@ -4579,42 +4579,42 @@ The professor, ___ book we studied last term, is giving the lecture today.
 - (c) whom
 - (d) which
 
-Rule: 'Whose' shows belonging (the professor's book); 'who's' means 'who is'.
+Rule: The book belongs to the professor, so use 'whose'. 'Who’s' stands for 'who is' or 'who has'.
 
-**`gp_apologised_for`** · pick · draft
+**`gp_apologised_for`** · pick · approved
 
 He apologised ___ being late to the client meeting.
 
 - (a) for  **← answer**
 - (b) of
-- (c) about
+- (c) to
 - (d) on
 
-Rule: You apologise to someone for something.
+Rule: Use 'for' before the action that prompted the apology. Use 'to' before the person receiving it.
 
-**`gp_consists_of`** · pick · draft
+**`gp_consists_of`** · pick · approved
 
-The review panel consists ___ seven members from three departments.
+The practical assessment consists ___ a design exercise and a short interview.
 
 - (a) of  **← answer**
 - (b) in
 - (c) with
 - (d) from
 
-Rule: 'Consists of' means is made up of. ('Comprises' takes no 'of'.)
+Rule: 'Consists of' introduces the parts that make up the assessment.
 
-**`gp_unless_is`** · pick · draft
+**`gp_unless_is`** · pick · approved
 
-Unless the bug ___ fixed, we cannot release the update.
+Unless the remaining bug ___ fixed before tomorrow's deadline, we will postpone the release.
 
 - (a) is  **← answer**
 - (b) will be
-- (c) was
+- (c) has
 - (d) would be
 
-Rule: After 'unless' and 'if' about the future, use the present: unless the bug is fixed.
+Rule: This future condition needs the present passive 'is fixed'. The main clause states what will happen if the condition is unmet.
 
-**`gp_rather_than`** · pick · draft
+**`gp_rather_than`** · pick · approved
 
 I'd rather walk ___ wait for a crowded bus.
 
@@ -4625,7 +4625,7 @@ I'd rather walk ___ wait for a crowded bus.
 
 Rule: 'Would rather A than B': I'd rather walk than wait.
 
-**`gw_semicolon`** · which · draft
+**`gw_semicolon`** · which · approved
 
 Which sentence is correct?
 
@@ -4636,7 +4636,7 @@ Which sentence is correct?
 
 Rule: Two full sentences cannot be joined by a comma alone: use a semicolon, a full stop, or a joining word (the server crashed, so we lost an hour).
 
-**`gw_childrens`** · which · draft
+**`gw_childrens`** · which · approved
 
 Which sentence is correct?
 
@@ -4647,7 +4647,7 @@ Which sentence is correct?
 
 Rule: 'Children' is already plural, so it takes 's: the children's books.
 
-**`gw_one_of_plural`** · which · draft
+**`gw_one_of_plural`** · which · approved
 
 Which sentence is correct?
 
@@ -4658,18 +4658,18 @@ Which sentence is correct?
 
 Rule: 'One of the ...' is followed by a plural noun: one of the most talented designers.
 
-**`gw_news_is`** · which · draft
+**`gw_news_is`** · which · approved
 
 Which sentence is correct?
 
 - (a) The news are encouraging.
 - (b) The news is encouraging.  **← answer**
 - (c) The newses are encouraging.
-- (d) The new is encouraging.
+- (d) The news have been encouraging.
 
 Rule: 'News' looks plural but is uncountable and singular: the news is encouraging.
 
-**`gw_five_year_old`** · which · draft
+**`gw_five_year_old`** · which · approved
 
 Which sentence is correct?
 
@@ -4691,18 +4691,18 @@ Which sentence is correct?
 
 Rule: 'Stop + -ing' means to give something up; 'stop to' means to pause in order to do it, so 'stopped to smoke for good' says the opposite of what is meant.
 
-**`gw_cheapest`** · which · draft
+**`gw_cheapest`** · which · approved
 
 Which sentence is correct?
 
-- (a) Of all the options, this one is the cheaper.
-- (b) Of all the options, this one is the cheapest.  **← answer**
-- (c) Of all the options, this one is more cheap.
-- (d) Of all the options, this one is the most cheapest.
+- (a) Of the five quotations, this is the cheapest than the others.
+- (b) Of the five quotations, this is the cheapest.  **← answer**
+- (c) Of the five quotations, this is cheaper of all five.
+- (d) Of the five quotations, this is the most cheapest.
 
-Rule: Among more than two, use the superlative: the cheapest. 'The cheaper' compares two.
+Rule: Comparing one price against the whole set of five calls for 'the cheapest'. Do not add 'more', 'most' or 'than' to that superlative.
 
-**`gw_a_number_have`** · which · draft
+**`gw_a_number_have`** · which · approved
 
 Which sentence is correct?
 
