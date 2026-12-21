@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 42 passages (36 drafts)
+- Reading: 46 passages (40 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -2980,6 +2980,290 @@ Why: The writer names the drawback and still recommends them as a practical way 
 Line: “It is more useful to ask why the secure path was harder than the insecure one”
 
 Why: The last paragraph turns the lesson to software builders: blaming users is easy, redesigning the path is useful.
+
+### `rd_used_books` · The second life of a textbook · draft · 472 words
+
+> At the end of every semester, piles of textbooks change hands outside colleges. Seniors sell to juniors, small shops buy and resell, and some books pass through four or five owners before they fall apart. This informal market rarely gets much attention, yet it saves students a great deal of money and quietly teaches some useful lessons about how prices are set.
+>
+> The price of a used book depends on more than its condition. A book that is still on the syllabus sells quickly and holds its value, while one replaced by a new edition may become almost worthless overnight, even if its content has barely changed. The timing matters too: a book sold at the start of a semester, when demand is high, fetches far more than the same book sold at the end, when every senior is trying to sell.
+>
+> Publishers know this well. Frequent new editions, with chapters rearranged and exercises renumbered, make older copies harder to use alongside a class that follows the new one. Students and teachers sometimes see this as a way to kill the used market. Publishers reply that new editions update content and fix errors. Both can be true, and the effect on a student's budget is the same either way.
+>
+> Used books also carry something new copies do not: the marks of earlier readers. Underlined passages, notes in the margin and a senior's summary written on the inside cover can save hours, or mislead badly if the earlier reader misunderstood. A used book is, in this sense, a conversation with someone who studied the same subject a year or two before.
+>
+> The market depends heavily on trust and information. Buyers cannot easily check whether pages are missing or whether the edition matches the syllabus, and sellers know more about the book than buyers do. This kind of gap, where one side knows more than the other, appears in many markets, from used cars to second-hand phones, and it explains why buyers often pay less than an honest seller's book is worth.
+>
+> Online groups and college notice boards have made the market more efficient. A student can now post a photograph, the edition number and the price, and reach hundreds of buyers in minutes. Better information narrows the gap between buyer and seller, and prices settle closer to what the books are really worth. Some colleges also run book banks that lend textbooks for a semester for a small deposit.
+>
+> There is a small lesson in economics here, available to any student who has bought or sold a used book. Prices reflect timing, information and trust as much as the object itself. And a market that seems minor, carried out with cash on a pavement, can make a real difference to how much a degree costs and who can afford to study comfortably.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why students should buy only new textbooks.
+- (b) How the market for used textbooks works, and what it shows about prices, information and trust.  **← answer**
+- (c) Why publishers release new editions.
+- (d) How to write notes in a textbook.
+
+Line: “quietly teaches some useful lessons about how prices are set”
+
+Why: New editions and margin notes are parts of the story; the last paragraph states the lesson about timing, information and trust.
+
+**Q2** (detail) According to the passage, when does a used book fetch more money?
+
+- (a) At the end of a semester.
+- (b) At the start of a semester, when demand is high.  **← answer**
+- (c) After a new edition is released.
+- (d) When it is full of notes.
+
+Line: “a book sold at the start of a semester, when demand is high, fetches far more”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why might a buyer pay less than an honest seller's book is really worth?
+
+- (a) Buyers always have little money.
+- (b) The buyer cannot easily check the book, so they pay less to allow for hidden problems.  **← answer**
+- (c) Honest sellers ask for less.
+- (d) Old books lose all their value.
+
+Line: “sellers know more about the book than buyers do”
+
+Why: Not knowing whether pages are missing, the buyer discounts every book, honest or not.
+
+**Q4** (attitude) How does the writer present the debate about frequent new editions?
+
+- (a) Publishers are clearly lying.
+- (b) Both sides may have a point, but the effect on a student's budget is the same.  **← answer**
+- (c) New editions are always needed.
+- (d) Students are wrong to complain.
+
+Line: “Both can be true, and the effect on a student's budget is the same either way.”
+
+Why: The writer gives both sides without choosing between them, then turns to the cost to students.
+
+**Q5** (vocabulary) Why does the writer call a used book 'a conversation with someone who studied the same subject'?
+
+- (a) The seller explains the book when selling it.
+- (b) The earlier reader's underlining and notes pass on their thinking, whether helpful or mistaken.  **← answer**
+- (c) Students discuss books in class.
+- (d) The author answers questions.
+
+Line: “Underlined passages, notes in the margin and a senior's summary written on the inside cover”
+
+Why: The 'conversation' is with the earlier reader, through the marks they left.
+
+### `rd_asking_questions` · The craft of asking a good question · draft · 470 words
+
+> Most interview advice is about answering questions, but the questions a candidate asks can matter just as much. Near the end of many interviews comes the invitation: 'Do you have any questions for us?' A surprising number of candidates say no, or ask something they could have found on the company's website in a minute. Both answers waste a chance to show how the candidate thinks.
+>
+> A good question shows preparation. 'What does your company do?' shows none. 'I read that your team moved its systems to the cloud last year; what was the hardest part of that move?' shows that the candidate has done some reading and is curious about the work itself. The second question also invites a real conversation, which interviewers tend to remember.
+>
+> A good question is also about something the candidate genuinely wants to know. Questions about what a typical week looks like for a new graduate, how feedback is given, or what separates people who do well in the role from those who struggle are useful to the candidate, and they reveal priorities that an interviewer is glad to see. Questions asked only to impress are easy to spot and rarely do.
+>
+> The same craft applies far beyond interviews. In class, a precise question such as 'why does this step use the inverse rather than the transpose?' is more useful than 'I didn't understand anything', because it shows exactly where the gap is and makes the answer easier to give. People who learn quickly are often those who have learned to ask questions that pinpoint their confusion.
+>
+> At work, clarifying questions save enormous amounts of time. Before starting a task, asking who it is for, what a good result looks like and when it is needed can prevent days of work on the wrong thing. Many new employees hesitate to ask, fearing they will look slow. Most managers would far rather answer three questions at the start than discover a misunderstanding at the end.
+>
+> Some questions are better avoided, at least early on. Asking about salary or leave in the first conversation can suggest that these are the candidate's main interests, though they are perfectly reasonable things to discuss once an offer is near. Questions that challenge an interviewer aggressively, or show that the candidate has not listened to what was said earlier, also tend to land badly.
+>
+> Preparing a few questions in advance is sensible, but the best questions often grow out of the conversation itself. A candidate who listens carefully and asks about something the interviewer mentioned, such as 'You said the team is growing; what kind of problems is it growing to solve?', shows attention as well as curiosity. In the end, a good question is a small proof that the candidate was thinking all along.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why candidates should not ask questions in interviews.
+- (b) Why asking good questions matters in interviews, study and work, and what makes a question good.  **← answer**
+- (c) How to negotiate a salary.
+- (d) Why managers dislike questions.
+
+Line: “the questions a candidate asks can matter just as much”
+
+Why: The passage covers interviews, class and work, and what separates a good question from a poor one.
+
+**Q2** (detail) Which question does the passage give as showing no preparation?
+
+- (a) What was the hardest part of moving to the cloud?
+- (b) What does your company do?  **← answer**
+- (c) How is feedback given?
+- (d) What problems is the team growing to solve?
+
+Line: “'What does your company do?' shows none.”
+
+Why: The second paragraph contrasts it with the cloud question, which shows reading and curiosity.
+
+**Q3** (inference) Why is 'I didn't understand anything' less useful than a precise question in class?
+
+- (a) Teachers dislike long questions.
+- (b) It does not show where the gap is, so it is harder to answer.  **← answer**
+- (c) It is rude.
+- (d) It takes too long to say.
+
+Line: “it shows exactly where the gap is and makes the answer easier to give”
+
+Why: The precise question is praised for pinpointing the gap; the vague one gives the teacher nothing to aim at.
+
+**Q4** (attitude) What is the writer's view of asking about salary?
+
+- (a) It should never be discussed.
+- (b) It is reasonable, but better left until an offer is near than raised in the first conversation.  **← answer**
+- (c) It should be the first question asked.
+- (d) It shows the candidate is well prepared.
+
+Line: “though they are perfectly reasonable things to discuss once an offer is near”
+
+Why: The sixth paragraph is about timing, not about whether salary may be discussed at all.
+
+**Q5** (application) An interviewer mentions that the team is growing. Which question would make the impression the passage describes?
+
+- (a) What is the salary for this role?
+- (b) What kind of problems is the team growing to solve?  **← answer**
+- (c) What does your company do?
+- (d) How many days of leave do I get?
+
+Line: “what kind of problems is it growing to solve?”
+
+Why: The last paragraph gives this as a question that grows out of the conversation and shows attention.
+
+### `rd_crop_mix` · Why farmers do not grow just one crop · draft · 499 words
+
+> From a train window, a field of a single crop stretching to the horizon looks efficient. One crop means one set of tools, one kind of knowledge and one market to sell in. Yet many small farmers in India deliberately grow several crops on the same land, sometimes in the same field, and they often have good reasons. Their choices say a lot about how to live with uncertainty.
+>
+> The first reason is risk. A single crop can be ruined by one bad season, one pest or one collapse in its price. A farmer who grows a cereal, a pulse and a vegetable is unlikely to lose all three at once. The total harvest in a good year may be a little lower than a single well-chosen crop would give, but the bad years are far less disastrous. For a family with little savings, avoiding disaster matters more than maximising the average.
+>
+> The second is the soil. Growing the same crop year after year can draw the same nutrients out of the soil and let pests that feed on that crop build up. Rotating crops, or growing some together, can break this cycle. Pulses, for example, add nitrogen to the soil through their roots, which benefits the crop that follows them. The mix is not only a hedge against bad luck; it can make the land itself healthier.
+>
+> There is also the household to feed. A farmer who grows only a cash crop must buy almost all of the family's food, and is exposed if food prices rise while the crop's price falls. Growing some food crops alongside means that, whatever the market does, the family eats. Many farmers keep a small patch for this purpose even when most of their land goes to a crop grown for sale.
+>
+> Specialising has real advantages too, and many farmers do it. A single crop can be cheaper to grow at scale, easier to sell in bulk and better suited to machines. Where irrigation is reliable, crop insurance is available and markets are close, the case for specialising grows stronger. The right mix depends on how much risk a farmer can afford to carry.
+>
+> Investors describe the same idea as diversification. Putting all of one's savings into a single company's shares can produce the highest return if that company does well, and the worst loss if it does not. Spreading savings across many investments gives up a little of the best case in exchange for protection against the worst. The farmer with three crops and the investor with many shares are solving the same problem.
+>
+> The lesson extends to careers and skills. A student who builds only one narrow skill may do brilliantly if demand for it stays high, and struggle if it falls. Building a few related skills, while still going deep in one, offers some of the farmer's protection. Diversifying is not about doing everything; it is about making sure that one bad season cannot ruin the whole harvest.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why farmers should grow only cash crops.
+- (b) Why many farmers grow several crops, and how the same idea of spreading risk applies to savings and careers.  **← answer**
+- (c) How trains help farmers.
+- (d) Why pulses are the best crop.
+
+Line: “Their choices say a lot about how to live with uncertainty.”
+
+Why: The passage gives the farmers' reasons, then links them to investing and to careers.
+
+**Q2** (detail) According to the passage, how do pulses benefit the crop that follows them?
+
+- (a) They keep pests away.
+- (b) They add nitrogen to the soil through their roots.  **← answer**
+- (c) They provide shade.
+- (d) They use less water.
+
+Line: “Pulses, for example, add nitrogen to the soil through their roots”
+
+Why: It is stated in the third paragraph.
+
+**Q3** (inference) Why might a family with little savings prefer a mix of crops even if it gives a slightly lower harvest in good years?
+
+- (a) Mixed crops are easier to sell.
+- (b) Avoiding a disastrous year matters more to them than a slightly higher average.  **← answer**
+- (c) The government requires it.
+- (d) Mixed crops grow faster.
+
+Line: “For a family with little savings, avoiding disaster matters more than maximising the average.”
+
+Why: Without savings, one ruined season can be catastrophic, so protection against the worst year outweighs a better average.
+
+**Q4** (attitude) What is the writer's view of specialising in a single crop?
+
+- (a) It is always a mistake.
+- (b) It has real advantages, and becomes more sensible where irrigation, insurance and markets reduce the risk.  **← answer**
+- (c) It is only for large companies.
+- (d) It should be banned.
+
+Line: “Specialising has real advantages too, and many farmers do it.”
+
+Why: The fifth paragraph gives the case for specialising and the conditions that strengthen it.
+
+**Q5** (application) According to the last paragraph, what should a student do with their skills?
+
+- (a) Learn as many unrelated skills as possible.
+- (b) Go deep in one skill while building a few related ones as protection.  **← answer**
+- (c) Focus on only one narrow skill.
+- (d) Avoid choosing any skill until after college.
+
+Line: “Building a few related skills, while still going deep in one”
+
+Why: The paragraph adds that diversifying 'is not about doing everything', which rules out the first option.
+
+### `rd_notes` · Notes by hand and notes by keyboard · draft · 451 words
+
+> In many lecture halls, a row of laptops glows while a few students write in notebooks. The laptop users can type almost every word the lecturer says. The notebook users cannot keep up and must decide what to write down. It seems obvious that the typists end up with better notes. Yet when students are tested later on what they understood, the advantage often goes the other way.
+>
+> The explanation lies in what each method makes the student do. Typing is fast enough to record a lecture nearly word for word, and that is exactly what many students do, transcribing without thinking much about meaning. Writing by hand is slower, so the writer is forced to listen, decide what matters, and put it in their own words. That act of choosing and rephrasing is itself a form of learning.
+>
+> Several studies comparing the two have suggested that hand-written notes are shorter but more useful for understanding ideas, while typed notes contain more words but less processing. When typists were asked to avoid copying word for word, many still did, because the habit is hard to resist when the keyboard can keep up. Having every word on the page also felt safer, even when it helped less.
+>
+> None of this means laptops are useless for notes. Typed notes are easier to search, edit, share and keep organised, and for students with certain disabilities they may be the only practical choice. The problem is not the keyboard itself but the temptation it creates. A student who types in their own words, summarising rather than transcribing, can gain much of the benefit of handwriting.
+>
+> The laptop also brings distraction. A notebook does not receive messages or open new tabs. Classroom studies have suggested that a laptop open to other things affects not only its owner but also the students sitting behind, who can see its screen. A device meant for notes easily becomes a window onto everything else.
+>
+> The most important step may come after the lecture rather than during it. Notes reviewed and rewritten within a day, with gaps filled and questions marked, are far more useful than notes that are never opened again. Whether a student writes or types, the learning happens in the effort to make sense of the material, and that effort can happen at any stage.
+>
+> For students preparing for interviews, the lesson is broader than note-taking. Recording information is not the same as understanding it. Highlighting a book, saving videos or copying solutions can feel productive while building little real knowledge. The methods that work tend to be the ones that force the mind to choose, summarise and explain, however slow they feel at the time.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) Laptops should be banned from lectures.
+- (b) Writing by hand tends to help understanding because it forces choosing and rephrasing, and any method works better when it involves that effort.  **← answer**
+- (c) Typed notes are always better because they are longer.
+- (d) Students should not take notes at all.
+
+Line: “That act of choosing and rephrasing is itself a form of learning.”
+
+Why: The fourth paragraph says laptops are not useless; the passage's point is the effort of processing, whatever the tool.
+
+**Q2** (detail) According to the passage, what is one advantage of typed notes?
+
+- (a) They help understanding more.
+- (b) They are easier to search, edit and share.  **← answer**
+- (c) They are always shorter.
+- (d) They prevent distraction.
+
+Line: “Typed notes are easier to search, edit, share and keep organised”
+
+Why: It is stated in the fourth paragraph.
+
+**Q3** (inference) Why do typists often copy a lecture word for word even when asked not to?
+
+- (a) They do not understand the lecture.
+- (b) The keyboard is fast enough to keep up, so the habit of transcribing is hard to resist.  **← answer**
+- (c) Lecturers ask them to.
+- (d) Their laptops copy automatically.
+
+Line: “the habit is hard to resist when the keyboard can keep up”
+
+Why: Speed makes copying possible, and the third paragraph says the habit persisted even after the instruction.
+
+**Q4** (purpose) Why does the writer mention the students sitting behind a laptop user?
+
+- (a) To show that laptops can distract others nearby, not only their owners.  **← answer**
+- (b) To suggest that students should sit at the front.
+- (c) To argue that laptop screens are too bright.
+- (d) To show that students share notes.
+
+Line: “affects not only its owner but also the students sitting behind, who can see its screen”
+
+Why: The example widens the cost of distraction beyond the owner.
+
+**Q5** (application) A student types her notes in lectures. What does the passage suggest she do to learn more from them?
+
+- (a) Switch to recording the lectures.
+- (b) Summarise in her own words while typing, and review and rewrite the notes within a day.  **← answer**
+- (c) Type even faster to catch every word.
+- (d) Delete the notes after the exam.
+
+Line: “A student who types in their own words, summarising rather than transcribing, can gain much of the benefit of handwriting.”
+
+Why: It combines the fourth paragraph's advice with the sixth's: review within a day.
 
 ## Grammar
 
