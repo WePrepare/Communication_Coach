@@ -121,7 +121,7 @@ def _mixed(items, seen: Counter[str], rng: random.Random, k: int) -> list:
 
 def open_round(db: Session, candidate_id: str) -> M17Round | None:
     return db.exec(select(M17Round).where(M17Round.candidate_id == candidate_id, M17Round.status == "open")
-                   .order_by(col(M17Round.started_at).desc())).first()
+                   .order_by(col(M17Round.number).desc())).first()
 
 
 def start(db: Session, candidate_id: str) -> M17Round:
@@ -482,7 +482,7 @@ def summary(part: M17RoundPart | None, repeat: bool = False) -> dict | None:
 
 def history(db: Session, candidate_id: str) -> dict:
     rows = list(db.exec(select(M17Round).where(M17Round.candidate_id == candidate_id)
-                        .order_by(col(M17Round.started_at).desc())).all())
+                        .order_by(col(M17Round.number).desc())).all())
     out = []
     for r in rows:
         done = _parts(db, r)

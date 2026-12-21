@@ -100,8 +100,8 @@ def _fmt(value: float | int | None, unit: str = "") -> str:
 def _previous(db: Session, rnd: M17Round, part: str) -> tuple[M17Round, M17RoundPart] | None:
     """The student's most recent earlier round in which this part was done."""
     rows = db.exec(select(M17Round).where(M17Round.candidate_id == rnd.candidate_id, M17Round.id != rnd.id,
-                                          M17Round.started_at < rnd.started_at)
-                   .order_by(col(M17Round.started_at).desc())).all()
+                                          M17Round.number < rnd.number)
+                   .order_by(col(M17Round.number).desc())).all()
     for r in rows:
         found = _parts(db, r).get(part)
         if found is not None and found.status == "done":
