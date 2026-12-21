@@ -1,0 +1,333 @@
+"""The communication round: five parts in one sitting, each checked in code, counted per student, no round score."""
+import json
+import re
+import urllib.error
+
+import pytest
+from fastapi.testclient import TestClient
+
+from backend_M17_Communication_Coach import partner, round_bank, rounds, upstreams
+from backend_M17_Communication_Coach.app import app
+from backend_M17_Communication_Coach.round_bank import (
+    CONVERSATION_REPLIES,
+    GRAMMAR,
+    GRAMMAR_PER_ROUND,
+    LISTENING,
+    READING,
+    SPEAKING,
+    TOPICS,
+)
+from backend_M17_Communication_Coach.upstreams import FixtureUpstreams
+
+
+def student(cid):
+    return {"X-Role": "student", "X-Candidate-Id": cid}
+
+
+def secret():
+    from ai_core import service
+    return service.headers()
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as c:
+        yield c
+
+
+@pytest.fixture(autouse=True)
+def _quiet(monkeypatch):
+    """No model here: the partner asks its set questions, and the round says so."""
+    upstreams.set_reader(FixtureUpstreams())
+    monkeypatch.setattr(partner, "model_available", lambda _cid: False)
+    monkeypatch.setattr(partner, "next_line", lambda history, topic, who, cid, n: (partner.scripted(topic, n), "script"))
+    yield
+    upstreams.set_reader(None)
+
+
+def start(client, cid):
+    got = client.post("/v1/coach/rounds", json={"candidate_id": cid}, headers=student(cid))
+    assert got.status_code == 201, got.text
+    return got.json()
+
+
+def part(view, name):
+    return next(p for p in view["parts"] if p["part"] == name)
+
+
+def picks_of(view):
+    from sqlmodel import Session
+
+    from backend_M17_Communication_Coach import db
+    with Session(db.engine) as s:
+        return rounds.get(s, view["id"]).picks
+
+
+def key_of(rnd, name):
+    """The right answers, from the bank: what a student who knew them would send."""
+    picks = picks_of(rnd)
+    if name == "grammar":
+        return [round_bank.BY_ID[i].answer for i in picks["grammar"]]
+    return [q.answer for q in round_bank.BY_ID[picks[name]].questions]
+
+
+# ---------------------------------------------------------------- the bank
+def test_every_answer_is_in_its_passage_and_has_one_right_option():
+    for p in (*LISTENING, *READING):
+        assert len(p.questions) >= 3, p.id
+        for q in p.questions:
+            assert q.evidence in p.text, (p.id, q.evidence)
+            assert 0 <= q.answer < len(q.options) and len(set(q.options)) == len(q.options), (p.id, q.ask)
+    for g in GRAMMAR:
+        assert 0 <= g.answer < len(g.options) and g.rule and g.kind in ("pick", "which"), g.id
+        assert g.kind != "pick" or "___" in g.text, g.id
+
+
+def test_ids_are_unique_and_a_round_never_runs_short():
+    ids = [x.id for x in (*LISTENING, *READING, *GRAMMAR, *SPEAKING, *TOPICS)]
+    assert len(ids) == len(set(ids))
+    assert len(GRAMMAR) >= GRAMMAR_PER_ROUND * 3            # three rounds before a grammar item comes back
+    assert all(len(t.follow_ups) + len(round_bank.GENERIC_FOLLOW_UPS) >= CONVERSATION_REPLIES for t in TOPICS)
+
+
+def test_nothing_in_the_bank_judges_how_someone_speaks():
+    text = json.dumps([repr(x) for x in (*LISTENING, *READING, *GRAMMAR, *SPEAKING, *TOPICS)]).lower()
+    assert not re.search(r"\baccent|pronunciation|native speaker", text)
+
+
+def test_every_speaking_prompt_asks_more_than_one_thing():
+    from backend_M17_Communication_Coach import parts
+    assert all(len(parts.split(p.text)) >= 2 for p in SPEAKING)
+
+
+# ---------------------------------------------------------------- a round, part by part
+def test_a_round_has_five_parts_in_order_and_no_score(client):
+    v = start(client, "round-a")
+    assert [p["part"] for p in v["parts"]] == list(rounds.PARTS)
+    assert v["next"] == "speaking" and v["number"] == 1 and v["status"] == "open"
+    assert "score" not in json.dumps(v).lower().replace("no round score", "")
+    assert v["partner_note"] == partner.NO_MODEL
+    listen = part(v, "listening")
+    assert "text" not in listen and listen["say"]          # heard first; the passage is shown with the answers
+    assert all("answer" not in q for q in listen["questions"])
+    assert part(v, "conversation")["lines"][0]["speaker"] == "partner"
+    assert start(client, "round-a")["id"] == v["id"]        # one open round at a time
+
+
+def test_listening_counts_what_the_passage_said_and_shows_where(client):
+    v = start(client, "round-listen")
+    right = key_of(v, "listening")
+    wrong_first = [(right[0] + 1) % len(part(v, "listening")["questions"][0]["options"]), *right[1:]]
+    got = client.post(f"/v1/coach/rounds/{v['id']}/listening", json={"answers": wrong_first, "replays": 1},
+                      headers=student("round-listen")).json()
+    r = part(got, "listening")["result"]
+    assert (r["right"], r["of"], r["replays"]) == (len(right) - 1, len(right), 1)
+    assert r["items"][0]["right"] is False and r["items"][0]["evidence"] in r["passage"]
+    assert part(got, "listening")["text"]                   # now the passage can be read
+    again = client.post(f"/v1/coach/rounds/{v['id']}/listening", json={"answers": right},
+                        headers=student("round-listen"))
+    assert again.status_code == 409
+
+
+def test_an_unanswered_question_is_not_answered_not_wrong(client):
+    v = start(client, "round-blank")
+    n = len(part(v, "reading")["questions"])
+    got = client.post(f"/v1/coach/rounds/{v['id']}/reading", json={"answers": [None] * n, "reading_ms": 1200},
+                      headers=student("round-blank")).json()
+    r = part(got, "reading")["result"]
+    assert (r["right"], r["answered"], r["of"]) == (0, 0, n)
+    assert r["reading_wpm"] is None and r["note"] == "Reading time not measured."     # a 1.2 s "read" is a click
+
+
+def test_answers_must_fit_the_questions(client):
+    v = start(client, "round-fit")
+    bad = client.post(f"/v1/coach/rounds/{v['id']}/grammar", json={"answers": [0]}, headers=student("round-fit"))
+    assert bad.status_code == 422
+    n = len(part(v, "grammar")["items"])
+    worse = client.post(f"/v1/coach/rounds/{v['id']}/grammar", json={"answers": [9] * n}, headers=student("round-fit"))
+    assert worse.status_code == 422
+
+
+def test_reading_time_and_grammar_rules(client):
+    v = start(client, "round-read")
+    got = client.post(f"/v1/coach/rounds/{v['id']}/reading",
+                      json={"answers": key_of(v, "reading"), "reading_ms": 60_000}, headers=student("round-read")).json()
+    r = part(got, "reading")["result"]
+    assert r["right"] == r["of"] and r["reading_wpm"] == r["words"]
+    got = client.post(f"/v1/coach/rounds/{v['id']}/grammar", json={"answers": key_of(v, "grammar")},
+                      headers=student("round-read")).json()
+    g = part(got, "grammar")["result"]
+    assert g["right"] == g["of"] == GRAMMAR_PER_ROUND and all(i["rule"] for i in g["items"])
+
+
+def test_speaking_is_an_ordinary_answer_with_its_parts_checked(client):
+    v = start(client, "round-speak")
+    body = {"text": "I learned guitar from videos. I would start with a teacher next time because I picked up bad "
+                    "habits early on.", "modality": "typed"}
+    got = client.post(f"/v1/coach/rounds/{v['id']}/speaking", json=body, headers=student("round-speak")).json()
+    m = part(got, "speaking")["result"]["measures"]
+    assert m["pace_wpm"]["value"] is None and m["fillers_per_100w"]["value"] is None    # typed: not measured
+    assert m["question_parts"]["value"] >= 2 and m["parts_missed"]["value"] is not None
+    tid = part(got, "speaking")["result"]["turn_id"]
+    assert client.get(f"/v1/coach/turns/{tid}/timeline", headers=student("round-speak")).status_code == 200
+    profile = client.get("/v1/coach/candidates/round-speak/profile", headers=student("round-speak")).json()
+    assert profile["spoken_answers"] == 0                     # practice never feeds the profile
+
+
+def test_the_conversation_is_counted_from_the_students_own_lines(client):
+    cid = "round-talk"
+    v = start(client, cid)
+    replies = [
+        {"text": "Mostly dal chawal, my mother makes the best one.", "modality": "spoken", "duration_ms": 3000,
+         "wait_ms": 800},
+        {"text": "Sorry, can you repeat that?", "modality": "spoken", "duration_ms": 1200, "wait_ms": 400},
+        {"text": "Yes, I tried once in the hostel. It was a disaster, honestly. What about you, do you cook?",
+         "modality": "spoken", "duration_ms": 5000, "wait_ms": 1200, "asked_again": 1},
+        {"text": "Okay.", "modality": "typed"},
+        {"text": "I think home food just tastes better because you know who made it.", "modality": "typed"},
+    ]
+    for body in replies:
+        got = client.post(f"/v1/coach/rounds/{v['id']}/talk", json=body, headers=student(cid)).json()
+        assert got["done"] is False and got["by"] == "script" and got["line"]
+    last = client.post(f"/v1/coach/rounds/{v['id']}/talk", json={"text": "Thanks, this was fun.", "modality": "typed"},
+                       headers=student(cid)).json()
+    assert last["done"] is True and last["line"].startswith("I've really enjoyed this")
+    r = last["result"]
+    assert r["replies"] == CONVERSATION_REPLIES == 6
+    assert r["questions_back"] == 2 and r["asked_again"] == 2 and r["short_replies"] == 2
+    assert r["mean_wait_ms"] == 800 and 0 < r["talk_share"] < 1 and r["partner_by"] == ["script"]
+    view = client.get(f"/v1/coach/rounds/{v['id']}", headers=student(cid)).json()
+    lines = part(view, "conversation")["lines"]
+    assert [ln["speaker"] for ln in lines[:3]] == ["partner", "student", "partner"]
+    assert len({ln["text"] for ln in lines if ln["speaker"] == "partner"}) == len(
+        [ln for ln in lines if ln["speaker"] == "partner"])  # never the same line twice
+
+
+def test_ending_a_conversation_with_nothing_said_skips_it(client):
+    v = start(client, "round-quiet")
+    got = client.post(f"/v1/coach/rounds/{v['id']}/talk/end", headers=student("round-quiet")).json()
+    assert got["done"] is True and got["result"] is None
+    view = client.get(f"/v1/coach/rounds/{v['id']}", headers=student("round-quiet")).json()
+    assert part(view, "conversation")["status"] == "skipped"
+
+
+def test_the_fluency_switch_hides_waits_and_fillers_in_the_conversation(client):
+    cid = "round-fluency"
+    client.put(f"/v1/coach/candidates/{cid}/settings", json={"filler_coaching_off": True}, headers=student(cid))
+    v = start(client, cid)
+    client.post(f"/v1/coach/rounds/{v['id']}/talk", json={"text": "Um, I like biryani a lot, um, really.",
+                                                         "modality": "spoken", "duration_ms": 3000, "wait_ms": 900},
+                headers=student(cid))
+    got = client.post(f"/v1/coach/rounds/{v['id']}/talk/end", headers=student(cid)).json()
+    assert got["done"] is True
+    r = part(client.get(f"/v1/coach/rounds/{v['id']}", headers=student(cid)).json(), "conversation")["result"]
+    assert "mean_wait_ms" not in r and "fillers_per_100w" not in r
+
+
+def test_rounds_are_counted_and_each_part_kept_over_time(client):
+    cid = "round-history"
+    first = start(client, cid)
+    client.post(f"/v1/coach/rounds/{first['id']}/grammar", json={"answers": key_of(first, "grammar")},
+                headers=student(cid))
+    client.post(f"/v1/coach/rounds/{first['id']}/parts/listening/skip", headers=student(cid))
+    done = client.post(f"/v1/coach/rounds/{first['id']}/finish", headers=student(cid)).json()
+    assert done["status"] == "finished" and done["finished_at"]
+    second = start(client, cid)
+    assert second["id"] != first["id"] and second["number"] == 2
+    # what was seen least comes first: no grammar item from round one comes back in round two
+    assert not set(picks_of(first)["grammar"]) & set(picks_of(second)["grammar"])
+    h = client.get(f"/v1/coach/candidates/{cid}/rounds", headers=student(cid)).json()
+    assert (h["started"], h["finished"]) == (2, 1)
+    old = next(r for r in h["rounds"] if r["number"] == 1)
+    assert old["parts"]["grammar"] == {"status": "done", "right": GRAMMAR_PER_ROUND, "of": GRAMMAR_PER_ROUND}
+    assert old["parts"]["listening"] == {"status": "skipped"} and old["parts"]["speaking"] is None
+    assert "total" not in json.dumps(h) and "score" not in json.dumps(h).replace("no round score", "")
+    late = client.post(f"/v1/coach/rounds/{first['id']}/reading", json={"answers": [0, 0, 0]}, headers=student(cid))
+    assert late.status_code == 409
+
+
+def test_another_student_cannot_see_or_answer_a_round(client):
+    v = start(client, "round-owner")
+    assert client.get(f"/v1/coach/rounds/{v['id']}", headers=student("someone-else")).status_code == 403
+    took = client.post(f"/v1/coach/rounds/{v['id']}/grammar", json={"answers": [0] * GRAMMAR_PER_ROUND},
+                       headers=student("someone-else"))
+    assert took.status_code == 403
+    assert client.post("/v1/coach/rounds", json={"candidate_id": "round-owner"},
+                       headers=student("someone-else")).status_code == 403
+    assert client.get("/v1/coach/rounds/not-a-round", headers=student("round-owner")).status_code == 404
+
+
+# ---------------------------------------------------------------- the partner
+def test_a_partner_line_that_judges_is_never_said():
+    assert partner.clean("Your accent is lovely! Tell me more.") is None
+    assert partner.clean("Good grammar there. What else?") is None
+    assert partner.clean("That sounds like a tough interview.") is None
+    assert partner.clean('Meera: "Oh nice! I love that place."') == "Oh nice! I love that place."
+    long = " ".join(["This is a sentence with seven words."] * 12)
+    assert len(partner.clean(long).split()) <= partner.MAX_WORDS
+
+
+class _Route:
+    model = "test-model"
+    keys = ("k-1",)
+
+    class provider:  # noqa: N801 - the shape ai_core.models.Route has
+        base_url = "https://example.invalid/v1"
+
+    def __bool__(self):
+        return True
+
+
+def test_the_partner_talks_through_a_model_and_falls_back_when_it_fails(monkeypatch):
+    monkeypatch.undo()                                       # the real next_line, with a fake model behind it
+    monkeypatch.setattr(partner, "resolve", lambda *a, **k: _Route())
+    sent = {}
+
+    def post(url, key, body, timeout):
+        sent.update(body)
+        return {"choices": [{"message": {"content": "Ha, same here! Which dish do you make best?"}}]}
+
+    topic, who = TOPICS[0], round_bank.PARTNERS[0]
+    line, by = partner.next_line([("partner", topic.opener), ("student", "Dal.")], topic, who, "c1", 1, post=post)
+    assert (line, by) == ("Ha, same here! Which dish do you make best?", "model")
+    assert sent["messages"][0]["role"] == "system" and who.name in sent["messages"][0]["content"]
+    assert [m["role"] for m in sent["messages"][1:]] == ["assistant", "user"]
+
+    def judging(url, key, body, timeout):
+        return {"choices": [{"message": {"content": "Your English is very fluent!"}}]}
+
+    assert partner.next_line([], topic, who, "c1", 1, post=judging) == (partner.scripted(topic, 1), "script")
+
+    def refused(url, key, body, timeout):
+        raise urllib.error.HTTPError(url, 429, "rate limit", {}, None)
+
+    monkeypatch.setattr(partner.student_keys, "note_refusal", lambda *a: None)
+    assert partner.next_line([], topic, who, "c1", 2, post=refused) == (partner.scripted(topic, 2), "script")
+
+
+# ---------------------------------------------------------------- erasing a student
+def test_delete_everything_takes_every_m17_row_about_one_student_and_nothing_else(client):
+    from sqlmodel import Session, select
+
+    from backend_M17_Communication_Coach import db, rights
+
+    for cid in ("erase-me", "keep-me"):
+        v = start(client, cid)
+        client.post(f"/v1/coach/rounds/{v['id']}/speaking", json={"text": "I would pick Pune because it is calm.",
+                                                                 "modality": "typed"}, headers=student(cid))
+        client.post(f"/v1/coach/rounds/{v['id']}/talk", json={"text": "Biryani, always."}, headers=student(cid))
+        client.post("/v1/coach/turns", json={"source_module": "M06", "turn_id": f"t-{cid}", "candidate_id": cid,
+                                             "text": "A queue is first in, first out.", "modality": "typed"},
+                    headers=secret())
+        client.put(f"/v1/coach/candidates/{cid}/settings", json={"grammar_check_on": True}, headers=student(cid))
+    assert client.delete("/v1/coach/candidate/erase-me", headers=student("keep-me")).status_code == 403
+    got = client.delete("/v1/coach/candidate/erase-me", headers=student("erase-me")).json()
+    assert got["module"] == "M17" and {"m17_turn", "m17_round", "m17_round_line", "m17_measure",
+                                       "m17_grammar_on"} <= set(got["deleted"])
+    with Session(db.engine) as s:
+        for table in rights._ours():
+            if "candidate_id" in table.c:
+                assert not s.exec(select(table).where(table.c.candidate_id == "erase-me")).all(), table.name
+    kept = client.get("/v1/coach/candidates/keep-me/rounds", headers=student("keep-me")).json()
+    assert kept["started"] == 1
+    assert client.get("/v1/coach/candidates/erase-me/rounds", headers=student("erase-me")).json()["started"] == 0

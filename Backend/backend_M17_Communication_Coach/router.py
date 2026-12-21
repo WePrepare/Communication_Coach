@@ -18,6 +18,15 @@ routes one origin by the first segment after /v1, and ``coach`` collides with no
     POST /v1/coach/prescriptions                           a drill someone asks a student to do (service secret only)
     GET  /v1/coach/candidates/{id}/prescriptions           open ones + adherence
     POST /v1/coach/candidates/{id}/prescriptions/{rx}/skip skipped, recorded without judgement
+    POST /v1/coach/rounds                                  start a communication round (or get the open one)
+    GET  /v1/coach/rounds/{round_id}                       the round: its five parts and what each found
+    POST /v1/coach/rounds/{round_id}/speaking|listening|reading|grammar   one part's answers, checked in code
+    POST /v1/coach/rounds/{round_id}/talk                  one reply in the conversation -> the partner's next line
+    POST /v1/coach/rounds/{round_id}/talk/end              the student ends the conversation
+    POST /v1/coach/rounds/{round_id}/parts/{part}/skip     skipped, recorded without judgement
+    POST /v1/coach/rounds/{round_id}/finish                finished as it stands
+    GET  /v1/coach/candidates/{id}/rounds                  how many rounds, and each part over time
+    DELETE /v1/coach/candidate/{id}                        Settings > Your data: everything M17 keeps (rights)
 """
 from __future__ import annotations
 
@@ -25,13 +34,13 @@ from dataclasses import asdict
 from typing import Annotated, Any
 
 from ai_core.guard import require_candidate
-from ai_core.identity import Principal
+from ai_core.identity import Principal, Role
 from ai_core.service import require_service
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
-from . import coach, db
+from . import coach, db, rights, rounds
 from .access import enforce_access, turns_named, visible
 from .card import stage_of
 from .drills import CATALOGUE, FLUENCY_DRILLS, RECOVERY_PHRASES
@@ -70,6 +79,9 @@ class FloorIn(BaseModel):
     """From M14 only. Being cut in on is not the student's doing and is never read as a weakness."""
 
     cut_ins: list[CutIn] = Field(default_factory=list, max_length=50)
+    share: float | None = Field(default=None, ge=0, le=1, description="the student's share of the group's speaking time")
+    missed_entries: int | None = Field(default=None, ge=0, le=500,
+                                       description="times they started to come in and someone else took the floor")
 
 
 class TurnIn(AnswerIn):
@@ -95,6 +107,29 @@ class PrescriptionIn(BaseModel):
 class SettingsIn(BaseModel):
     filler_coaching_off: bool | None = None
     coaching_off: bool | None = None
+    grammar_check_on: bool | None = None
+
+
+class RoundIn(BaseModel):
+    candidate_id: str
+
+
+class ChoicesIn(BaseModel):
+    """One answer per question, an option's index, or null for none."""
+
+    answers: list[int | None] = Field(max_length=40)
+    replays: int = Field(default=0, ge=0, le=20, description="listening: times the passage was played again")
+    heard: bool = Field(default=True, description="listening: False when no voice could read it out")
+    reading_ms: int | None = Field(default=None, ge=0, le=3_600_000, description="reading: time with the passage")
+
+
+class TalkIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    modality: str | None = Field(default=None, pattern="^(spoken|typed)$")
+    duration_ms: int | None = Field(default=None, ge=0, le=600_000)
+    wait_ms: int | None = Field(default=None, ge=0, le=600_000, description="partner's line end -> first word")
+    recogniser: str | None = None
+    asked_again: int = Field(default=0, ge=0, le=20, description="'say that again' presses before this reply")
 
 
 class StarResultIn(BaseModel):
@@ -214,7 +249,8 @@ def get_settings(candidate_id: str, session: SessionDep,
 def put_settings(candidate_id: str, body: SettingsIn, session: SessionDep,
                  principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
     _own(principal, candidate_id)
-    return coach.set_settings(session, candidate_id, body.filler_coaching_off, body.coaching_off)
+    return coach.set_settings(session, candidate_id, body.filler_coaching_off, body.coaching_off,
+                              body.grammar_check_on)
 
 
 @router.get("/drills")
@@ -270,3 +306,116 @@ def skip(candidate_id: str, rx_id: str, session: SessionDep) -> dict[str, Any]:
     if rx is None:
         raise HTTPException(status_code=404, detail="No such prescription.")
     return coach._rx(rx)
+
+
+# ---------------------------------------------------------------- the communication round
+def _round(session: Session, round_id: str, principal: Principal | None, *, act: bool = False):
+    rnd = rounds.get(session, round_id)
+    if rnd is None:
+        raise HTTPException(status_code=404, detail="No such round.")
+    if act:
+        _own(principal, rnd.candidate_id)                 # staff may read a round; only the student does it
+    return rnd
+
+
+def _round_view(session: Session, rnd) -> dict[str, Any]:
+    return rounds.view(session, rnd, coach.fluency_off(session, rnd.candidate_id))
+
+
+def _round_call(fn, *args):
+    try:
+        return fn(*args)
+    except rounds.RoundError as exc:
+        raise HTTPException(status_code=exc.status, detail=str(exc)) from None
+
+
+@router.post("/rounds", status_code=201)
+def start_round(body: RoundIn, session: SessionDep,
+                principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    require_candidate(principal, body.candidate_id)
+    _own(principal, body.candidate_id)
+    return _round_view(session, rounds.start(session, body.candidate_id))
+
+
+@router.get("/rounds/{round_id}")
+def get_round(round_id: str, session: SessionDep,
+              principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    return _round_view(session, _round(session, round_id, principal))
+
+
+@router.post("/rounds/{round_id}/speaking")
+def round_speaking(round_id: str, body: AnswerIn, session: SessionDep, reader: ReaderDep,
+                   principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    try:
+        _round_call(rounds.speaking, session, reader, rnd, body.model_dump(), coach.ingest, coach.measures_of)
+    except coach.TranscriptUnavailable as exc:
+        raise HTTPException(status_code=424, detail=str(exc)) from None
+    return _round_view(session, rnd)
+
+
+@router.post("/rounds/{round_id}/listening")
+def round_listening(round_id: str, body: ChoicesIn, session: SessionDep,
+                    principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    _round_call(rounds.listening, session, rnd, body.answers, body.replays, body.heard)
+    return _round_view(session, rnd)
+
+
+@router.post("/rounds/{round_id}/reading")
+def round_reading(round_id: str, body: ChoicesIn, session: SessionDep,
+                  principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    _round_call(rounds.reading, session, rnd, body.answers, body.reading_ms)
+    return _round_view(session, rnd)
+
+
+@router.post("/rounds/{round_id}/grammar")
+def round_grammar(round_id: str, body: ChoicesIn, session: SessionDep,
+                  principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    _round_call(rounds.grammar, session, rnd, body.answers)
+    return _round_view(session, rnd)
+
+
+@router.post("/rounds/{round_id}/talk")
+def round_talk(round_id: str, body: TalkIn, session: SessionDep,
+               principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    return _round_call(rounds.talk, session, rnd, body.model_dump())
+
+
+@router.post("/rounds/{round_id}/talk/end")
+def round_talk_end(round_id: str, session: SessionDep,
+                   principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    return _round_call(rounds.end_talk, session, rnd)
+
+
+@router.post("/rounds/{round_id}/parts/{part}/skip")
+def round_skip(round_id: str, part: str, session: SessionDep,
+               principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    _round_call(rounds.skip, session, rnd, part)
+    return _round_view(session, rnd)
+
+
+@router.post("/rounds/{round_id}/finish")
+def round_finish(round_id: str, session: SessionDep,
+                 principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    rnd = _round(session, round_id, principal, act=True)
+    return _round_view(session, rounds.finish(session, rnd))
+
+
+@router.get("/candidates/{candidate_id}/rounds")
+def round_history(candidate_id: str, session: SessionDep) -> dict[str, Any]:
+    return rounds.history(session, candidate_id)
+
+
+@router.delete("/candidate/{candidate_id}", tags=["rights"])
+def erase_candidate(candidate_id: str, session: SessionDep,
+                    principal: Principal | None = Depends(enforce_access)) -> dict[str, Any]:
+    """Settings › Your data › Delete everything. The student themself, or an admin."""
+    if principal is None or not (principal.is_self(candidate_id) or principal.role is Role.admin):
+        raise HTTPException(status_code=403, detail="You can only erase your own communication coaching.")
+    return {"module": "M17", "candidate_id": candidate_id, "deleted": rights.erase(session, candidate_id)}

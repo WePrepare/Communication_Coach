@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import itertools
 
+from . import grammar, parts
 from . import speech_shim as sp
 from .detectors import PRESENCE
 from .leverage import ownership_share
@@ -43,6 +44,48 @@ def _recovered(turn: Turn) -> Measure:
     if not turn.cut_ins:
         return _missing("recovered_after_cut_in", "bool", "No one cut in.")
     return Measure("recovered_after_cut_in", any(ok for _, ok in turn.cut_ins), "bool")
+
+
+def _floor(turn: Turn) -> dict[str, Measure]:
+    """A group discussion's floor, as M14 counted it (FR-17.18). Missing when M14 did not report it. Neither is
+    read as good or bad by itself: a quiet share in a loud group is not a fault, so these are shown, never coached."""
+    if turn.floor_share is None:
+        share = _missing("floor_share", "share", "No group-discussion floor evidence for this answer.")
+    else:
+        share = _m("floor_share", round(min(1.0, max(0.0, float(turn.floor_share))), 3), "share")
+    if turn.missed_entries is None:
+        missed = _missing("missed_entries", "count", "No group-discussion floor evidence for this answer.")
+    else:
+        missed = _m("missed_entries", max(0, int(turn.missed_entries)), "count")
+    return {"floor_share": share, "missed_entries": missed}
+
+
+def _parts(turn: Turn) -> dict[str, Measure]:
+    """How many parts the question had, and how many the answer used none of the words of (parts.py)."""
+    if not turn.question:
+        why = "The question was not sent with this answer."
+        return {"question_parts": _missing("question_parts", "count", why),
+                "parts_missed": _missing("parts_missed", "count", why)}
+    found = parts.check(turn.question, turn.text)
+    if len(found) < 2:
+        why = "A one-part question."
+        return {"question_parts": _m("question_parts", len(found) or 1, "count"),
+                "parts_missed": _missing("parts_missed", "count", why)}
+    missed = [p for p in found if p.state == "missed"]
+    note = ("Checked by words, not meaning. Missed: " + "; ".join(f'"{p.text}"' for p in missed)
+            if missed else "Checked by words, not meaning.")
+    return {"question_parts": _m("question_parts", len(found), "count"),
+            "parts_missed": _m("parts_missed", len(missed), "count", note=note)}
+
+
+def _grammar(turn: Turn) -> dict[str, Measure]:
+    """Only for a typed answer from a student who switched the check on; otherwise not there at all."""
+    if not (turn.grammar_check_on and turn.modality == "typed"):
+        return {}
+    slips = grammar.check(turn.text, turn.non_english_spans)
+    return {"grammar_slips": _m("grammar_slips", len(slips), "count",
+                                note="Fixed rules for written English; they miss more than they find.",
+                                spans=[(s.start, s.end) for s in slips])}
 
 
 def _mostly_other(turn: Turn) -> bool:
@@ -140,6 +183,9 @@ def compute_measures(turn: Turn) -> dict[str, Measure]:
         hits = outside(detect(text), skip)
         out[name] = _m(name, bool(hits), "bool", spans=_off(hits))
     out["recovered_after_cut_in"] = _recovered(turn)
+    out.update(_floor(turn))
+    out.update(_parts(turn))
+    out.update(_grammar(turn))
     share = ownership_share(text)
     out["ownership_share"] = (_m("ownership_share", share, "share") if share is not None
                               else _missing("ownership_share", "share", "Neither I nor we was said."))

@@ -1,7 +1,8 @@
 """Who is asking — ``ai_core.guard``, declared once on the ROUTER so no route can be written without it.
 
 A route names a student by path (``/candidates/{candidate_id}/...``), or names a record that belongs to one:
-``/turns/{turn_id}/timeline`` (a stored answer), ``/sessions/{session_id}/...`` (a drill sitting). Those are resolved
+``/turns/{turn_id}/timeline`` (a stored answer), ``/sessions/{session_id}/...`` (a drill sitting),
+``/rounds/{round_id}/...`` (a communication round). Those are resolved
 to their owner here and ``may_see`` is asked, so knowing an id is never enough. Service-only routes
 (``POST /turns``, ``POST /prescriptions``) use ``ai_core.service.require_service`` on the route itself.
 """
@@ -15,7 +16,7 @@ from fastapi import Depends, Request
 from sqlmodel import Session, select
 
 from .db import get_session
-from .tables import M17DrillSession, M17Turn
+from .tables import M17DrillSession, M17Round, M17Turn
 
 
 def turns_named(db: Session, turn_id: str, source_module: str | None = None) -> list[M17Turn]:
@@ -43,11 +44,20 @@ def session_owner(db: Session, session_id: str) -> str | None:
     return row.candidate_id if row else None
 
 
+def round_owner(db: Session, round_id: str) -> str | None:
+    try:
+        row = db.get(M17Round, uuid.UUID(str(round_id)))
+    except ValueError:
+        return None
+    return row.candidate_id if row else None
+
+
 def enforce_access(request: Request, db: Session = Depends(get_session)) -> Principal | None:
     principal = principal_from_headers(dict(request.headers))
     source = request.query_params.get("source_module")
     return candidate_guard({"turn_id": lambda t: turn_owner(db, t, source, principal),
-                            "session_id": lambda s: session_owner(db, s)})(request)
+                            "session_id": lambda s: session_owner(db, s),
+                            "round_id": lambda r: round_owner(db, r)})(request)
 
 
-__all__ = ["enforce_access", "session_owner", "turn_owner", "turns_named", "visible"]
+__all__ = ["enforce_access", "round_owner", "session_owner", "turn_owner", "turns_named", "visible"]

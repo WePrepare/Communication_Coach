@@ -132,6 +132,8 @@ class M17Floor(SQLModel, table=True):
 
     turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
     cut_ins: list = Field(default_factory=list, sa_column=Column(JSON))      # [[at_ms, recovered], ...]
+    share: float | None = None                      # the student's share of the group's speaking time, 0..1
+    missed_entries: int | None = None               # times they started to come in and someone else took the floor
 
 
 class M17TurnMeta(SQLModel, table=True):
@@ -182,3 +184,63 @@ class M17StarResult(SQLModel, table=True):
 
     turn_pk: uuid.UUID = Field(primary_key=True, foreign_key="m17_turn.id")
     text: str
+
+
+class M17GrammarOn(SQLModel, table=True):
+    """A row means the student switched on the grammar check for their TYPED answers. Off unless they ask."""
+
+    __tablename__ = "m17_grammar_on"
+
+    candidate_id: str = Field(primary_key=True)
+
+
+class M17Round(SQLModel, table=True):
+    """One communication round: speaking, listening, reading, grammar and a conversation, in one sitting.
+
+    ``picks`` names what this round was made of (round_bank ids), so a later round can choose what the student has
+    seen least, and a finished round can always be shown again exactly as it was."""
+
+    __tablename__ = "m17_round"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    candidate_id: str = Field(index=True)
+    number: int                                     # this student's first, second, ... round
+    picks: dict = Field(default_factory=dict, sa_column=Column(JSON))
+    status: str = "open"                            # open | finished
+    started_at: datetime = Field(default_factory=utcnow, index=True)
+    finished_at: datetime | None = None
+
+
+class M17RoundPart(SQLModel, table=True):
+    """What one part of a round found: counts and the items behind them. Never added up across parts (rule 5)."""
+
+    __tablename__ = "m17_round_part"
+    __table_args__ = (UniqueConstraint("round_id", "part", name="uq_m17_round_part"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    round_id: uuid.UUID = Field(index=True, foreign_key="m17_round.id")
+    candidate_id: str = Field(index=True)
+    part: str                                       # speaking | listening | reading | grammar | conversation
+    status: str                                     # done | skipped
+    result: dict = Field(default_factory=dict, sa_column=Column(JSON))
+    turn_pk: uuid.UUID | None = Field(default=None, foreign_key="m17_turn.id")   # the spoken answer, if any
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class M17RoundLine(SQLModel, table=True):
+    """One line of a round's conversation: the partner's or the student's, in order."""
+
+    __tablename__ = "m17_round_line"
+
+    id: int | None = Field(default=None, primary_key=True)
+    round_id: uuid.UUID = Field(index=True, foreign_key="m17_round.id")
+    seq: int
+    speaker: str                                    # partner | student
+    text: str
+    by: str | None = None                           # partner: model | script
+    modality: str | None = None                     # student: spoken | typed
+    duration_ms: int | None = None
+    wait_ms: int | None = None                      # the partner's line ending -> the student's first word
+    fillers_reliable: bool = True
+    asked_again: int = 0                            # "say that again" presses before this reply
+    created_at: datetime = Field(default_factory=utcnow)

@@ -36,6 +36,13 @@ class Turn:
     #: Floor evidence from M14 (FR-17.18): ((at_ms, recovered), ...), one per time the student was cut in on. ``None``
     #: means no one reported it (not the same as "nobody cut in", which is an empty tuple).
     cut_ins: tuple[tuple[int, bool], ...] | None = None
+    #: Also from M14, when it sends them: the student's share of the group's speaking time (0..1), and how many times
+    #: they started to come in and someone else took the floor. ``None`` = not reported.
+    floor_share: float | None = None
+    missed_entries: int | None = None
+    question: str | None = None              # what was asked: its parts are checked one by one (parts.py)
+    #: The student switched on the grammar check for typed answers (EC: off unless they ask; speech never).
+    grammar_check_on: bool = False
 
 
 @dataclass(frozen=True)

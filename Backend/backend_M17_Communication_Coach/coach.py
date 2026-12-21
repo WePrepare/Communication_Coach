@@ -13,7 +13,7 @@ from ai_core.evidence import sha256_hex
 from ai_core.timeutil import utcnow
 from sqlmodel import Session, col, select
 
-from . import align, leverage, star
+from . import align, grammar, leverage, parts, star
 from . import speech_shim as sp
 from .card import build_card
 from .compare import compare, trend
@@ -31,6 +31,7 @@ from .tables import (
     M17Dispute,
     M17DrillSession,
     M17Floor,
+    M17GrammarOn,
     M17Mark,
     M17Measure,
     M17OptOut,
@@ -54,6 +55,9 @@ LABEL = {
     "signposts": "Said what was coming", "states_result": "Said how it turned out",
     "opens_with_warmup": "Opened with a warm-up instead of the answer",
     "ownership_share": "Share of I (against we)",
+    "question_parts": "Parts in the question", "parts_missed": "Parts of the question not taken up",
+    "floor_share": "Your share of the group's speaking time", "missed_entries": "Times you started to come in and did not get the floor",
+    "grammar_slips": "Grammar slips (typed, your switch)",
 }
 MIC_NOTE = ("The recogniser was unsure of much of this answer. That is usually the microphone or the room: try a headset "
             "or somewhere quieter. It says nothing about how you speak.")
@@ -87,7 +91,12 @@ class NotAllowed(Exception):
 def get_settings(db: Session, candidate_id: str) -> dict:
     row = db.get(M17Setting, candidate_id)
     return {"filler_coaching_off": bool(row and row.filler_coaching_off),      # no reason is ever stored
-            "coaching_off": opted_out(db, candidate_id)}
+            "coaching_off": opted_out(db, candidate_id),
+            "grammar_check_on": grammar_on(db, candidate_id)}
+
+
+def grammar_on(db: Session, candidate_id: str) -> bool:
+    return db.get(M17GrammarOn, candidate_id) is not None
 
 
 def opted_out(db: Session, candidate_id: str) -> bool:
@@ -100,7 +109,7 @@ def fluency_off(db: Session, candidate_id: str) -> bool:
 
 
 def set_settings(db: Session, candidate_id: str, filler_coaching_off: bool | None = None,
-                 coaching_off: bool | None = None) -> dict:
+                 coaching_off: bool | None = None, grammar_check_on: bool | None = None) -> dict:
     if filler_coaching_off is not None:
         row = db.get(M17Setting, candidate_id) or M17Setting(candidate_id=candidate_id)
         row.filler_coaching_off = filler_coaching_off
@@ -111,6 +120,12 @@ def set_settings(db: Session, candidate_id: str, filler_coaching_off: bool | Non
             db.add(M17OptOut(candidate_id=candidate_id))
         elif not coaching_off and out is not None:
             db.delete(out)
+    if grammar_check_on is not None:
+        on = db.get(M17GrammarOn, candidate_id)
+        if grammar_check_on and on is None:
+            db.add(M17GrammarOn(candidate_id=candidate_id))
+        elif not grammar_check_on and on is not None:
+            db.delete(on)
     db.commit()
     recompute_candidate(db, candidate_id)
     return get_settings(db, candidate_id)
@@ -126,7 +141,9 @@ def turn_from_row(row: M17Turn, db: Session) -> Turn:
                 non_english_spans=tuple(tuple(x) for x in (row.non_english_spans or [])),
                 filler_coaching_off=fluency_off(db, row.candidate_id),
                 fillers_disputed=db.get(M17Dispute, row.id) is not None,
-                cut_ins=tuple((int(a), bool(b)) for a, b in floor.cut_ins) if floor else None)
+                cut_ins=tuple((int(a), bool(b)) for a, b in floor.cut_ins) if floor else None,
+                floor_share=floor.share if floor else None, missed_entries=floor.missed_entries if floor else None,
+                question=row.question, grammar_check_on=grammar_on(db, row.candidate_id))
 
 
 def _measure_dict(m: Measure) -> dict:
@@ -204,8 +221,10 @@ def ingest(db: Session, reader: Reader, payload: dict[str, Any]) -> tuple[M17Tur
     db.add(row)
     db.flush()
     if payload.get("floor") is not None:                    # M14's report of who cut in and whether they recovered
+        floor = payload["floor"]
         db.add(M17Floor(turn_pk=row.id, cut_ins=[[int(c["at_ms"]), bool(c["recovered"])]
-                                                 for c in payload["floor"].get("cut_ins", [])]))
+                                                 for c in floor.get("cut_ins", [])],
+                        share=floor.get("share"), missed_entries=floor.get("missed_entries")))
         db.flush()
     heard = [float(w["confidence"]) for w in m11_words or [] if isinstance(w.get("confidence"), (int, float))]
     sitting = payload.get("session_id")
@@ -386,6 +405,9 @@ def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
         "lanes": {k: [asdict(m) for m in v] for k, v in tl.lanes.items()}, "omitted": tl.omitted,
         "measures": {k: _measure_dict(v) for k, v in measures_of(db, row.id).items()},
         "missed_key_points": (evaluation or {}).get("missed", []),
+        "question_parts": [asdict(x) for x in parts.check(row.question, row.text)],
+        "grammar": ([asdict(x) for x in grammar.check(row.text, turn.non_english_spans)]
+                    if turn.grammar_check_on and row.modality == "typed" else []),
         # FR-17.5 / EC-17.3: playback needs a kept recording AND consent; neither is wired yet, and every mark still resolves in text.
         "audio": {"available": False, "reason": "No recording is kept for this answer."},
         "duration_ms": tl.duration_ms, "lead_time_ms": tl.lead_time_ms,
@@ -395,6 +417,7 @@ def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
         "mic_note": MIC_NOTE if meta and meta.asr_confidence is not None and meta.asr_confidence < LOW_CONFIDENCE else None,
         "coaching_off": off,
         **({"lanes": {}, "omitted": {}, "measures": {}, "missed_key_points": [], "mic_note": None,
+            "question_parts": [], "grammar": [],
             "attention_note": None, "best_content_moment_ms": None, "attention_risk_ms": None,
             "lead_time_ms": None} if off else {}),
     }
