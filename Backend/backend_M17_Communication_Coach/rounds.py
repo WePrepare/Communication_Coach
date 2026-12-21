@@ -253,7 +253,7 @@ def _choices(questions, answers: list[int | None], orders: list[list[int]]) -> t
         items.append({"ask": getattr(q, "ask", None) or getattr(q, "text", ""),
                       "options": [q.options[i] for i in order],
                       "chosen": chosen, "answer": order.index(q.answer), "right": ok,
-                      **({"evidence": q.evidence} if hasattr(q, "evidence") else {}),
+                      **({"evidence": q.evidence, "why": q.why, "kind": q.kind} if hasattr(q, "evidence") else {}),
                       **({"rule": q.rule, "kind": q.kind} if hasattr(q, "rule") else {})})
     return items, right, answered
 

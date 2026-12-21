@@ -56,8 +56,14 @@ ITEMS: tuple[P, ...] = (
         "Walking down an unfamiliar street at dinner time, most people will choose the restaurant with a queue outside over the empty one next door. The food in the empty restaurant might be better. But the queue carries information: other people, who may know more, have chosen it. Psychologists call this social proof, the tendency to treat what others are doing as a guide to what we should do, especially when we are unsure.",
         "Much of the time this is a sensible shortcut. Nobody can test every restaurant, check every product or research every route home. Following the crowd lets us borrow the judgement of many people at almost no cost. In a new city, a new job or a new college, watching what others do is often the fastest way to learn how things work, from where to sit in the canteen to how formal an email should be.",
         "The shortcut works best when the crowd's choices are independent: when each person decided for their own reasons and the queue simply adds them up. It works badly when everyone is copying everyone else. Then a crowd can form around very little, perhaps a few people who happened to arrive first, and grow because it is a crowd. The queue outside the restaurant may say less about the food than about the queue.",
-        "This explains some odd events. Products that sell well early can keep selling well because they sold well early, while equally good products are never discovered. Rumours spread fastest when people see others sharing them, whether or not they are true. In emergencies, a group of bystanders sometimes does nothing, each person reading the others' calm as a sign that nothing is wrong.",
-        "Businesses use social proof constantly. 'Bestseller', 'most popular choice', 'four thousand students enrolled' and counts of how many people are viewing a hotel right now are all designed to make the crowd visible. Some of these numbers are honest and useful. Others are invented, or chosen carefully to give an impression that the full figures would not support.",
+        "This explains some odd events. Products that sell well early can keep selling well because they sold "
+        "well early, while equally good products are never discovered. Rumours can spread quickly when people "
+        "see others sharing them, whether or not they are true. In emergencies, a group of bystanders sometimes "
+        "does nothing, each person reading the others' calm as a sign that nothing is wrong.",
+        "Businesses use social proof constantly. 'Bestseller', 'most popular choice', 'places filling fast' and "
+        "counts of how many people are viewing a hotel right now are all designed to make the crowd visible. "
+        "Some of these numbers are honest and useful. Others are invented, or chosen carefully to give an "
+        "impression that the full figures would not support.",
         "None of this means we should ignore other people; that would throw away a great deal of useful information. It means asking two quick questions before following a crowd. Do these people know something I don't, or are they also just following? And does their situation match mine? A course that suits most students may not suit one with a different goal, however many have joined it.",
         "In group discussions and meetings, the same effect shapes what gets said. Once two or three people agree, others find it harder to disagree, even when they have good reasons. Speaking up early with a different view, or asking for opinions before anyone has committed, can help a group use what each member actually knows rather than what the first speakers happened to think.",
     ), (
@@ -78,7 +84,8 @@ ITEMS: tuple[P, ...] = (
            "If people join because others are already waiting, the queue reflects copying rather than independent judgements about the food.",
            "People in queues dislike the food.",
            "The empty restaurant has better food."), 1,
-          "It works badly when everyone is copying everyone else.", "inference",
+          "Then a crowd can form around very little, perhaps a few people who happened to arrive first, and grow "
+          "because it is a crowd.", "inference",
           "A queue that grows because it is a queue carries little information about the food; the passage never says the empty restaurant is better, only that it might be."),
         Q("In the third paragraph, what does it mean for the crowd's choices to be 'independent'?",
           ("Each person decided for their own reasons, not by copying the others.",
@@ -134,7 +141,8 @@ ITEMS: tuple[P, ...] = (
            "A list filled in after the assignment has been marked.",
            "A list written by someone who has never done the task."), 1,
           "name on the file, the right version attached, the question read twice", "application",
-          "It is short, used at a natural pause and written by the person doing the task; the other options are the failures the fifth paragraph describes."),
+          "The short list focuses on omissions the student can still correct before submission. An exhaustive "
+          "guide or a check after marking would miss that opportunity."),
     )),
     P("rd_writing_down", "Writing it down at work", _t(
         "In many teams, the most important knowledge lives in one person's head. Ask how the deployment works, why a strange setting exists or which customer needs special handling, and the answer is always the same: ask Priya. This works until Priya is on leave, busy, or gone. Then the team discovers how much it depended on her memory, and how expensive it is to rebuild what was never written down.",
@@ -158,10 +166,11 @@ ITEMS: tuple[P, ...] = (
            "Managers require it.", "It makes the decision final."), 1,
           "the reasons are usually forgotten long before the decision is questioned", "detail",
           "It is stated in the third paragraph."),
-        Q("Why might a list of steps written by the person who just fixed a problem be worth more than a polished manual?",
+        Q("If two troubleshooting notes are equally brief and clear, why might the writer prefer one written "
+          "immediately after its author fixed the fault?",
           ("It is shorter to read.",
            "It comes from direct experience of the problem, so it is more likely to hold the steps that actually matter.",
-           "Polished manuals are always wrong.", "It is quicker to write."), 1,
+           "Polished manuals are always wrong.", "It takes less space to store."), 1,
           "written by the person who just fixed it, is worth more than a polished manual written by someone who never had to",
           "inference",
           "The contrast in the sentence is between someone who has just done the fix and someone 'who never had to'."),
@@ -177,7 +186,8 @@ ITEMS: tuple[P, ...] = (
            "Write down what she learns, including what confused her, so the next newcomer can use it.",
            "Copy the company's existing manuals.",
            "Ask the most experienced colleague every question instead."), 1,
-          "Writing down what you learn in your first weeks helps you", "application",
+          "Writing down what you learn in your first weeks helps you, and it helps the next newcomer even more, "
+          "because you still remember what was confusing.", "application",
           "The last paragraph says this helps the next newcomer 'even more, because you still remember what was confusing'."),
     )),
 )

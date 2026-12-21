@@ -67,12 +67,12 @@ def key_of(rnd, name):
     """The right answers as positions in the order the round SHOWS them: what a student who knew them would send."""
     picks = picks_of(rnd)
     if name == "grammar":
-        bank = [round_bank.BY_ID[i] for i in picks["grammar"]]
+        selected = [bank.BY_ID[i] for i in picks["grammar"]]
         shown = [it["options"] for it in part(rnd, "grammar")["items"]]
     else:
-        bank = list(round_bank.BY_ID[picks[name]].questions)
+        selected = list(bank.BY_ID[picks[name]].questions)
         shown = [q["options"] for q in part(rnd, name)["questions"]]
-    return [opts.index(b.options[b.answer]) for b, opts in zip(bank, shown, strict=True)]
+    return [opts.index(b.options[b.answer]) for b, opts in zip(selected, shown, strict=True)]
 
 
 def wrong_of(rnd, name):
@@ -125,9 +125,8 @@ def round_bank_kinds():
 
 
 def test_a_round_mixes_the_kinds_of_grammar_question(client):
-    from backend_M17_Communication_Coach.round_bank import BY_ID as BANK
     v = start_direct("round-mix")
-    kinds = [BANK[i].kind for i in v.picks["grammar"]]
+    kinds = [bank.BY_ID[i].kind for i in v.picks["grammar"]]
     assert len(kinds) == GRAMMAR_PER_ROUND and set(kinds) == {"error", "correction", "pick", "which"}
 
 
@@ -409,7 +408,7 @@ def test_the_walkthrough_leads_with_what_did_not_land_and_shows_where_it_came_fr
     cid = "walk-kid"
     v = start(client, cid)
     picks = picks_of(v)
-    rc = round_bank.BY_ID[picks["reading"]]
+    rc = bank.BY_ID[picks["reading"]]
     wrong = wrong_of(v, "reading")[:2] + key_of(v, "reading")[2:]
     client.post(f"/v1/coach/rounds/{v['id']}/reading", json={"answers": wrong, "reading_ms": 240_000},
                 headers=student(cid))
@@ -438,7 +437,7 @@ def test_the_walkthrough_leads_with_what_did_not_land_and_shows_where_it_came_fr
     grammar = steps["grammar"]
     assert grammar["headline"] == f"{GRAMMAR_PER_ROUND - 1} of {GRAMMAR_PER_ROUND} right"
     (miss,) = grammar["missed"]
-    first = round_bank.BY_ID[g_ids[0]]
+    first = bank.BY_ID[g_ids[0]]
     assert miss["lines"][0] == "Not answered." and miss["tip"] == first.rule
     assert "[" not in miss["title"] and "___" not in miss["title"]
 
@@ -499,7 +498,7 @@ def test_the_right_answer_is_not_always_in_the_same_place(client):
     assert len(places) == 4 and max(places.values()) < total * 0.4, places
     v = start(client, "shuffle-kid")
     for it in part(v, "grammar")["items"]:
-        g = round_bank.BY_ID[it["id"]]
+        g = bank.BY_ID[it["id"]]
         if g.kind == "error":
             assert it["options"] == list(g.options)              # parts stay in sentence order, "No error" last
         if g.kind == "correction":
@@ -566,3 +565,54 @@ def test_no_item_uses_the_words_m17_never_shows():
         assert not any(banned.search(t) for t in texts), p.id
     for g in ALL_GRAMMAR:
         assert not any(banned.search(t) for t in (g.text, *g.options, g.rule)), g.id
+
+
+def test_saved_grammar_keeps_original_sentence_and_rule_after_bank_edit():
+    from types import SimpleNamespace
+
+    from backend_M17_Communication_Coach import walkthrough
+
+    original = round_bank.GrammarItem("gc_wordy", "correction", "We [was] ready.",
+                                      ("was", "were", "is", "be"), 1, "Use 'were' with 'we'.")
+    items, right, answered = rounds._choices([original], [1], [[0, 2, 3, 1]])
+    row = SimpleNamespace(result={"items": items, "right": right, "answered": answered, "of": 1})
+    rnd = SimpleNamespace(picks={"grammar": [original.id]})
+    miss, = walkthrough._grammar(rnd, row)["missed"]
+    assert miss["title"] == "We were ready."
+    assert miss["tip"] == original.rule and "“is”" in miss["lines"][0]
+
+
+def test_saved_reading_keeps_original_explanation_after_bank_edit():
+    from types import SimpleNamespace
+
+    from backend_M17_Communication_Coach import walkthrough
+
+    old = round_bank.Question("What does the bell suggest?", ("A break", "A fire", "A test", "A visit"),
+                              0, "They put their books away.", "inference", "They stopped working.")
+    items, right, answered = rounds._choices([old], [0], [[2, 0, 3, 1]])
+    row = SimpleNamespace(result={"items": items, "right": right, "answered": answered, "of": 1})
+    rnd = SimpleNamespace(picks={"reading": READING[0].id})
+    miss, = walkthrough._choices(rnd, "reading", row)["missed"]
+    assert (miss["kind"], miss["why"], miss["quote"]) == (old.kind, old.why, old.evidence)
+    assert "A break" in miss["lines"][1]
+    # Earlier rounds stored the prompt and options but no explanation. Do not attach an unrelated one.
+    items[0].pop("why", None)
+    items[0].pop("kind", None)
+    legacy, = walkthrough._choices(rnd, "reading", row)["missed"]
+    assert legacy["why"] is None
+
+
+def test_walkthrough_identifies_the_error_instead_of_presenting_it_as_correct():
+    from types import SimpleNamespace
+
+    from backend_M17_Communication_Coach import walkthrough
+
+    questions = [bank.BY_ID["ge_neither_nor"], bank.BY_ID["ge_strict_ok"]]
+    items, right, answered = rounds._choices(questions, [q.answer for q in questions],
+                                             [list(range(len(q.options))) for q in questions])
+    row = SimpleNamespace(result={"items": items, "right": right, "answered": answered, "of": 2})
+    rnd = SimpleNamespace(picks={"grammar": [q.id for q in questions]})
+    error, correct = walkthrough._grammar(rnd, row)["landed"]
+    assert "You spotted" in error and questions[0].options[questions[0].answer] in error
+    assert questions[0].rule in error
+    assert correct == questions[1].text

@@ -16,8 +16,14 @@ ITEMS: tuple[P, ...] = (
         "Emotion plays a larger part than most people admit. A task that is unclear, boring or likely to expose a weakness produces a small feeling of unease. Putting it off removes the feeling at once, which is why avoidance can be so tempting. In this sense, delay is less a failure to manage time than a way of managing mood, and it works in the short term, which is exactly what makes it hard to break.",
         "Deadlines that are far away make things worse, because they make the task feel optional for now. This is why large projects are so often left late. A single due date at the end of a semester provides almost no pressure until it is close, while several smaller deadlines spread across the term pull the work forward. Many students do better when they set their own early deadlines and tell someone else about them.",
         "Another useful approach is to shrink the first step until it is almost too small to refuse. 'Write the essay' is hard to begin; 'open the document and write the title' is easy. Once started, people often continue, because the unease that kept them away was mostly about starting. The goal is not to finish in one sitting but to turn an unclear task into a clear, small action.",
-        "It also helps to make the task less uncomfortable rather than to rely on willpower. Working in the same place at the same time each day, removing the phone from the desk, or working beside a friend who is also studying all reduce the number of decisions that have to be made. Each decision is a chance to choose something easier, so fewer decisions means fewer chances to drift.",
-        "None of this cures the habit entirely, and occasional delay is harmless or even useful, since some ideas improve with time. The aim is not to become a different person but to notice the pattern early, understand that it is driven by feelings about the task rather than by a lack of character, and arrange things so that starting is the easy choice rather than the hard one.",
+        "It also helps to make the task less uncomfortable rather than to rely on willpower. Working in the "
+        "same place at the same time each day, removing the phone from the desk, or working beside a friend who "
+        "is also studying all reduce the number of decisions that have to be made. Each decision is a chance to "
+        "choose something easier, so fewer decisions mean fewer chances to drift.",
+        "None of this cures the habit entirely, and occasional delay can be harmless or even useful, since some "
+        "ideas improve with time. The aim is not to become a different person but to notice the pattern early, "
+        "understand that it is driven by feelings about the task rather than by a lack of character, and "
+        "arrange things so that starting is the easy choice rather than the hard one.",
     ), (
         Q("What is the main idea of the passage?",
           ("Students who put things off are lazy.",
@@ -31,13 +37,14 @@ ITEMS: tuple[P, ...] = (
            "Teachers mark them more kindly.", "They replace the final exam."), 1,
           "several smaller deadlines spread across the term pull the work forward", "detail",
           "It is stated in the fourth paragraph."),
-        Q("Why does the writer call delay 'a way of managing mood'?",
+        Q("Why might a student who keeps a careful timetable still postpone a difficult assignment?",
           ("People delay only when they are sad.",
            "Putting a task off removes the unease it causes straight away, even though the task remains.",
            "People who delay are good at controlling their feelings.",
            "Mood decides how fast people work."), 1,
           "Putting it off removes the feeling at once", "inference",
-          "Delay brings instant relief from the unease, which is what makes it tempting and, as the paragraph says, hard to break."),
+          "The timetable organises time but does not remove anxiety about the task. Postponing it brings "
+          "immediate relief."),
         Q("In the fifth paragraph, what does it mean to 'shrink the first step until it is almost too small to refuse'?",
           ("To make the whole task smaller.",
            "To make the first action so small and clear that starting takes almost no effort.",
@@ -46,17 +53,32 @@ ITEMS: tuple[P, ...] = (
           "'open the document and write the title' is easy", "vocabulary",
           "The paragraph's own example shows the idea: the task stays the same, only the first action becomes tiny."),
         Q("What is the writer's attitude to occasional delay?",
-          ("It should be avoided at all costs.", "It is harmless or even useful, since some ideas improve with time.",
+          ("It should be avoided at all costs.", "It can be harmless or even useful, since some ideas improve with time.",
            "It is a sign of weak character.", "It is the main reason for poor results."), 1,
-          "occasional delay is harmless or even useful, since some ideas improve with time", "attitude",
+          "occasional delay can be harmless or even useful, since some ideas improve with time", "attitude",
           "The last paragraph says this, and adds that the habit is driven by feelings, not by a lack of character."),
     )),
     P("rd_rooftop", "The arithmetic of a rooftop", _t(
-        "A family thinking about solar panels for their roof faces a decision that looks simple and is not. The panels cost a large sum at the start, and in return they reduce the electricity bill every month for many years. Whether that trade makes sense depends on a handful of numbers, and on how honestly the family is willing to think about time.",
+        "A family thinking about solar panels for their roof faces a decision that looks simple and is not. The "
+        "panels cost a large sum at the start, and in return they may reduce the electricity bill for many "
+        "years. Whether that trade makes sense depends on a handful of numbers, and on how honestly the family "
+        "is willing to think about time.",
         "The first number is the cost, including the panels, the inverter that converts their output for household use, the wiring and the installation. Subsidies, where available, reduce it. The second is how much electricity the panels will produce, which depends on the direction the roof faces, the shade from nearby buildings and trees, and how much sun the region gets across the year. The third is the price of the electricity they replace.",
-        "From these numbers comes the payback period: the number of years before the money saved equals the money spent. A payback of five or six years on panels that last twenty-five is attractive. A payback of fifteen years, because the roof is shaded or the household uses little electricity, may not be worth the trouble. Two neighbours on the same street can reach opposite conclusions, and both can be right.",
-        "The payback period hides some things. It ignores the fact that money spent today could have earned interest elsewhere, which makes a long payback look better than it is. It assumes electricity prices will stay the same, when they may rise and make the panels more valuable. And it says nothing about upkeep: panels need cleaning, especially in dusty places, and inverters usually need replacing at least once during the panels' life.",
-        "There are also questions that are not about money. Some families value producing their own power because it reduces their dependence on an unreliable supply. Others care about the pollution avoided by burning less coal. These are real benefits, but they should be counted honestly rather than used to cover a decision that does not make financial sense.",
+        "For a family using the electricity it generates, these numbers give a simple estimate of the payback "
+        "period: the number of years before the money saved equals the money spent. Suppose the panels last "
+        "twenty-five years. Recovering the initial cost in five or six years might then look attractive. A "
+        "payback of fifteen years, because the roof is shaded or the household uses little electricity, may not "
+        "be worth the trouble. Two neighbours on the same street can reach opposite conclusions, and both can "
+        "be right.",
+        "This simple calculation holds annual savings constant and leaves out some costs. It ignores the fact "
+        "that money spent today could have earned interest elsewhere, which makes a long payback look better "
+        "than it is. It assumes electricity prices will stay the same, when they may rise and make the panels "
+        "more valuable. And it says nothing about upkeep: panels need cleaning, especially in dusty places, and "
+        "inverters may need replacing during the panels' life.",
+        "There are also questions that are not about money. Some families value a system designed with battery "
+        "backup because it can keep essential appliances running during power cuts. Others care about the "
+        "pollution avoided by burning less coal. These are real benefits, but they should be counted honestly "
+        "rather than used to cover a decision that does not make financial sense.",
         "The same habit of thought applies to many decisions that trade an upfront cost for a stream of later benefits: buying an expensive but efficient appliance, paying for a course, or spending a weekend automating a tedious task. In each case it helps to estimate the payback, to ask what the estimate leaves out, and to be clear about which benefits are measurable and which are matters of preference.",
         "What makes such decisions hard is not the arithmetic, which is simple once the numbers are known. It is that the cost is certain and immediate while the benefits are uncertain and spread over years. People who make these decisions well are not necessarily better at mathematics. They are better at taking the future seriously without pretending to know it exactly.",
     ), (
@@ -88,7 +110,8 @@ ITEMS: tuple[P, ...] = (
           ("As irrelevant.",
            "As real benefits that should be counted honestly, not used to cover a poor financial decision.",
            "As more important than any cost.", "As excuses invented by sellers."), 1,
-          "These are real benefits, but they should be counted honestly", "attitude",
+          "These are real benefits, but they should be counted honestly rather than used to cover a decision that "
+          "does not make financial sense.", "attitude",
           "The fifth paragraph accepts these benefits and warns against using them to hide a decision that does not add up."),
     )),
     P("rd_home_ground", "Why teams win more at home", _t(
@@ -138,7 +161,10 @@ ITEMS: tuple[P, ...] = (
     P("rd_language_change", "Why languages never stand still", _t(
         "Every generation seems to believe that its language is getting worse. Older speakers complain about new slang, shortened words and borrowed phrases, and young speakers find their grandparents' expressions stiff or odd. Both are describing the same thing from different ends: a language that is changing, as every living language always has. The real puzzle is not why languages change, but why the change so often feels like decay.",
         "Change comes from many sources. New things need new names, so words like 'selfie' and 'download' appear. Contact between languages brings borrowings: English took thousands of words from French and Latin, and Indian languages and English have borrowed from each other for centuries. Words also drift in meaning. 'Nice' once meant foolish, and 'awful' once meant full of awe.",
-        "Some change comes from the simple effort of speaking quickly. Long phrases shrink, sounds blur together, and what began as a careless way of saying a word becomes the normal one. 'Going to' becomes 'gonna' in casual speech. Many of the forms that are standard today began as exactly this kind of shortcut, and were once criticised by people who preferred the older, fuller version.",
+        "Some change comes from the simple effort of speaking quickly. Long phrases shrink, sounds blur "
+        "together, and a shorter form can become the normal one. 'Going to' becomes 'gonna' in casual speech. "
+        "Many of the forms that are standard today began as exactly this kind of shortcut, and were once "
+        "criticised by people who preferred the older, fuller version.",
         "Why, then, does change feel like decay? Part of the answer is that we learn the language at a particular moment and treat that moment's version as correct. The forms we grew up with feel natural, while newer ones feel like mistakes. Another part is that language carries social signals. A new expression marks its users as young, or as part of a group, and older speakers may react to the group as much as to the words.",
         "None of this means that anything goes. Every community has standards for particular settings, and knowing them is a real skill. A job application, a legal contract and a message to a friend call for different language, and mixing them up has consequences. The point is that 'standard' is a set of conventions for certain purposes, not a fixed truth that all other speech fails to reach.",
         "This matters in India especially, where many people move between several languages and varieties every day. Indian English has its own words and habits, some of which are now recorded in major dictionaries. Treating every difference from British or American usage as an error misunderstands how languages grow, though it remains wise to know which forms an international reader will expect in formal writing.",
@@ -151,10 +177,10 @@ ITEMS: tuple[P, ...] = (
            "Slang should be banned from formal writing."), 1,
           "The real puzzle is not why languages change, but why the change so often feels like decay.", "main_idea",
           "The passage explains where change comes from and why it feels like decay; it never claims the language is actually getting worse."),
-        Q("According to the passage, what did the word 'nice' once mean?",
-          ("Kind", "Foolish", "Precise", "Beautiful"), 1,
-          "'Nice' once meant foolish", "detail", "It is stated at the end of the second paragraph."),
-        Q("Why might older speakers react strongly to a new expression?",
+        Q("Which earlier sense of 'nice' does the writer use as an example of a shift in meaning?",
+          ("Kind", "Foolish", "Generous", "Beautiful"), 1,
+          "'Nice' once meant foolish", "detail", "The passage pairs the earlier meaning 'foolish' with 'nice' and 'full of awe' with 'awful'."),
+        Q("Why might a familiar word start to annoy an older speaker when it becomes fashionable among students?",
           ("New expressions are always grammatically wrong.",
            "The expression signals membership of a younger group, so they may be reacting to the group as much as to the words.",
            "Older speakers cannot hear new words clearly.",

@@ -16,16 +16,18 @@ ITEMS: tuple[GrammarItem, ...] = (
                    "completed."),
     GrammarItem("ge_ravi_and_me", "error", "The manager praised Ravi and I for finishing the audit early.",
                 ("The manager praised", "Ravi and I", "for finishing", "the audit early.", NO_ERROR), 1,
-                "After a verb, use the object form. Take away 'Ravi and' and you get 'praised me', so 'Ravi and me'."),
+                "Ravi and the speaker are the objects of 'praised'. Removing 'Ravi and' gives 'praised me', so write "
+                "'Ravi and me'."),
     GrammarItem("ge_used_to", "error", "I am used to wake up early, so the eight o'clock lectures do not bother me.",
                 ("I am used to wake up", "early, so", "the eight o'clock lectures", "do not bother me.", NO_ERROR), 0,
                 "'Be used to' means 'be accustomed to', and its 'to' is a preposition: I am used to waking up. ('I used "
                 "to wake up' is different: a past habit.)"),
     GrammarItem("ge_if_will", "error", "If it will rain tomorrow, the match will be moved indoors.",
                 ("If it will rain", "tomorrow,", "the match will be", "moved indoors.", NO_ERROR), 0,
-                "In an if-clause about the future, use the present: if it rains tomorrow, the match will be moved."),
-    GrammarItem("ge_furniture", "error", "The furniture in the new office are more comfortable than the old.",
-                ("The furniture", "in the new office", "are", "more comfortable than the old.", NO_ERROR), 2,
+                "This is a straightforward prediction about the weather. Use 'if it rains tomorrow' for the condition "
+                "and 'will be moved' for the result."),
+    GrammarItem("ge_furniture", "error", "The furniture in the new office are more comfortable than the furniture in the old office.",
+                ("The furniture", "in the new office", "are", "more comfortable than the furniture in the old office.", NO_ERROR), 2,
                 "'Furniture' is uncountable and takes a singular verb: the furniture is."),
     GrammarItem("ge_not_only_nearer", "error", "Not only the students but also the principal were surprised by the result.",
                 ("Not only the students", "but also the principal", "were", "surprised by the result.", NO_ERROR), 2,
@@ -58,16 +60,14 @@ ITEMS: tuple[GrammarItem, ...] = (
                 "eyes open."),
     GrammarItem("ge_once_will_be", "error", "The bus will leave once all the passengers will be seated.",
                 ("The bus will leave", "once all the passengers", "will be", "seated.", NO_ERROR), 2,
-                "After 'once', 'when', 'as soon as' and 'until' about the future, use the present: once all the "
-                "passengers are seated."),
-    GrammarItem("ge_insisted_on", "error", "The manager insisted on him to finish the report before leaving.",
-                ("The manager insisted", "on him", "to finish the report", "before leaving.", NO_ERROR), 2,
-                "'Insist on' is followed by an -ing form: insisted on his finishing the report (or insisted that he "
-                "finish it)."),
-    GrammarItem("ge_only_one_who", "error", "She is the only one of the interns who have completed the certification.",
-                ("She is the only one", "of the interns", "who have", "completed the certification.", NO_ERROR), 2,
-                "'Who' refers to 'the only one', which is singular: the only one of the interns who has completed "
-                "it."),
+                "In this future time clause use 'once all the passengers are seated'. The main clause 'will leave' "
+                "already locates the event in the future."),
+    GrammarItem("ge_insisted_on", "error", "The manager of the audit team insisted to finish the report before the deadline.",
+                ("The manager", "of the audit team", "insisted to finish", "the report before the deadline.", NO_ERROR), 2,
+                "Use 'insist on' followed by an -ing form for an activity. Write 'insisted on finishing the report'."),
+    GrammarItem("ge_only_one_who", "error", "She is the only intern in this intake who have completed the certification.",
+                ("She is the only intern", "in this intake", "who have", "completed the certification.", NO_ERROR), 2,
+                "The relative pronoun refers to the singular 'intern', so write 'who has completed'."),
     GrammarItem("ge_distance_is", "error", "Ten kilometres are a long distance to walk in this heat.",
                 ("Ten kilometres", "are a long distance", "to walk", "in this heat.", NO_ERROR), 1,
                 "A distance, a sum of money or a stretch of time taken as one whole takes a singular verb: ten "
@@ -82,15 +82,15 @@ ITEMS: tuple[GrammarItem, ...] = (
                 "earlier, I would have attended."),
     # ---- correct the bracketed part
     GrammarItem("gc_more_faster", "correction", "The new build is [more faster than] the old one.",
-                ("more faster than", "faster than", "more fast than", "much more faster than"), 1,
-                "Use either -er or 'more', never both: faster than."),
+                ("more faster than", "faster than", "more fastest than", "much more faster than"), 1,
+                "'Faster' is already the comparative of 'fast'. Use 'faster than' without an extra 'more'."),
     GrammarItem("gc_whoever", "correction", "[Whomever] wins the hackathon will get an internship offer.",
                 ("Whomever", "Whoever", "Whom", "Whosoever's"), 1,
                 "The word is the subject of 'wins', so it takes the subject form: whoever wins."),
     GrammarItem("gc_worse", "correction", "The results [were worst than] we had expected.",
                 ("were worst than", "were worse than", "were more worse than", "were badder than"), 1,
-                "'Worse' compares two things; 'worst' is the extreme among three or more: worse than we had "
-                "expected."),
+                "The comparison with what we expected needs the comparative of 'bad', which is 'worse'. 'Worst' is the "
+                "superlative."),
     GrammarItem("gc_lying", "correction", "[Laying on the sofa,] he fell asleep within minutes.",
                 ("Laying on the sofa,", "Lying on the sofa,", "Lied on the sofa,", "Layed on the sofa,"), 1,
                 "'Lie' (to rest flat) gives 'lying'; 'lay' (to put something down) gives 'laying'. He was resting, so "
@@ -101,8 +101,8 @@ ITEMS: tuple[GrammarItem, ...] = (
                 "Items in a list take the same form: three nouns, creativity, patience and the ability."),
     GrammarItem("gc_so_that", "correction", "The lecture was [so interesting as] nobody left before the end.",
                 ("so interesting as", "so interesting that", "such interesting that", "so interesting than"), 1,
-                "'So + adjective' is followed by 'that': so interesting that nobody left. ('Such' goes with a noun: "
-                "such an interesting lecture that ...)"),
+                "The second clause gives the result of the lecture being so interesting. Use 'so interesting that'. "
+                "With a noun the pattern is 'such an interesting lecture that'."),
     GrammarItem("gc_not_to", "correction", "The doctor advised him [to not to eat] fried food for a month.",
                 ("to not to eat", "not to eat", "to don't eat", "not eating"), 1,
                 "The negative infinitive is 'not to' + verb: advised him not to eat. 'To not to' repeats 'to'."),

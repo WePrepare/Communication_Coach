@@ -13,7 +13,10 @@ ITEMS: tuple[P, ...] = (
     P("rd_good_enough", "When good enough is best", _t(
         "Choosing a phone, a laptop or even a place to eat can take hours if we insist on finding the best option. There are dozens of models, hundreds of reviews and endless comparisons. Some people enjoy this, but many find that the search leaves them tired and, oddly, less satisfied with what they finally choose. The problem may lie not in the options but in the goal of finding the very best.",
         "Psychologists distinguish between two styles of choosing. Maximisers try to find the best possible option and keep searching in case something better exists. Satisficers set a standard of what would be good enough and take the first option that meets it. The word combines 'satisfy' and 'suffice', and it describes a strategy rather than laziness: a satisficer can have very high standards, as long as they are fixed in advance.",
-        "Research on these styles has found something surprising. Maximisers often end up with objectively better options, a slightly better phone or a slightly higher starting salary. Yet they tend to feel less happy with their choices, more troubled by regret and more likely to wonder about the options they did not take. The extra searching buys a better result and a worse feeling about it.",
+        "Consider what can happen when two graduates compare job offers. A maximiser may secure a higher "
+        "starting salary than a classmate who stopped searching earlier. Yet maximisers can feel less happy "
+        "with their choices, more troubled by regret and more likely to wonder about the options they did not "
+        "take. The extra searching can buy a better result and a worse feeling about it.",
         "Part of the reason is that every choice now has a long shadow of alternatives. When there were three phones to choose from, comparing them was easy and finished quickly. With a hundred, there is always another one that might have been better, and the effort spent searching makes the chooser feel that the result ought to be perfect. Anything less feels like a failure, even when it is perfectly fine.",
         "This does not mean that every decision should be made quickly. A choice of career, a large financial commitment or a decision about health may deserve long and careful thought. The skill lies in matching effort to importance: spending time on choices that matter and that can be improved by research, and making the rest quickly, by a sensible standard, without looking back.",
         "The idea also applies to work. A report can be polished forever, and code can always be made a little cleaner. At some point the improvements stop being worth their cost, and the work should be finished and shared. Knowing when something is good enough to send is not a lowering of standards. It is a judgement about where the next hour of effort will do the most good.",
@@ -21,17 +24,18 @@ ITEMS: tuple[P, ...] = (
     ), (
         Q("What is the main idea of the passage?",
           ("People should always choose the cheapest option.",
-           "Searching for the very best often brings regret, and choosing by a good-enough standard works better for most decisions.",
+           "Searching for the best can bring regret, so the effort spent choosing should match the importance of "
+           "the decision.",
            "Satisficers have low standards.",
            "Students should accept the first job offer they receive."), 1,
-          "The problem may lie not in the options but in the goal of finding the very best.", "main_idea",
+          "The skill lies in matching effort to importance", "main_idea",
           "The second paragraph says satisficers can have very high standards, and the last advises accepting an offer that meets your standards, not simply the first."),
-        Q("According to the passage, what do maximisers often achieve?",
+        Q("What combination of outcomes does the example of the graduates illustrate?",
           ("Better results, but less satisfaction with them.", "Worse results, but more satisfaction.",
            "Faster decisions.", "Fewer regrets."), 0,
-          "Maximisers often end up with objectively better options", "detail",
-          "The third paragraph: 'The extra searching buys a better result and a worse feeling about it.'"),
-        Q("Why does a large number of choices make people feel that a result 'ought to be perfect'?",
+          "The extra searching can buy a better result and a worse feeling about it.", "detail",
+          "A higher salary can coexist with lingering doubt about offers that were passed up."),
+        Q("Why might a chooser who read far more reviews feel particularly disappointed by a minor flaw?",
           ("Shops promise perfect products.",
            "The long search makes them feel the effort should be repaid with a perfect choice, and another option always seems possible.",
            "Friends criticise their choices.",
@@ -54,9 +58,16 @@ ITEMS: tuple[P, ...] = (
           "The last paragraph applies the idea to placement season."),
     )),
     P("rd_repair", "The repair shop on the corner", _t(
-        "In most Indian towns there is a small shop, sometimes no more than a counter under a staircase, where phones, mixers, fans and televisions are brought back to life. The person behind the counter may have no formal training in electronics. Yet with a soldering iron, a few spare parts and a great deal of patience, they fix devices that the manufacturer's service centre has declared beyond repair.",
+        "In many Indian towns there is a small shop, sometimes no more than a counter under a staircase, where "
+        "phones, mixers, fans and televisions are brought back to life. The person behind the counter may have "
+        "no formal training in electronics. Yet with a soldering iron, a few spare parts and a great deal of "
+        "patience, they fix devices that the manufacturer's service centre has declared beyond repair.",
         "These shops survive because repair is often far cheaper than replacement. A cracked screen, a worn charging port or a burnt capacitor can make a device useless, though the rest of it works perfectly. Replacing one small part costs a fraction of a new device, and for many households that difference matters a great deal. The repair shop turns a large expense into a small one.",
-        "Repair also keeps a surprising amount of waste out of landfills. Electronic waste contains metals that are valuable and others that are toxic, and much of it is handled unsafely when thrown away. A phone that is repaired and used for another three years is three years of new manufacturing avoided, along with the mining, energy and transport that a new phone requires.",
+        "Repair also keeps a surprising amount of waste out of landfills. Electronic waste contains metals that "
+        "are valuable and others that are toxic, and much of it is handled unsafely when thrown away. If a "
+        "repair lets someone use the same phone for three more years, it can delay the need for a replacement. "
+        "Making a new phone requires raw materials, energy and transport, even if the old one still works apart "
+        "from a single faulty part.",
         "Manufacturers have not always made this easy. Some devices are glued shut, use unusual screws or tie parts together with software so that a replacement from another source will not work. Official repair can be expensive, and spare parts and repair manuals are sometimes unavailable to independent shops. Campaigners in several countries have argued for a 'right to repair', asking that manufacturers make parts, tools and information available to everyone.",
         "Manufacturers point to real concerns of their own. A poorly done repair can make a device unsafe, especially where batteries are involved, and a sealed design can be thinner, lighter and more resistant to water. Some argue that customers prefer these qualities over repairability. The debate is about how to weigh these benefits against the costs of devices that are hard to fix.",
         "Whatever the outcome, the repair shop teaches a valuable way of thinking. Its owners learn by taking things apart, forming a guess about what is wrong, testing it and trying again. They work without complete information and with limited parts, improvising solutions that are good enough to last. This is the same loop that engineers use when debugging software or diagnosing a failing machine.",
@@ -75,12 +86,13 @@ ITEMS: tuple[P, ...] = (
            "The manufacturer stops supporting it.", "It has been dropped in water."), 1,
           "A cracked screen, a worn charging port or a burnt capacitor can make a device useless", "detail",
           "It is stated in the second paragraph."),
-        Q("Why does a phone used for three more years mean 'three years of new manufacturing avoided'?",
-          ("Repaired phones cannot be sold.",
-           "The owner does not need a new phone in that time, so the mining, energy and transport for one are not needed.",
-           "Factories close when phones are repaired.",
-           "Repair shops make phones themselves."), 1,
-          "along with the mining, energy and transport that a new phone requires", "inference",
+        Q("How could repairing one faulty part reduce demand for materials even if the owner eventually buys "
+          "another phone?",
+          ("The repaired phone would need no further maintenance.",
+           "Using it longer can reduce how often a replacement must be made.",
+           "All its parts can then be reused indefinitely.",
+           "Repair eliminates the cost of transporting spare parts."), 1,
+          "If a repair lets someone use the same phone for three more years, it can delay the need for a replacement.", "inference",
           "Each extra year of use postpones buying a replacement, and with it the costs of making one."),
         Q("How does the writer present the manufacturers' side of the repair debate?",
           ("As dishonest excuses.",
@@ -97,7 +109,10 @@ ITEMS: tuple[P, ...] = (
           "The sixth paragraph describes the owner's loop and then names it as the engineer's loop too."),
     )),
     P("rd_meetings", "Why meetings run long", _t(
-        "A meeting scheduled for an hour almost always takes an hour, even when the decision it was called to make could have been reached in fifteen minutes. A meeting scheduled for thirty minutes on the same topic often finishes in thirty. This pattern is so common that it has a name, borrowed from an old observation about government offices: work expands to fill the time available for its completion.",
+        "A meeting scheduled for an hour can easily take an hour, even when the decision it was called to make "
+        "could have been reached in fifteen minutes. A meeting scheduled for thirty minutes on the same topic "
+        "often finishes in thirty. A useful way to describe the pattern is that the amount of time we reserve "
+        "for a task can influence how much time we take to do it.",
         "Part of the reason is that the time limit acts as a target rather than a ceiling. If an hour has been set aside, there seems no hurry to decide, so discussion wanders, points are repeated and side topics are raised. Nobody wants to be the person who ends a meeting early when everyone has blocked the time, and so the conversation expands to the edge of the slot.",
         "A second reason is that many meetings lack a clear purpose. A meeting called 'to discuss the project' has no natural end, because discussion can always continue. A meeting called 'to decide which of the two designs to build' ends when the decision is made. When the purpose is vague, the time limit becomes the only signal that the meeting is over.",
         "Large meetings make this worse. Each extra person brings their own questions and points, and each wants a chance to speak. People who are present only to listen still feel they should contribute something. In a meeting of twelve, a single round of everyone saying a few words can take twenty minutes, and nothing has been decided.",
@@ -109,14 +124,14 @@ ITEMS: tuple[P, ...] = (
           ("Meetings should be banned at work.",
            "Work, including meetings, tends to fill the time given to it, so purpose, size and time limits should be set with care.",
            "Large teams are always inefficient.",
-           "Government offices are slow."), 1,
-          "work expands to fill the time available for its completion", "main_idea",
+           "Written updates should replace every decision meeting."), 1,
+          "the amount of time we reserve for a task can influence how much time we take to do it", "main_idea",
           "The sixth paragraph says meetings are useful when people need to think together, so banning them goes too far."),
         Q("According to the passage, when does a meeting called 'to decide which of the two designs to build' end?",
           ("When the hour is over.", "When the decision is made.", "When everyone has spoken.",
            "When the manager leaves."), 1,
           "ends when the decision is made", "detail", "It is stated in the third paragraph."),
-        Q("Why might people who attend a meeting only to listen still make it longer?",
+        Q("Why might a manager underestimate the cost of inviting six observers to a short decision meeting?",
           ("They ask to leave early.",
            "They feel they should contribute something, so they add points of their own.",
            "They arrive late.", "They take notes slowly."), 1,
@@ -125,8 +140,8 @@ ITEMS: tuple[P, ...] = (
         Q("What does it mean that the time limit 'acts as a target rather than a ceiling'?",
           ("The meeting aims to use all the time set aside, instead of treating it as the most it may take.",
            "The meeting must end before the time limit.",
-           "The meeting room has a low ceiling.",
-           "Targets are discussed in the meeting."), 0,
+           "The meeting must reach its decision before a deadline is announced.",
+           "The team treats the allotted time as a minimum that must be exceeded."), 0,
           "If an hour has been set aside, there seems no hurry to decide", "vocabulary",
           "A ceiling is a maximum; a target is something to reach. The paragraph describes discussion expanding to the edge of the slot."),
         Q("A manager wants to share a two-minute update with the team. What does the passage suggest?",
@@ -139,10 +154,17 @@ ITEMS: tuple[P, ...] = (
     )),
     P("rd_cooling", "Keeping cool before air conditioning", _t(
         "Long before electric fans and air conditioners, people in hot parts of India built houses that stayed bearable through long summers. Walking into an old courtyard house or a stone mansion in Rajasthan on a hot afternoon can still be a surprise: the air inside is noticeably cooler than the street outside, without a machine in sight. The cooling comes from the design itself.",
-        "Thick walls are one part of the answer. Stone and mud absorb heat slowly during the day, so the inside stays cool until well after the outside has heated up. By the time the warmth reaches the inner rooms, it is evening, and the night air can carry it away. Thin modern walls, by contrast, pass heat through quickly, and rooms behind them warm up almost as fast as the day does.",
+        "Thick walls are one part of the answer. Thick stone or earthen walls can store heat and delay its "
+        "passage into a room. Where days are hot and nights are cool, the warmth may reach the inner rooms only "
+        "in the evening, when ventilation can carry it away. The timing matters as much as the thickness of the "
+        "wall. A room used mainly in the afternoon may benefit even if the same wall releases warmth after the "
+        "occupants leave for the day.",
         "Courtyards help in another way. Warm air rises out of an open courtyard, drawing cooler air in through rooms and corridors to replace it. In the morning the courtyard, shaded by the surrounding walls, holds a pocket of cool air from the night. Plants, and a small pool of water where there is one, cool the air further as water evaporates.",
         "Even the windows were designed for heat. Small openings high in the walls let hot air escape, while carved stone screens called jaalis broke the sunlight into small patches and let breezes pass through. Deep verandas and overhanging roofs kept direct sun off the walls during the hottest hours. Each feature did a small part of the work, and together they did a great deal.",
-        "Many modern buildings ignore these lessons. Large glass fronts, thin walls and sealed windows are cheap to build and look modern, but they trap heat and rely on air conditioning to make them usable. The result is high electricity bills, and the heat pumped out of air-conditioned buildings warms the streets around them, making the city hotter for everyone outside.",
+        "Many modern buildings ignore these lessons. Large unshaded glass fronts may admit enough heat to make "
+        "a room uncomfortable, especially if the building has no way of letting hot air escape. The result is "
+        "high electricity bills, and the heat pumped out of air-conditioned buildings warms the streets around "
+        "them, making the city hotter for everyone outside.",
         "Architects have begun to return to some older ideas, combined with new materials. Shaded windows, light-coloured roofs that reflect sunlight, walls that store and release heat slowly, and layouts that let air flow through rooms all reduce the need for machines. None of these ideas is new. What is new is the willingness to treat them as engineering rather than as old-fashioned decoration.",
         "The broader lesson is that a problem can sometimes be designed away instead of solved by adding power. Before reaching for a larger machine, it is worth asking whether the shape of the thing itself could do some of the work. A house that stays cool by its design costs less to run, keeps working when the electricity fails, and was, in a sense, the original smart building.",
     ), (
@@ -155,9 +177,9 @@ ITEMS: tuple[P, ...] = (
           "The passage explains walls, courtyards and windows, then what modern buildings lose and the wider lesson; Rajasthan is the setting of one example."),
         Q("According to the passage, how do thick walls help keep a house cool?",
           ("They reflect all sunlight.",
-           "They absorb heat slowly, so the inside stays cool until evening, when night air can carry the heat away.",
+           "They can store heat and delay the warming of the rooms inside.",
            "They contain water pipes.", "They block all breezes."), 1,
-          "Stone and mud absorb heat slowly during the day", "detail", "It is explained in the second paragraph."),
+          "Thick stone or earthen walls can store heat and delay its passage into a room.", "detail", "A delay in heat reaching the interior can allow cooler evening air to remove it."),
         Q("Why would a house cooled by its design 'keep working when the electricity fails'?",
           ("It has a backup generator.",
            "Its cooling comes from walls, courtyards and shade, not from machines that need power.",
@@ -172,10 +194,10 @@ ITEMS: tuple[P, ...] = (
           "What is new is the willingness to treat them as engineering rather than as old-fashioned decoration.",
           "vocabulary",
           "The paragraph lists features that 'reduce the need for machines': their value is in what they do, not how they look."),
-        Q("According to the last paragraph, what should a designer ask before reaching for a larger machine?",
-          ("How much the machine costs.", "Whether the shape of the thing itself could do some of the work.",
+        Q("A designer is choosing how to cool a sunlit workshop. Which question best applies the final paragraph?",
+          ("How much the machine costs.", "Could changing the shape of the roof shade the windows and reduce the cooling load?",
            "Which company makes the best machines.", "How old the design is."), 1,
           "it is worth asking whether the shape of the thing itself could do some of the work", "application",
-          "It is the paragraph's own advice: a problem can sometimes be designed away."),
+          "Shaping the roof to reduce direct sunlight asks the structure to do part of the work before adding power."),
     )),
 )

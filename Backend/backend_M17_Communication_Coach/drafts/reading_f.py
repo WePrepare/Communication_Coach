@@ -11,8 +11,15 @@ def _t(*paragraphs: str) -> str:
 
 ITEMS: tuple[P, ...] = (
     P("rd_decoy", "The option nobody buys", _t(
-        "A coffee shop offers three sizes: small for one hundred rupees, medium for one hundred and sixty, and large for one hundred and seventy. Almost nobody buys the medium. Yet removing it from the menu would probably reduce the shop's sales of the large. The medium is not there to be bought. It is there to make the large look like a bargain, and it is known as a decoy.",
-        "The trick works because people find it hard to judge value in isolation. Is a large coffee worth one hundred and seventy rupees? Few customers could say. But compared with a medium at one hundred and sixty, the large is obviously the better deal, and that comparison is easy. The decoy replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the better deal?'",
+        "Imagine a coffee shop offering three sizes: small for one hundred rupees, medium for one hundred and "
+        "sixty, and large for one hundred and seventy. Suppose almost nobody buys the medium and the large "
+        "holds twice as much coffee. Yet removing it from the menu would probably reduce the shop's sales of "
+        "the large. The medium is not there to be bought. It is there to make the large look like a bargain, "
+        "and it is known as a decoy.",
+        "The trick works because people find it hard to judge value in isolation. Is a large coffee worth one "
+        "hundred and seventy rupees? Few customers could say. But compared with a medium at one hundred and "
+        "sixty, the large appears to offer more coffee per rupee, and that comparison is easy. The decoy "
+        "replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the better deal?'",
         "Decoys appear in many places once you start looking. Subscription plans often include a middle option that costs almost as much as the premium one but offers far less. Electronics shops display an expensive model next to the one they expect to sell, so that the second looks reasonable. Even a choice between two job roles can be shaped this way, when one is presented beside a clearly weaker alternative.",
         "What makes decoys effective is that they do not need to deceive anyone about facts. Every price on the menu is true. The influence comes entirely from the way the options are arranged. This makes decoys hard to object to, and also hard to notice, because the customer feels they have made a careful comparison and chosen well.",
         "There is a simple defence, though it takes discipline. Before comparing options with each other, decide what you actually need and what it is worth to you. If a small coffee is enough, the excellent value of the large is irrelevant. If a basic plan covers everything you use, the premium plan's features are not a saving, however well it compares with the middle option.",
@@ -31,20 +38,22 @@ ITEMS: tuple[P, ...] = (
            "It replaces the hard question of what something is worth with the easy question of which option is the better deal.",
            "The decoy is cheaper than the other options.",
            "Customers like to buy the middle option."), 1,
-          "The decoy replaces a hard question", "detail",
+          "The decoy replaces a hard question, 'is this worth it?', with an easy one, 'which of these is the "
+          "better deal?'", "detail",
           "The second paragraph explains this; the fourth adds that every price is true, so nobody is misled about facts."),
-        Q("Why does the writer say the medium coffee 'is not there to be bought'?",
-          ("It is too expensive to make.",
-           "Its purpose is to make the large look like good value by comparison, not to sell.",
-           "The shop has run out of medium cups.",
-           "Customers are not allowed to order it."), 1,
+        Q("What could explain a fall in large coffee sales if the shop removed the medium cup without changing "
+          "other prices?",
+          ("The large would cost more to produce.",
+           "The large would lose the nearby price comparison that made it look attractive.",
+           "Customers would no longer be able to choose a size.",
+           "The shop would necessarily sell fewer small coffees."), 1,
           "It is there to make the large look like a bargain", "inference",
-          "At one hundred and sixty rupees against one hundred and seventy, the medium makes the large look like a bargain; almost nobody buys it, yet it raises sales of the large."),
+          "Removing the medium removes a flattering comparison even if the large coffee itself stays the same."),
         Q("Why are decoys 'hard to object to', according to the passage?",
           ("They are legal in every country.",
            "Every price is true, so nobody is deceived about facts; the influence comes only from the arrangement.",
            "Customers enjoy them.", "Only small shops use them."), 1,
-          "Every price on the menu is true.", "inference",
+          "Every price on the menu is true. The influence comes entirely from the way the options are arranged.", "detail",
           "There is no false claim to point at: the choice is shaped by arrangement alone, and the customer feels they chose carefully."),
         Q("A basic phone plan covers everything you use. A premium plan looks like great value next to a middle plan. What does the passage advise?",
           ("Take the premium plan, since it is the best value.",
@@ -55,12 +64,22 @@ ITEMS: tuple[P, ...] = (
           "The fifth paragraph's defence: decide what you need first, before comparing the options with each other."),
     )),
     P("rd_little_learning", "The trouble with a little learning", _t(
-        "There is a familiar figure in many classrooms and offices: the person who has read one article on a subject and speaks about it with complete confidence, while those who have studied it for years hedge every sentence. It is tempting to put this down to personality. But it reflects something more general about how confidence and knowledge are related, and it affects almost everyone at some point.",
+        "There is a familiar figure in many classrooms and offices: the person who has read one article on a "
+        "subject and speaks about it with complete confidence, while those who have studied it for years hedge "
+        "every sentence. It is tempting to put this down to personality. But it reflects something more general "
+        "about how confidence and knowledge are related, and it can affect learners at different stages.",
         "The difficulty is that the skills needed to do something well are often the same skills needed to judge whether it has been done well. A beginner writing an essay may not see that its argument is weak, because seeing the weakness requires the very understanding the beginner lacks. Without that understanding, the essay looks fine, and confidence follows. The same is true of code, of a business plan or of a spoken answer in an interview: the gaps are invisible to the person who cannot yet see them.",
-        "As knowledge grows, confidence often falls before it rises again. The learner begins to see how large the subject is, how many exceptions there are and how much experts still disagree. This middle stage can be discouraging, and some people give up during it, mistaking their new awareness of difficulty for a sign that they are getting worse.",
+        "As knowledge grows, confidence can fall before it rises again. The learner begins to see how large the "
+        "subject is, how many exceptions there are and how much experts still disagree. This middle stage can "
+        "be discouraging, and some people give up during it, mistaking their new awareness of difficulty for a "
+        "sign that they are getting worse.",
         "Experts, at the other end, sometimes err in the opposite direction. Because a task is easy for them, they assume it is easy for others, and they underestimate how much they know that beginners do not. This can make them poor teachers, skipping steps that seem obvious, and it can make them too modest about their own ability compared with others.",
         "The pattern has practical costs. A new team member who is confidently wrong may push a poor plan past more careful colleagues. A candidate who has learned a few interview answers may feel ready long before they are. And a capable student in the discouraging middle stage may underrate themselves and stop applying for opportunities they could win.",
-        "No one escapes this entirely, but some habits help. Seeking feedback from people who know more is the most direct, because they can see the weaknesses we cannot. Testing ourselves on unfamiliar problems, rather than ones we have already practised, shows the real edges of our knowledge. And noticing the feeling of certainty, especially about a subject we have only just met, is a useful warning sign.",
+        "Several habits can help learners check whether this pattern applies to them. Seeking feedback from "
+        "people who know more is the most direct, because they can see the weaknesses we cannot. Testing "
+        "ourselves on unfamiliar problems, rather than ones we have already practised, shows the real edges of "
+        "our knowledge. And noticing the feeling of certainty, especially about a subject we have only just "
+        "met, is a useful warning sign.",
         "It is worth remembering that the discomfort of realising how much you do not know is usually a sign of progress, not failure. The beginner who feels confident has not yet seen the size of the field. The learner who feels uncertain has. Confidence that returns after that stage, built on real understanding, is the kind worth having.",
     ), (
         Q("What is the passage mainly about?",
@@ -68,7 +87,7 @@ ITEMS: tuple[P, ...] = (
            "How confidence and actual knowledge can move in different directions as people learn.",
            "Why experts make poor teachers.",
            "How to write a strong essay."), 1,
-          "it reflects something more general about how confidence and knowledge are related", "main_idea",
+          "As knowledge grows, confidence can fall before it rises again.", "main_idea",
           "The passage says this is more than personality, and covers beginners, the middle stage and experts; poor teaching is one example."),
         Q("According to the passage, why can a beginner fail to see that their essay's argument is weak?",
           ("They do not read it again.", "Seeing the weakness needs the very understanding the beginner lacks.",
@@ -96,17 +115,27 @@ ITEMS: tuple[P, ...] = (
           "attitude", "The last paragraph says so directly: the uncertain learner has seen the size of the field."),
     )),
     P("rd_wrong_fears", "Why we fear the wrong things", _t(
-        "After a plane crash makes the news, many people feel nervous about flying, though they will happily drive to the airport on roads that are far more dangerous, mile for mile. After a rare shark attack, beaches empty, while far more common dangers at the same beach, such as strong currents, get little attention. Our sense of risk, it seems, is not a careful calculation.",
+        "After a plane crash makes the news, many people feel nervous about flying, even if they give little "
+        "thought to the everyday risks of driving to the airport. A report of a shark sighting can make a "
+        "swimmer more anxious than a familiar warning about strong currents, even without any information about "
+        "their relative frequency. Our sense of risk, it seems, is not a careful calculation.",
         "One reason is that we judge how likely something is by how easily examples come to mind. Dramatic events are vivid and widely reported, so they are easy to recall, and their very vividness makes them feel common. Ordinary dangers that kill people quietly, one at a time, rarely make headlines, so they feel rarer than they are. Psychologists call this the availability heuristic.",
         "Control matters too. Many people feel safer driving than being driven, and safer in a car than in a plane, partly because they are in charge. A risk we choose and control feels smaller than one imposed on us, even when the numbers say otherwise. The same goes for familiarity: we tend to fear new technologies more than old habits that are far more harmful.",
-        "These biases are not stupid. In the world our ancestors lived in, paying attention to vivid, dramatic dangers was often sensible, and there were no statistics to consult. The trouble is that modern news brings us vivid stories from all over the world, so the rare events that once happened far away now arrive on every phone, and our sense of their frequency grows accordingly.",
+        "These biases are not stupid. If a danger suddenly appears nearby, it can make sense to pay close "
+        "attention to it before there is time to gather figures. The trouble is that modern news brings us "
+        "vivid stories from all over the world, so accounts of rare events far away can reach us within "
+        "minutes, and our sense of their frequency grows accordingly.",
         "Misjudging risk has real costs. Money and attention flow towards dramatic dangers while common ones go unaddressed. Individuals avoid useful activities out of fear while ignoring everyday habits, such as riding without a helmet, that matter far more. Organisations can fall into this too, protecting heavily against a rare, memorable failure while neglecting a routine one that happens every month. The memorable failure gets a committee; the routine one gets a shrug.",
-        "Correcting for this does not mean ignoring feelings. It means pausing, when a risk feels large, to ask how common it actually is, and comparing it with the ordinary risks we accept without thought. Where numbers exist, they are worth looking up. Where they do not, asking how often the thing has happened among people we know can be a reasonable substitute for how vivid it feels. Over time, the habit makes our worries match the world a little more closely.",
+        "Correcting for this does not mean ignoring feelings. It means pausing, when a risk feels large, to ask "
+        "how common it actually is, and comparing it with the ordinary risks we accept without thought. Where "
+        "numbers exist, they are worth looking up. Where they do not, it is better to acknowledge uncertainty "
+        "than to treat a memorable incident as a reliable estimate. Over time, the habit makes our worries "
+        "match the world a little more closely.",
         "For engineers and planners, the lesson is especially important. Systems should be designed around the failures that are likely, not only around the ones that make good stories. The dull, frequent problem that slowly wears down a service is often more dangerous to it than the dramatic one that everyone has prepared for.",
     ), (
         Q("What is the main idea of the passage?",
           ("Flying is the safest way to travel.",
-           "Our sense of risk is shaped by vividness, control and familiarity rather than by how common a danger actually is.",
+           "Vividness, control and familiarity can distort our judgement of how common a danger is.",
            "News channels should stop reporting accidents.",
            "Engineers ignore common failures."), 1,
           "Our sense of risk, it seems, is not a careful calculation.", "main_idea",
@@ -117,17 +146,20 @@ ITEMS: tuple[P, ...] = (
            "Statistics overstate them.", "People enjoy hearing about them."), 1,
           "Dramatic events are vivid and widely reported, so they are easy to recall", "detail",
           "It is stated in the second paragraph."),
-        Q("Why does the writer say these biases 'are not stupid'?",
+        Q("What distinction explains why a sensible reaction to a nearby threat can mislead someone reading the news?",
           ("They are usually correct today.",
-           "Paying attention to vivid dangers made sense when there were no statistics, even if it misleads us now.",
+           "An immediate threat may demand attention, but a vivid report from elsewhere does not establish local "
+           "frequency.",
            "Statistics are unreliable.",
            "Dramatic events are the most dangerous ones."), 1,
-          "paying attention to vivid, dramatic dangers was often sensible, and there were no statistics to consult",
+          "modern news brings us vivid stories from all over the world, so accounts of rare events far away can "
+          "reach us within minutes",
           "inference",
-          "The fourth paragraph defends the bias for the world it grew up in, then explains why modern news turns it against us."),
+          "Urgency can explain why we pay attention. Distance and the choice of which stories to report make that "
+          "attention an unreliable measure of local risk."),
         Q("What does the phrase 'kill people quietly, one at a time' suggest about ordinary dangers?",
           ("They are less deadly than dramatic ones.",
-           "They cause many deaths, but spread out and unreported, so they do not feel as common as they are.",
+           "Their effects are spread out and attract less attention, so they may seem rarer than they are.",
            "They happen only at night.", "They affect only older people."), 1,
           "Ordinary dangers that kill people quietly, one at a time, rarely make headlines", "vocabulary",
           "'Quietly' and 'one at a time' explain why they rarely make headlines, and the sentence ends: they feel rarer than they are."),
@@ -159,7 +191,7 @@ ITEMS: tuple[P, ...] = (
           ("It is rude.", "It feels pleasant but teaches nothing.", "It is too long.", "It is too specific."), 1,
           "'Your presentation was good' feels pleasant and teaches nothing.", "detail",
           "It is stated at the start of the second paragraph."),
-        Q("Why is 'You are disorganised' less useful than describing what happened in the report?",
+        Q("Why might a writer receiving the comment 'You are disorganised' leave the report unchanged?",
           ("It is shorter.",
            "It judges the person, who is then likely to defend themselves rather than change the work.",
            "It is untrue.", "Reports are always well organised."), 1,

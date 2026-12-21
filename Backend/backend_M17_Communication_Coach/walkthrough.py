@@ -196,9 +196,15 @@ def _choices(rnd: M17Round, part: str, row: M17RoundPart) -> dict:
             landed.append(it["ask"])
             continue
         chosen = "Not answered." if it["chosen"] is None else f"You chose: \u201c{it['options'][it['chosen']]}\u201d"
-        kind = q.kind if q else "detail"
+        # Older submissions did not save explanations. Only use a bank explanation
+        # when it still describes the exact question, options and evidence shown.
+        matches = (q is not None and q.ask == it["ask"] and q.evidence == it.get("evidence")
+                   and sorted(q.options) == sorted(it["options"])
+                   and q.options[q.answer] == it["options"][it["answer"]])
+        kind = it.get("kind", q.kind if q and matches else None)
         missed.append(_point(it["ask"], lines=[chosen, f"The answer: \u201c{it['options'][it['answer']]}\u201d"],
-                             quote=it.get("evidence"), why=q.why if q else None, tip=KIND_TIP.get(kind)))
+                             quote=it.get("evidence"), why=it.get("why", q.why if q and matches else None),
+                             tip=KIND_TIP.get(kind)))
         missed[-1]["kind"] = kind
     right, of, answered = r.get("right", 0), r.get("of", 0), r.get("answered", 0)
     headline = f"{right} of {of} right" + (f" \u00b7 {of - answered} not answered" if answered < of else "")
@@ -242,10 +248,18 @@ def _grammar(rnd: M17Round, row: M17RoundPart) -> dict:
     missed, landed = [], []
     for i, it in enumerate(r.get("items", [])):
         g = items[i] if i < len(items) and isinstance(items[i], GrammarItem) else None
+        # The saved answer is a position in the displayed (possibly shuffled)
+        # options. Keep that order and wording together, even after a bank edit.
+        if all(key in it for key in ("ask", "options", "answer", "kind", "rule")):
+            g = GrammarItem(g.id if g else "", it["kind"], it["ask"], tuple(it["options"]),
+                            it["answer"], it["rule"])
         if g is None:
             continue
         if it["right"]:
-            landed.append(_corrected(g) if g.kind != "error" else g.text)
+            if g.kind == "error" and g.options[g.answer] != NO_ERROR:
+                landed.append(f"You spotted the error in “{g.options[g.answer]}”. {g.rule}")
+            else:
+                landed.append(_corrected(g))
             continue
         chosen = it["chosen"]
         mine = "Not answered." if chosen is None else f"You chose: \u201c{it['options'][chosen]}\u201d"
