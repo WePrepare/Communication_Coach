@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 18 passages (12 drafts)
+- Reading: 22 passages (16 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -1276,6 +1276,290 @@ Why: The sixth paragraph sets out the limits, and the seventh still calls it one
 Line: “talking through a solution aloud before an interview”
 
 Why: It uses the passage's method and its warning: explain aloud, then check the explanation afterwards.
+
+### `rd_compounding` · The slow power of compounding · draft · 486 words
+
+> Ask most people which they would prefer: a lump sum today, or a small amount that doubles every day for a month. Many choose the lump sum, because the daily amount sounds trivial. Yet a single rupee doubled every day for thirty days grows to more than fifty crore rupees. The example is unrealistic as an investment, but it shows something real: our intuition handles steady addition well and steady multiplication badly.
+>
+> Compounding is what happens when growth is added to the amount that is growing, so that each period's growth is larger than the last. Interest on savings works this way when the interest is left in the account and itself earns interest. In the early years the difference from simple interest is small enough to ignore. In the later years it becomes the larger part of the total, which is exactly why people who start late find it hard to catch up.
+>
+> The same arithmetic works against borrowers. Unpaid credit card balances grow on themselves, and a debt that seemed manageable can double in a few years if only the minimum is paid each month. The habit that makes a patient saver comfortable can make a careless borrower anxious, and the mechanism is identical: time, multiplied by a rate, multiplied again.
+>
+> What makes compounding hard to feel is that its rewards arrive late. For a long stretch, the line on the graph barely rises, and the effort of saving seems to buy very little. Many people give up during this flat stretch, not because the method failed but because it had not yet had time to work. The steep part of the curve belongs only to those who stayed on the flat part long enough.
+>
+> Skills grow in a similar way, though less precisely. A student who learns a little programming each week finds that each new idea is easier to learn because it connects to the earlier ones. Reading builds vocabulary, which makes reading easier, which builds more vocabulary. Early progress feels slow; later progress feels surprisingly fast, because it rests on everything that came before.
+>
+> There are limits to the comparison. Money compounds only if returns are positive and steady, and real investments rise and fall. Skills stop compounding when practice becomes repetition without challenge. And some things do not compound at all: cramming for one exam rarely builds the base for the next. The lesson is not that every small effort grows exponentially, but that the efforts which build on each other deserve patience.
+>
+> The practical advice is therefore simple to say and hard to follow. Start early, even with amounts that seem too small to matter. Leave the gains in place rather than spending them at once. And judge progress over years rather than weeks, because the flat stretch at the beginning is not a sign of failure. It is the part of the curve that everyone has to cross.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) How to earn fifty crore rupees in a month.
+- (b) Growth that builds on itself, why it is hard to sense, and why it rewards starting early and staying patient.  **← answer**
+- (c) Why credit cards should be banned.
+- (d) Why skills cannot be learned quickly.
+
+Line: “our intuition handles steady addition well and steady multiplication badly”
+
+Why: The doubling rupee is called unrealistic; the passage is about compounding in money, debt and skills, and the patience it needs.
+
+**Q2** (detail) According to the passage, when does the difference between compound and simple interest become large?
+
+- (a) In the first year.
+- (b) In the later years, when it becomes the larger part of the total.  **← answer**
+- (c) Only when interest rates are very high.
+- (d) Never; the difference always stays small.
+
+Line: “In the later years it becomes the larger part of the total”
+
+Why: The second paragraph says the early difference is small and the later one large.
+
+**Q3** (inference) Why do many people give up on saving during the 'flat stretch'?
+
+- (a) The method has failed by then.
+- (b) The rewards of compounding arrive late, so the early effort seems to buy very little.  **← answer**
+- (c) Banks stop paying interest after a few years.
+- (d) They have already become rich.
+
+Line: “not because the method failed but because it had not yet had time to work”
+
+Why: The fourth paragraph says the rewards arrive late and the line barely rises at first, which makes the effort feel wasted.
+
+**Q4** (purpose) Why does the writer mention unpaid credit card balances?
+
+- (a) To show that compounding works the same way against borrowers as it does for savers.  **← answer**
+- (b) To advise readers never to borrow.
+- (c) To explain how credit cards are made.
+- (d) To show that interest rates are falling.
+
+Line: “the mechanism is identical”
+
+Why: The paragraph opens 'The same arithmetic works against borrowers' and ends by calling the mechanism identical.
+
+**Q5** (attitude) What is the writer's view of the idea that every small effort grows exponentially?
+
+- (a) It is fully true.
+- (b) It goes too far: only efforts that build on each other deserve that kind of patience.  **← answer**
+- (c) It is true only for money.
+- (d) It is never true.
+
+Line: “The lesson is not that every small effort grows exponentially, but that the efforts which build on each other deserve patience.”
+
+Why: The sixth paragraph sets out the limits, with cramming as an effort that does not compound.
+
+### `rd_crowds` · Why we follow the crowd · draft · 474 words
+
+> Walking down an unfamiliar street at dinner time, most people will choose the restaurant with a queue outside over the empty one next door. The food in the empty restaurant might be better. But the queue carries information: other people, who may know more, have chosen it. Psychologists call this social proof, the tendency to treat what others are doing as a guide to what we should do, especially when we are unsure.
+>
+> Much of the time this is a sensible shortcut. Nobody can test every restaurant, check every product or research every route home. Following the crowd lets us borrow the judgement of many people at almost no cost. In a new city, a new job or a new college, watching what others do is often the fastest way to learn how things work, from where to sit in the canteen to how formal an email should be.
+>
+> The shortcut works best when the crowd's choices are independent: when each person decided for their own reasons and the queue simply adds them up. It works badly when everyone is copying everyone else. Then a crowd can form around very little, perhaps a few people who happened to arrive first, and grow because it is a crowd. The queue outside the restaurant may say less about the food than about the queue.
+>
+> This explains some odd events. Products that sell well early can keep selling well because they sold well early, while equally good products are never discovered. Rumours spread fastest when people see others sharing them, whether or not they are true. In emergencies, a group of bystanders sometimes does nothing, each person reading the others' calm as a sign that nothing is wrong.
+>
+> Businesses use social proof constantly. 'Bestseller', 'most popular choice', 'four thousand students enrolled' and counts of how many people are viewing a hotel right now are all designed to make the crowd visible. Some of these numbers are honest and useful. Others are invented, or chosen carefully to give an impression that the full figures would not support.
+>
+> None of this means we should ignore other people; that would throw away a great deal of useful information. It means asking two quick questions before following a crowd. Do these people know something I don't, or are they also just following? And does their situation match mine? A course that suits most students may not suit one with a different goal, however many have joined it.
+>
+> In group discussions and meetings, the same effect shapes what gets said. Once two or three people agree, others find it harder to disagree, even when they have good reasons. Speaking up early with a different view, or asking for opinions before anyone has committed, can help a group use what each member actually knows rather than what the first speakers happened to think.
+
+**Q1** (main_idea) Which statement best sums up the passage?
+
+- (a) Following others is always a mistake.
+- (b) Copying what others do is a useful shortcut that fails when everyone is copying everyone else.  **← answer**
+- (c) Restaurants with queues serve better food.
+- (d) Businesses invent all the numbers they show.
+
+Line: “The shortcut works best when the crowd's choices are independent”
+
+Why: The passage defends the shortcut in the second paragraph and then shows where it breaks. The fifth paragraph says some business numbers are honest.
+
+**Q2** (detail) According to the passage, why might a group of bystanders do nothing in an emergency?
+
+- (a) They do not care.
+- (b) Each reads the others' calm as a sign that nothing is wrong.  **← answer**
+- (c) They are told to wait.
+- (d) They are afraid of being blamed.
+
+Line: “each person reading the others' calm as a sign that nothing is wrong”
+
+Why: It is stated at the end of the fourth paragraph.
+
+**Q3** (inference) Why does the writer say the queue 'may say less about the food than about the queue'?
+
+- (a) Queues are long because the restaurant is slow.
+- (b) If people join because others are already waiting, the queue reflects copying rather than independent judgements about the food.  **← answer**
+- (c) People in queues dislike the food.
+- (d) The empty restaurant has better food.
+
+Line: “It works badly when everyone is copying everyone else.”
+
+Why: A queue that grows because it is a queue carries little information about the food; the passage never says the empty restaurant is better, only that it might be.
+
+**Q4** (vocabulary) In the third paragraph, what does it mean for the crowd's choices to be 'independent'?
+
+- (a) Each person decided for their own reasons, not by copying the others.  **← answer**
+- (b) Each person paid separately.
+- (c) The people did not know each other.
+- (d) The choices were made in different cities.
+
+Line: “each person decided for their own reasons and the queue simply adds them up”
+
+Why: The sentence defines the word after the colon.
+
+**Q5** (application) In a group discussion, two people quickly agree on a plan you think is flawed. What does the passage suggest?
+
+- (a) Agree, since the group has decided.
+- (b) Give your different view early, or ask for everyone's opinion before the group commits.  **← answer**
+- (c) Stay quiet and raise it later in writing.
+- (d) Wait to see what the majority says.
+
+Line: “Speaking up early with a different view, or asking for opinions before anyone has committed”
+
+Why: The last paragraph gives this advice, because once a few people agree, disagreeing gets harder.
+
+### `rd_checklists` · The humble checklist · draft · 471 words
+
+> Pilots run through a checklist before every flight, even after thousands of hours in the cockpit. Surgical teams in many hospitals pause before an operation to confirm the patient's name, the procedure and the side of the body. To an outsider this can look like a lack of confidence. Experts, surely, should not need a list. In fact the checklist exists precisely because experts are human, and humans skip steps.
+>
+> The kind of error a checklist prevents is rarely ignorance. The pilot knows the fuel must be checked; the nurse knows the patient's allergies must be confirmed. The failure comes from routine, interruption and pressure. A step that has been done correctly a thousand times is exactly the one that gets skipped when the phone rings, a colleague asks a question or the schedule runs late.
+>
+> A good checklist is short. It does not try to describe the whole job, which experts already know, but lists only the steps that are both important and easy to miss. It is used at a natural pause, such as before take-off or before the first cut, when running through it costs little. And it gives every member of the team permission to speak up if a step is missed, however junior they are.
+>
+> That last point may matter as much as the list itself. In many teams, a junior member who notices a problem hesitates to correct a senior one. A checklist turns the correction into a routine question rather than a challenge: 'Have we confirmed the allergies?' is easier to ask when it is on the list than when it sounds like doubting a doctor. The list gives the quieter voices a script.
+>
+> Checklists can also fail. A list that is too long gets skimmed or ticked without reading. A list imposed from outside, without the people who use it, may include the wrong steps and miss the right ones. And a list used as a defence against blame rather than a tool for safety becomes a form to be filled in after the fact, which defeats its purpose.
+>
+> The idea travels well beyond aircraft and hospitals. Software teams use short lists before a release: are the tests passing, is there a way to undo the change, has someone else reviewed it? A student can use one before submitting an assignment or attending an interview: name on the file, the right version attached, the question read twice, the company's name spelled correctly.
+>
+> What makes the checklist humble is that it admits something uncomfortable. Skill and experience do not remove the chance of a simple, avoidable mistake; in some ways they make it likelier, because they make the routine feel safe. A short list, used at the right moment, is a small price for catching the errors that confidence lets slip through.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why pilots and surgeons lack confidence.
+- (b) Why short checklists help even experts avoid simple mistakes, and what makes them work or fail.  **← answer**
+- (c) How to write a long and complete checklist.
+- (d) Why hospitals are dangerous places.
+
+Line: “the checklist exists precisely because experts are human, and humans skip steps”
+
+Why: The passage rejects the 'lack of confidence' reading in its first paragraph, and the third says a good checklist is short.
+
+**Q2** (detail) According to the passage, what does a good checklist include?
+
+- (a) Every step of the job.
+- (b) Only the steps that are both important and easy to miss.  **← answer**
+- (c) The steps beginners find hardest.
+- (d) A record of who made each mistake.
+
+Line: “lists only the steps that are both important and easy to miss”
+
+Why: It is stated in the third paragraph, which adds that experts already know the whole job.
+
+**Q3** (inference) Why is a step done correctly a thousand times 'exactly the one that gets skipped'?
+
+- (a) It is the least important step.
+- (b) Routine makes it feel safe, so an interruption can push it out of mind.  **← answer**
+- (c) Experts forget how to do it.
+- (d) It takes too long to do.
+
+Line: “The failure comes from routine, interruption and pressure.”
+
+Why: The second paragraph names routine, interruption and pressure as the cause, and the last says experience makes the routine feel safe.
+
+**Q4** (vocabulary) What does the writer mean by saying the list 'gives the quieter voices a script'?
+
+- (a) Junior team members must read the list aloud as a speech.
+- (b) A question on the list lets a junior member raise a problem without seeming to challenge a senior one.  **← answer**
+- (c) Quiet people should not speak otherwise.
+- (d) Checklists are written by junior staff.
+
+Line: “A checklist turns the correction into a routine question rather than a challenge”
+
+Why: The 'script' is the list's questions: they give a junior member words to use that do not sound like doubting a senior colleague.
+
+**Q5** (application) Which of these would the writer approve of as a checklist for a student?
+
+- (a) A twenty-page guide to the whole interview process.
+- (b) A short list checked just before submitting: the right file attached, the question read twice, names spelled correctly.  **← answer**
+- (c) A list filled in after the assignment has been marked.
+- (d) A list written by someone who has never done the task.
+
+Line: “name on the file, the right version attached, the question read twice”
+
+Why: It is short, used at a natural pause and written by the person doing the task; the other options are the failures the fifth paragraph describes.
+
+### `rd_writing_down` · Writing it down at work · draft · 472 words
+
+> In many teams, the most important knowledge lives in one person's head. Ask how the deployment works, why a strange setting exists or which customer needs special handling, and the answer is always the same: ask Priya. This works until Priya is on leave, busy, or gone. Then the team discovers how much it depended on her memory, and how expensive it is to rebuild what was never written down.
+>
+> Documentation is the unglamorous answer. It rarely gets praise, it is never finished and it goes out of date. Yet teams that write things down tend to move faster over time, not slower. A new member can learn from the notes instead of interrupting someone every hour. A decision made months ago can be understood without guessing. And a mistake explained once does not have to be made again by someone else.
+>
+> The most useful documents are often not the longest. A short note explaining why a decision was made can save hours of argument later, because the reasons are usually forgotten long before the decision is questioned. A list of the steps to fix a common problem, written by the person who just fixed it, is worth more than a polished manual written by someone who never had to.
+>
+> Good documentation is written for a particular reader. A note for a new teammate should start from what they know and explain the terms they will meet. A note for an experienced colleague can be brief and go straight to the point. Many documents fail because they try to serve everyone at once and end up too detailed for some readers and too thin for others.
+>
+> Writing things down also improves the thinking behind them. Explaining a design in plain sentences often reveals a step that was vague, an assumption nobody had checked or a simpler way that had been missed. Some teams ask for a short written proposal before any large piece of work begins, partly for this reason: the act of writing it forces a clarity that a quick conversation does not.
+>
+> There are costs. Time spent writing is time not spent building, and documents nobody reads are a waste. The balance most teams find is to write down what is hard to rediscover, such as reasons, decisions and fixes for rare problems, and to leave out what the code or the tools already make obvious. Keeping documents short makes keeping them up to date far more likely.
+>
+> For a student entering a first job, writing is one of the quickest ways to become useful. Writing down what you learn in your first weeks helps you, and it helps the next newcomer even more, because you still remember what was confusing. Many people who are later trusted with larger responsibilities first became known as the person who wrote things down.
+
+**Q1** (main_idea) What is the main point of the passage?
+
+- (a) Teams should never depend on any single person.
+- (b) Writing down what is hard to rediscover saves time and sharpens thinking, as long as documents are short and aimed at a reader.  **← answer**
+- (c) Long manuals are better than short notes.
+- (d) Nobody in a team should take leave.
+
+Line: “teams that write things down tend to move faster over time, not slower”
+
+Why: The passage argues for documentation, then gives its costs and how to keep it useful. The third paragraph says the most useful documents are often not the longest.
+
+**Q2** (detail) According to the passage, why is a note explaining why a decision was made so valuable?
+
+- (a) Decisions are usually wrong.
+- (b) The reasons are usually forgotten long before the decision is questioned.  **← answer**
+- (c) Managers require it.
+- (d) It makes the decision final.
+
+Line: “the reasons are usually forgotten long before the decision is questioned”
+
+Why: It is stated in the third paragraph.
+
+**Q3** (inference) Why might a list of steps written by the person who just fixed a problem be worth more than a polished manual?
+
+- (a) It is shorter to read.
+- (b) It comes from direct experience of the problem, so it is more likely to hold the steps that actually matter.  **← answer**
+- (c) Polished manuals are always wrong.
+- (d) It is quicker to write.
+
+Line: “written by the person who just fixed it, is worth more than a polished manual written by someone who never had to”
+
+Why: The contrast in the sentence is between someone who has just done the fix and someone 'who never had to'.
+
+**Q4** (attitude) What is the writer's attitude to documentation?
+
+- (a) Keen on writing down everything, whatever the cost.
+- (b) In favour of it, while accepting its costs and recommending that it be short and selective.  **← answer**
+- (c) Doubtful that it helps teams at all.
+- (d) Interested only in documents written for managers.
+
+Line: “The balance most teams find is to write down what is hard to rediscover”
+
+Why: The writer argues for documentation, then admits its costs in the sixth paragraph and recommends being selective.
+
+**Q5** (application) A new graduate wants to follow the writer's advice in her first month at a job. What should she do?
+
+- (a) Wait until she is senior before writing anything.
+- (b) Write down what she learns, including what confused her, so the next newcomer can use it.  **← answer**
+- (c) Copy the company's existing manuals.
+- (d) Ask the most experienced colleague every question instead.
+
+Line: “Writing down what you learn in your first weeks helps you”
+
+Why: The last paragraph says this helps the next newcomer 'even more, because you still remember what was confusing'.
 
 ## Grammar
 
