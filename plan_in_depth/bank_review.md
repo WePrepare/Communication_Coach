@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 6 passages (0 drafts)
+- Reading: 10 passages (4 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -422,6 +422,292 @@ Why: Cooks get more feedback, not less (the smile at the next table); the other 
 Line: “The results are mixed, but the underlying point holds”
 
 Why: 'Mixed' results, 'sometimes worth the discomfort' and the takeaway counter all rule out 'every'; the last paragraph takes the idea beyond restaurants.
+
+### `rd_queues` · Why waiting feels longer than it is · draft · 493 words
+
+> Anyone who has stood in a long line at a railway counter knows that ten minutes of waiting can feel like half an hour. The clock says one thing and the mind says another. This gap is not a sign of impatience or weakness. It follows from how attention works, and once it is understood, it can be managed, both by the people who wait and by the organisations that make them wait.
+>
+> The first thing that stretches time is having nothing to do. When the mind is occupied, it pays little attention to the passing minutes; when it is empty, it watches them closely. This is why many airports place shops and screens along the route to the baggage belt, and why some offices keep newspapers near the reception desk. The wait is no shorter, but less of it is noticed.
+>
+> Uncertainty is the second. A wait of unknown length feels longer than a wait of the same length that has been announced. A passenger told that the train is twenty minutes late can plan around those twenty minutes, buy tea or make a call. A passenger told nothing keeps checking the board, and every check renews the sense of being stuck. A simple display showing how many people are ahead in a queue often does more for patience than an extra counter.
+>
+> Fairness matters as much as length. People will accept a long wait if everyone is treated alike, and they will resent a short one if someone pushes past them. A single queue that feeds several counters is often preferred to separate lines for each counter, even when it looks longer, because nobody can end up in the slow line by bad luck. What irritates people is not only time lost but the feeling that the loss was unfair.
+>
+> There is also the question of whether the wait has begun. Waiting before a service starts feels longer than waiting during it. A clinic that takes a patient's details and blood pressure soon after arrival, even if the doctor is still busy, changes the experience: the patient now feels that something is happening. The total time may be the same, yet the complaints fall.
+>
+> Even the way a wait ends affects how it is remembered. A queue that moves steadily feels shorter than one that stands still and then lurches forward, though both take the same time in total. People also judge a whole wait partly by its last few minutes, so a smooth finish can soften the memory of a slow start.
+>
+> None of this is a trick to excuse slow service. An organisation that only manages how waiting feels, while doing nothing about how long it lasts, will eventually be found out. But for the many waits that cannot be removed, small choices about information, fairness and occupation make a real difference. And for the person in the queue, knowing why the minutes drag is itself a small relief.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why railway counters are slow.
+- (b) Why waits feel longer or shorter than they are, and what can change that feeling.  **← answer**
+- (c) How organisations can avoid ever making people wait.
+- (d) Why impatient people complain more than others.
+
+Line: “It follows from how attention works, and once it is understood, it can be managed”
+
+Why: The passage names what stretches a wait (nothing to do, not knowing, unfairness, not having started) and ends on what helps. It says the gap is not impatience, and that some waits cannot be removed, which rules out the other options.
+
+**Q2** (detail) According to the passage, why might a single queue feeding several counters be preferred?
+
+- (a) It is always shorter.
+- (b) Nobody can end up in the slow line by bad luck.  **← answer**
+- (c) It needs fewer staff.
+- (d) People can sit down while they wait.
+
+Line: “nobody can end up in the slow line by bad luck”
+
+Why: It is stated in the fourth paragraph, which even adds that the single queue may look longer.
+
+**Q3** (inference) A hospital cannot cut its waiting time. Which change would the passage expect to reduce complaints most?
+
+- (a) Taking the clock off the waiting-room wall.
+- (b) Starting each patient's check-up with a nurse soon after arrival, and showing how many are ahead.  **← answer**
+- (c) Letting regular patients go ahead of new ones.
+- (d) Asking patients to arrive earlier.
+
+Line: “Waiting before a service starts feels longer than waiting during it.”
+
+Why: It combines two things the passage says help: the service beginning early (the clinic example) and knowing how much is left. Letting some patients go first breaks the fairness the fourth paragraph describes.
+
+**Q4** (vocabulary) In the third paragraph, what does 'every check renews the sense of being stuck' suggest?
+
+- (a) Each look at the board reminds the passenger of the wait and makes it feel longer.  **← answer**
+- (b) The passenger's ticket has to be checked again.
+- (c) The board is updated every few minutes.
+- (d) The passenger decides to leave the station.
+
+Line: “every check renews the sense of being stuck”
+
+Why: 'Renews' means starts again: each glance at the board brings the feeling of waiting back, which is how not knowing stretches time.
+
+**Q5** (attitude) What is the writer's view of organisations that make waiting feel shorter?
+
+- (a) It is a trick that should be banned.
+- (b) It helps with waits that cannot be removed, but is no excuse for not shortening those that can.  **← answer**
+- (c) It is all that most organisations need to do.
+- (d) It only works at airports.
+
+Line: “None of this is a trick to excuse slow service.”
+
+Why: The last paragraph warns against managing only the feeling, and says the small choices matter for waits that cannot be removed.
+
+### `rd_defaults` · The quiet power of the default option · draft · 488 words
+
+> When a new phone asks whether to share usage data, most people tap whatever button is already highlighted. When a company enrols its staff in a savings scheme automatically, most stay in it; when joining needs a form, most never join. In each case the choice on offer is the same. What changes is which option happens if a person does nothing, and that turns out to matter a great deal.
+>
+> There are several reasons defaults are so powerful. Choosing takes effort, and many decisions do not seem worth the effort at the moment they are asked. People also read a default as a quiet recommendation: if the designers set it this way, perhaps this is what most people should do. And switching away from a default can feel like taking responsibility for whatever goes wrong next, while staying with it feels safe, even when it is not.
+>
+> This makes the person who sets a default far more influential than it might appear. A form designer, a software engineer or an official who writes a rule is often making a decision for thousands of people who will never notice that a decision was made. The default for privacy settings, for the size of a portion in a canteen or for whether a newsletter box is ticked shapes behaviour more reliably than most advertising does.
+>
+> That influence can be used well. A canteen that serves a smaller portion of rice by default, while letting anyone ask for more, may reduce waste without forbidding anything. A savings scheme that enrols people automatically, while making it easy to leave, can help those who meant to save but never got round to it. In both cases nothing is taken away; only the starting point moves.
+>
+> Governments have noticed this too. Some countries make organ donation the default and ask those who object to opt out, while others ask willing donors to opt in, and the share of people registered tends to differ sharply between the two approaches. The choice remains with every individual; only the question of who must act first has changed.
+>
+> It can also be abused. A subscription that renews silently, a box that adds insurance to a train ticket unless it is unticked, or a privacy setting that shares everything until someone finds the right menu all use the same force against the person rather than for them. The test is simple to state, if not always to apply: would most people, if they stopped to think, choose the default for themselves?
+>
+> For students who will design products, the lesson is that there is no neutral option. Leaving a box ticked or unticked is still a choice, and it will be made for every user who does not stop to look. The honest designer sets the default that serves the user, makes the alternatives easy to find, and accepts that most people will never change what they are given.
+
+**Q1** (main_idea) Which statement best sums up the passage?
+
+- (a) People are too lazy to make their own decisions.
+- (b) The option that applies when a person does nothing strongly shapes behaviour, so whoever sets it carries a real responsibility.  **← answer**
+- (c) Defaults should be removed from all forms and apps.
+- (d) Savings schemes should always enrol people automatically.
+
+Line: “What changes is which option happens if a person does nothing, and that turns out to matter a great deal.”
+
+Why: The passage explains why defaults are powerful, shows them used well and badly, and ends on the designer's duty. It never calls people lazy, and it says there is no neutral option, so defaults cannot simply be removed.
+
+**Q2** (detail) According to the passage, why do people often treat a default as a recommendation?
+
+- (a) They assume the designers set it because it suits most people.  **← answer**
+- (b) The law requires defaults to be the best choice.
+- (c) Defaults are usually explained in detail.
+- (d) Changing a default costs money.
+
+Line: “if the designers set it this way, perhaps this is what most people should do”
+
+Why: The second paragraph gives this as one of the reasons defaults are powerful.
+
+**Q3** (inference) Why does the writer say that 'there is no neutral option'?
+
+- (a) Every default is designed to cheat users.
+- (b) Whichever way a box is set, it decides the outcome for everyone who does not change it.  **← answer**
+- (c) Users always notice and change defaults.
+- (d) Designers are not allowed to leave boxes empty.
+
+Line: “Leaving a box ticked or unticked is still a choice, and it will be made for every user who does not stop to look.”
+
+Why: An unticked box is a default too: most users keep it, so the designer has chosen for them either way.
+
+**Q4** (application) Which of these is a default used against the user, as the passage describes it?
+
+- (a) A canteen serving a smaller portion but giving more on request.
+- (b) A booking page that adds paid insurance unless the buyer notices and unticks it.  **← answer**
+- (c) A savings scheme that is easy to leave.
+- (d) A form that asks the user to choose before continuing.
+
+Line: “a box that adds insurance to a train ticket unless it is unticked”
+
+Why: The fifth paragraph lists this among defaults that work against the person; the canteen and the savings scheme are its examples of defaults used well.
+
+**Q5** (attitude) What is the writer's attitude to defaults that steer people's choices?
+
+- (a) Opposed to them in every case.
+- (b) Accepting, as long as the default serves the user and the alternatives are easy to reach.  **← answer**
+- (c) Indifferent, since people can always change them.
+- (d) Keen on using them to raise a company's sales.
+
+Line: “The honest designer sets the default that serves the user, makes the alternatives easy to find”
+
+Why: The writer approves of defaults that help (the canteen, the savings scheme) and condemns those that work against the person, so neither 'opposed in every case' nor 'indifferent' fits.
+
+### `rd_ratings` · What a five-star rating hides · draft · 496 words
+
+> Before booking a hotel, ordering food or hiring a plumber, many of us now look at a number: the average rating out of five. It seems like the most efficient way to borrow the experience of thousands of strangers. Yet a little thought shows that the single number hides almost as much as it reveals, and that reading ratings well is a skill in its own right.
+>
+> Start with who writes reviews at all. Most customers never leave one. Those who do are often the ones who were delighted or furious, because a merely satisfactory meal does not move anyone to write. An average built from the two extremes can describe a place that hardly anyone actually experienced: a restaurant that is either wonderful or awful may show the same middling figure as one that is reliably ordinary.
+>
+> Even among those who do write, standards differ. One customer gives five stars to anything that arrives on time; another keeps five for a meal they will remember for years. The same experience can therefore earn very different numbers depending on who happens to describe it.
+>
+> Then there is the problem of what the stars are measuring. A three-star review may complain about the food, the delivery partner, the weather or the price of petrol. A hotel marked down because a guest's flight was cancelled has not become a worse hotel. The number adds together judgements about quite different things, some of which the business cannot control.
+>
+> Ratings also drift upwards. On many platforms, anything below four stars is read as a warning, so reasonable customers give five to a service that was simply fine, and sellers learn to ask for five. Over time the scale loses most of its range. The difference between 4.6 and 4.8 may mean more than the difference between three and four once did, and newcomers to a platform rarely know this.
+>
+> Fake reviews add another layer. Some sellers pay for praise, some rivals post unfair complaints, and platforms spend a great deal of effort removing both. A burst of glowing reviews written in the same week, or several that repeat the same unusual phrases, is a reason to slow down rather than a reason to buy.
+>
+> None of this means ratings are useless. A large number of reviews smooths out a few odd ones, and a pattern repeated by many people is worth taking seriously. The skill lies in reading beyond the average: looking at how many people rated, reading the most recent complaints and the most recent praise, and noticing whether the problems mentioned are ones that would matter to you.
+>
+> The same habit is useful far outside shopping. Any single figure that summarises many judgements, from a college's placement percentage to a company's satisfaction survey, invites the same questions. Who was counted, what exactly were they asked, and what does the scale really mean in this particular place? A number is a starting point for thinking, not a replacement for it.
+
+**Q1** (main_idea) What is the writer's main point?
+
+- (a) Online ratings are dishonest and should be ignored.
+- (b) An average rating hides a good deal, so it should be read with care rather than taken at face value.  **← answer**
+- (c) Businesses with fewer than four stars should be avoided.
+- (d) Only recent reviews are worth reading.
+
+Line: “the single number hides almost as much as it reveals”
+
+Why: The passage lists what the number hides and then says ratings are not useless if read well, which rules out ignoring them.
+
+**Q2** (detail) According to the passage, why do average ratings often rest on extreme experiences?
+
+- (a) Platforms delete moderate reviews.
+- (b) Customers who were merely satisfied rarely write reviews.  **← answer**
+- (c) Most reviews are written by the sellers.
+- (d) Moderate reviews are counted twice.
+
+Line: “a merely satisfactory meal does not move anyone to write”
+
+Why: The second paragraph says the people who write are mostly the delighted and the furious.
+
+**Q3** (inference) What does the writer suggest about the difference between 4.6 and 4.8 stars?
+
+- (a) It is too small to matter.
+- (b) Because ratings have drifted upwards, it may mark a real difference that a newcomer would underestimate.  **← answer**
+- (c) It proves the higher-rated seller is dishonest.
+- (d) It means the same as the gap between three and four stars has always meant.
+
+Line: “The difference between 4.6 and 4.8 may mean more than the difference between three and four once did”
+
+Why: With most ratings squeezed between four and five, small gaps carry more meaning than they seem to, and the passage adds that newcomers rarely know this.
+
+**Q4** (purpose) Why does the writer mention the hotel marked down because a guest's flight was cancelled?
+
+- (a) To show that hotels are often blamed by angry guests.
+- (b) To show that a rating can mix in things the business does not control.  **← answer**
+- (c) To warn readers about airlines.
+- (d) To show that three-star reviews are usually false.
+
+Line: “some of which the business cannot control”
+
+Why: The example supports the paragraph's point that the stars add together judgements about different things, some outside the business's control.
+
+**Q5** (application) Following the writer's advice, what should you do before trusting a 4.5-star rating?
+
+- (a) Accept it, since 4.5 is a high average.
+- (b) Check how many people rated, and read recent complaints to see whether they would matter to you.  **← answer**
+- (c) Read only the five-star reviews.
+- (d) Ignore it and choose at random.
+
+Line: “looking at how many people rated, reading the most recent complaints and the most recent praise”
+
+Why: This is the fifth paragraph's own advice for reading beyond the average.
+
+### `rd_wider_road` · Why a wider road fills up again · draft · 476 words
+
+> When a city road is jammed every evening, the obvious answer is to make it wider. Add two lanes, the reasoning goes, and the same traffic will spread out and move faster. Many cities have done exactly this, often at great cost. Yet in a surprising number of cases, within a few years, the wider road is as crowded as the narrow one was. Transport planners have a name for what happens: induced demand.
+>
+> The idea is easier to grasp if we think about why the road was jammed in the first place. Not everyone who might use a road does so. Some people travel at other times to avoid the rush, some take the train, some work from home on certain days, and some simply do not make the trip. These choices are made partly because the road is slow. Take away the slowness, and many of those people change their minds.
+>
+> So a new lane brings a short period of relief, and then the drivers arrive. Some had been leaving at seven to avoid traffic and now leave at eight. Some had been taking the bus and now drive. New shops and housing appear along the faster road, and they bring their own trips. Each decision is sensible for the person making it, but together they fill the extra space.
+>
+> Planners sometimes describe this as a road finding its own balance. Congestion settles at the point where the delay is just bad enough to keep the remaining travellers away. Widen the road, and that point moves: more people travel before the delay again becomes bad enough to put the rest off. The jam returns, but now it holds more cars.
+>
+> This does not mean that roads should never be widened. A road that connects two places poorly, or that is dangerous, may well need more space. The point is narrower: widening a busy road in a growing city is unlikely, on its own, to end congestion for long, because it changes the behaviour that kept the congestion from being worse.
+>
+> The same reasoning runs in the other direction. When a road is narrowed or closed, the traffic does not always pile up on nearby streets as feared. Some trips move to other times, other routes or other modes, and some disappear. Planners call this traffic evaporation, and it has made some cities bolder about turning busy streets over to buses, cyclists and people on foot.
+>
+> For anyone who will plan systems, not only roads, the lesson is worth keeping. When something becomes cheaper or easier to use, people use more of it. A faster lift, a larger email inbox or a free cloud drive tends to fill up in the same way. Before adding capacity, it helps to ask what is holding demand back today, and what will happen when that limit is removed.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why cities should stop building roads.
+- (b) Why adding road space often fails to end congestion for long, because it changes how people choose to travel.  **← answer**
+- (c) How planners decide where new housing goes.
+- (d) Why buses are better than cars.
+
+Line: “Transport planners have a name for what happens: induced demand.”
+
+Why: The passage explains the mechanism and limits its own claim in the fourth paragraph: a road may need widening for other reasons, so 'stop building roads' goes too far.
+
+**Q2** (detail) According to the passage, why did some people avoid the road before it was widened?
+
+- (a) Tolls were too high.
+- (b) They travelled at other times or took the train because the road was slow.  **← answer**
+- (c) The road was closed at night.
+- (d) Their offices had moved away.
+
+Line: “These choices are made partly because the road is slow.”
+
+Why: The second paragraph lists the choices and gives the slowness as the reason for them.
+
+**Q3** (inference) Why does the writer say each driver's decision is 'sensible for the person making it'?
+
+- (a) To blame drivers for the traffic.
+- (b) To show that the crowding comes from many reasonable choices adding up, not from bad behaviour.  **← answer**
+- (c) To argue that people should not change their travel times.
+- (d) To praise the planners who widened the road.
+
+Line: “Each decision is sensible for the person making it, but together they fill the extra space.”
+
+Why: The sentence sets the individual ('sensible') against the total ('together they fill the extra space').
+
+**Q4** (vocabulary) In the fifth paragraph, what does 'some disappear' refer to?
+
+- (a) Some cars are taken off the roads by the police.
+- (b) Some trips are no longer made at all once the road is narrowed.  **← answer**
+- (c) Some nearby streets are closed.
+- (d) Some drivers move to other cities.
+
+Line: “Some trips move to other times, other routes or other modes, and some disappear.”
+
+Why: The subject of the sentence is trips: some move, and some are simply not made, which the next sentence calls traffic evaporation.
+
+**Q5** (application) A company's servers are often slow, and it plans to double their capacity. What would the writer advise it to consider first?
+
+- (a) Nothing: more capacity always ends slowness.
+- (b) What is holding demand back now, since use may grow to fill the new capacity.  **← answer**
+- (c) Cutting access so that fewer people use the servers.
+- (d) Moving its staff to another city.
+
+Line: “it helps to ask what is holding demand back today, and what will happen when that limit is removed”
+
+Why: The last paragraph applies the road lesson to any system whose capacity is added.
 
 ## Grammar
 
