@@ -9,6 +9,26 @@ and rebuilds a rambling story in their own words (the plan is on the `todo` bran
 
 Runs **on its own** (every other module is optional): API `:8117`, web `:5217`, route noun `coach` → `/v1/coach/...`.
 
+## The communication round
+`/coach/rounds` and `/coach/round/:id`: one sitting with five parts, about fifteen minutes.
+- **Speaking**: one question that asks two things, answered out loud (or typed). It is an ordinary M17 answer: measured,
+  with a timeline, and each part of the question is checked.
+- **Listening**: someone from the interview cast reads a passage aloud (`@ai/core` voice and face); three questions on
+  what was heard; the passage is shown only with the answers.
+- **Reading**: a passage and three questions; the reading time is kept.
+- **Grammar**: eight items, each showing its rule after. None marks an Indian English form wrong.
+- **Conversation**: a relaxed 1-to-1 chat with the same person on an everyday topic, about six replies. The partner is a
+  model on the student's own key that only talks; with no model it asks set questions and says so. Counted from the
+  student's own lines: share of the talking, reply length, questions asked back, times they asked to hear it again, and
+  (unless the fluency switch is on) the wait before a reply and fillers.
+
+Every part is checked in code (`rounds.py`, `round_bank.py`, `partner.py`); each reports its own counts and nothing is
+added up: no round score, level or rank. Rounds are counted per student (`GET /v1/coach/candidates/{id}/rounds`).
+
+Also on every answer: **each part of a multi-part question** is checked by words (`parts.py`); an **opt-in grammar
+check** for typed answers (`grammar.py`, Settings switch; speech is never checked); a group discussion's **floor share
+and missed entries** when M14 sends them. `DELETE /v1/coach/candidate/{id}` erases everything M17 keeps about a student.
+
 ## Run it
 ```bash
 # backend (Python 3.11+; ai-core is pinned to Platform_Core v0.43.1)

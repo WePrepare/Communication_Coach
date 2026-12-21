@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { Button, Card, EmptyState, PageHeader, Spinner, candidateIdOf, useSession } from "@ai/core";
 
-import { useCoaching, useDrills, useMoments, usePrescriptions, useProfile, useSaveSettings, useSettings, useSkip } from "../api";
+import { useCoaching, useDrills, useMoments, usePrescriptions, useProfile, useRounds, useSaveSettings, useSettings, useSkip, useStartRound } from "../api";
 import { CoachingCards } from "./Coaching";
 import { CONCEPT_LABEL, STATE_WORDS, answersCount, clock, noFocusHeading } from "../labels";
 
@@ -19,6 +19,8 @@ export function CoachHome() {
   const settings = useSettings(cid);
   const save = useSaveSettings(cid);
   const skip = useSkip(cid);
+  const rounds = useRounds(cid);
+  const startRound = useStartRound(cid);
   const go = useNavigate();
 
   if (!cid) return <p className="p-8 text-ink-soft">The coach is for students. Sign in as a student to see yours.</p>;
@@ -67,6 +69,14 @@ export function CoachHome() {
               : coaching.data?.message ?? p?.message ?? "The coach isn't available right now. Try reloading in a moment."}
           </EmptyState>
         )}
+
+        <RoundCard
+          started={rounds.data?.started ?? 0}
+          finished={rounds.data?.finished ?? 0}
+          open={rounds.data?.rounds.find((r) => r.status === "open")?.number ?? null}
+          starting={startRound.isPending}
+          onStart={() => startRound.mutate(undefined, { onSuccess: (r) => go(`/coach/round/${r.id}`) })}
+        />
 
         {moments.data && moments.data.moments.length > 0 && (
           <Card title="Your moments" action={<Link to="/coach/drill/hear_yourself" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Practise these</Link>}>
@@ -147,11 +157,48 @@ export function CoachHome() {
               needed, none is stored, and staff cannot see this setting.
             </span>
           </label>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={settings.data?.grammar_check_on ?? false}
+              onChange={(e) => save.mutate({ grammar_check_on: e.target.checked })}
+            />
+            <span>
+              Point out grammar slips in my typed answers. Off unless you turn it on. Spoken answers are never checked for
+              grammar, and Indian English is not a slip.
+            </span>
+          </label>
           <button type="button" className="font-medium text-brand underline-offset-4 hover:underline" onClick={() => save.mutate({ coaching_off: true })}>
             Turn communication coaching off
           </button>
         </fieldset>
       </div>
     </div>
+  );
+}
+
+/** The communication round: all five skills in one sitting, and how many rounds so far. */
+export function RoundCard({ started, finished, open, starting, onStart }: {
+  started: number; finished: number; open: number | null; starting: boolean; onStart: () => void;
+}) {
+  return (
+    <Card
+      title="Communication round"
+      action={started > 0 ? <Link to="/coach/rounds" className="text-sm font-medium text-brand underline-offset-4 hover:underline">Your rounds</Link> : undefined}
+    >
+      <p className="text-ink">
+        Speaking, listening, reading, grammar, and a conversation with someone from the interview cast, in one sitting of
+        about fifteen minutes. Each part is checked on its own; there is no round score.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <Button onClick={onStart} disabled={starting}>{open !== null ? `Continue round ${open}` : started > 0 ? "Start another round" : "Start a round"}</Button>
+        {started > 0 && (
+          <span className="text-sm text-ink-soft">
+            {started} {started === 1 ? "round" : "rounds"} started · {finished} finished
+          </span>
+        )}
+      </div>
+    </Card>
   );
 }

@@ -15,9 +15,14 @@ import type {
   Prescription,
   Prescriptions,
   Profile,
+  Round,
+  RoundHistory,
+  RoundPartName,
   Session,
   Settings,
   StarRebuild,
+  TalkBody,
+  TalkReply,
   Timeline,
   Trend,
 } from "./types";
@@ -36,6 +41,8 @@ export const m17Keys = {
   prescriptions: (cid: string) => ["m17", "prescriptions", cid] as const,
   settings: (cid: string) => ["m17", "settings", cid] as const,
   card: (cid: string) => ["m17", "card", cid] as const,
+  round: (id: string) => ["m17", "round", id] as const,
+  rounds: (cid: string) => ["m17", "rounds", cid] as const,
 };
 
 export function useProfile(cid: string | null) {
@@ -171,5 +178,79 @@ export function useCard(cid: string | null) {
     queryKey: m17Keys.card(cid ?? ""),
     queryFn: () => api.get<CommunicationCard>(`${C}/candidates/${cid}/card`),
     enabled: !!cid,
+  });
+}
+
+// ---------------------------------------------------------------- the communication round
+export function useRounds(cid: string | null) {
+  return useQuery({
+    queryKey: m17Keys.rounds(cid ?? ""),
+    queryFn: () => api.get<RoundHistory>(`${C}/candidates/${cid}/rounds`),
+    enabled: !!cid,
+  });
+}
+
+export function useRound(roundId: string | undefined) {
+  return useQuery({
+    queryKey: m17Keys.round(roundId ?? ""),
+    queryFn: () => api.get<Round>(`${C}/rounds/${encodeURIComponent(roundId ?? "")}`),
+    enabled: !!roundId,
+    retry: false,
+  });
+}
+
+/** A new round, or the one already open: a student has one round going at a time. */
+export function useStartRound(cid: string | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post<Round>(`${C}/rounds`, { candidate_id: cid }),
+    onSuccess: (r) => {
+      qc.setQueryData(m17Keys.round(r.id), r);
+      qc.invalidateQueries({ queryKey: m17Keys.rounds(cid ?? "") });
+    },
+  });
+}
+
+/** One part's answers. The round comes back with the part's result in it. */
+export function useAnswerPart(roundId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (v: { part: Exclude<RoundPartName, "conversation">; body: object }) =>
+      api.post<Round>(`${C}/rounds/${encodeURIComponent(roundId)}/${v.part}`, v.body),
+    onSuccess: (r) => {
+      qc.setQueryData(m17Keys.round(r.id), r);
+      qc.invalidateQueries({ queryKey: ["m17", "rounds"] });
+    },
+  });
+}
+
+export function useSkipPart(roundId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (part: RoundPartName) => api.post<Round>(`${C}/rounds/${encodeURIComponent(roundId)}/parts/${part}/skip`, {}),
+    onSuccess: (r) => qc.setQueryData(m17Keys.round(r.id), r),
+  });
+}
+
+export function useTalk(roundId: string) {
+  return useMutation({
+    mutationFn: (body: TalkBody) => api.post<TalkReply>(`${C}/rounds/${encodeURIComponent(roundId)}/talk`, body),
+  });
+}
+
+export function useEndTalk(roundId: string) {
+  return useMutation({
+    mutationFn: () => api.post<TalkReply>(`${C}/rounds/${encodeURIComponent(roundId)}/talk/end`, {}),
+  });
+}
+
+export function useFinishRound(roundId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post<Round>(`${C}/rounds/${encodeURIComponent(roundId)}/finish`, {}),
+    onSuccess: (r) => {
+      qc.setQueryData(m17Keys.round(r.id), r);
+      qc.invalidateQueries({ queryKey: ["m17", "rounds"] });
+    },
   });
 }

@@ -18,6 +18,23 @@ proposal + sender patches for M06/M20. Not yet run against live M11/M13 or in a 
 
 Counted 2026-12-13 on Windows, on `feat/m17-spec` + `dec-10-ui` merged into `main` (PR #8): backend **217 pass, 3 skipped** (228 pass after the AC-17.5 script's 11 tests were added), ruff clean; frontend typecheck clean, **25 tests pass**, `vite build` OK. Not run on that date: a browser, a real microphone, the real M11/M13. The mutation sweep was run later the same day (row above). After the feedback-filter, `llm.py` and audit-script fixes the same day: backend **298 pass, 3 skipped**, ruff clean, mutation sweep **73 of 73**, and the real-model feedback audit (AC-17.5) **passed** (gates table, row 17.5). Next: [`M17_LIVE_RUN_CHECKLIST.md`](M17_LIVE_RUN_CHECKLIST.md).
 
+## The communication round (2026-12-21, branch `communication-round`)
+Asked for by the user: "a candidate walk through speaking, listening, reading, grammar, 1 v1 convo with ai face ... and
+we can keep track of how many such rounds candidate attends". Built on branch `communication-round`, not merged.
+- Five parts in one sitting (speaking, listening, reading, grammar, conversation), each checked in code and counted on
+  its own; rounds counted per student. Tables `m17_round`, `m17_round_part`, `m17_round_line`; migration `0002`.
+- Three additions to every answer: question parts (`parts.py`, measures `question_parts`/`parts_missed`), an opt-in
+  grammar check for typed answers (`grammar.py`, `m17_grammar_on`), M14 floor share and missed entries (FR-17.18's
+  listening half: `floor.share`, `floor.missed_entries`).
+- `DELETE /v1/coach/candidate/{id}` (rights). M17 had no erase route before this.
+- Counted 2026-12-21 on Windows: backend **389 pass** (1 fails here and on `main` alike: `test_deps...` expects no
+  sibling module running, and the local ones were up); ruff clean. Frontend typecheck clean, **33 tests pass**,
+  `vite build` OK.
+- **Not done:** a real-browser run of the round (voice, face, microphone) with a real model partner; the shell's
+  `src/lib/erase.ts` entry for M17; M14 sending floor share and missed entries (ask below). The partner's choice of
+  cast (Meera, Deepak, Ritu, Nisha) is written in `round_bank.PARTNERS`; the content bank (6 listening, 5 reading,
+  32 grammar, 12 speaking, 16 topics) is hand-written and was not reviewed by a second person.
+
 ## The plan on `todo` (found and built 2026-12-10)
 The original M17 spec is on this repo's `todo` branch. The build guide was written without it. Its §-numbers and
 FR/AC/EC numbers are **its own** and do not match the guide's; below they are marked "plan".
@@ -160,3 +177,5 @@ Also still open from the guide: share the outside M17 spec; owner (E1 vs E2/E3);
 - **M11:** a route returning stored transcript + word timings by turn id (it keeps none), or have each closer send words with the turn.
 - **M13:** expose `key_point_coverage` per key point on the evidence route (CONTRACTS §4 says it does; the route doesn't).
 - **Platform_Core CI/docs:** `CLAUDE.md` §H should say code is on `main`; §F uses `.venv/Scripts` (Windows) — Linux is `.venv/bin`.
+
+- **M14:** send turns to M17 with `floor.share` and `floor.missed_entries` (checked 2026-12-21: it sends none yet).

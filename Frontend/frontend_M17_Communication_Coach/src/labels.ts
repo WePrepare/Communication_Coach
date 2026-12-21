@@ -18,6 +18,12 @@ export const LABEL: Record<string, string> = {
   signposts: "Said what was coming",
   states_result: "Said how it turned out",
   ownership_share: "Share of I (against we)",
+  word_count: "Words",
+  question_parts: "Parts in the question",
+  parts_missed: "Parts of the question not taken up",
+  floor_share: "Your share of the group's speaking time",
+  missed_entries: "Times you started to come in and did not get the floor",
+  grammar_slips: "Grammar slips (typed, your switch)",
 };
 
 /** Minutes and seconds into an answer. */

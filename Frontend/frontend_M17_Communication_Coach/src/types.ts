@@ -32,6 +32,10 @@ export interface Timeline {
   omitted: Record<string, string>;
   measures: Record<string, Measure>;
   missed_key_points: string[];
+  /** Each part of the question, checked by words: covered, missed, or unclear (never counted against anyone). */
+  question_parts?: QuestionPart[];
+  /** Grammar slips in a typed answer, only when the student switched the check on. */
+  grammar?: GrammarSlip[];
   audio: { available: boolean; reason: string };
   duration_ms: number | null;
   lead_time_ms: number | null;
@@ -145,6 +149,22 @@ export interface Settings {
   /** The fluency switch: fillers, restarts, pauses, pace and the wait before starting. */
   filler_coaching_off: boolean;
   coaching_off: boolean;
+  /** Grammar slips in typed answers: off unless the student turns it on. Speech is never checked. */
+  grammar_check_on: boolean;
+}
+
+export interface QuestionPart {
+  text: string;
+  start: number;
+  end: number;
+  state: "covered" | "missed" | "unclear";
+}
+
+export interface GrammarSlip {
+  start: number;
+  end: number;
+  rule: string;
+  hint: string;
 }
 
 export interface CardWindow {
@@ -241,4 +261,161 @@ export interface StarRebuild {
 export interface Phrase {
   move: string;
   say: string;
+}
+
+// ---------------------------------------------------------------- the communication round
+export type RoundPartName = "speaking" | "listening" | "reading" | "grammar" | "conversation";
+export type PartStatus = "todo" | "done" | "skipped";
+
+export interface ChoiceItem {
+  ask: string;
+  options: string[];
+  chosen: number | null;
+  answer: number;
+  right: boolean;
+  /** Listening and reading: where in the passage the answer was. */
+  evidence?: string;
+  /** Grammar: the rule, shown whether the answer was right or not. */
+  rule?: string;
+  kind?: "pick" | "which";
+}
+
+export interface ChoiceResult {
+  items: ChoiceItem[];
+  right: number;
+  answered: number;
+  of: number;
+  title?: string;
+  passage?: string;
+  replays?: number;
+  heard?: boolean;
+  words?: number;
+  reading_ms?: number | null;
+  reading_wpm?: number | null;
+  note?: string | null;
+}
+
+export interface SpeakingResult {
+  prompt: string;
+  modality: "spoken" | "typed";
+  turn_id: string;
+  measures: Record<string, Measure>;
+}
+
+export interface ConversationResult {
+  topic: string;
+  partner: string;
+  replies: number;
+  talk_share: number | null;
+  mean_reply_words: number | null;
+  longest_reply_words: number | null;
+  short_replies: number;
+  questions_back: number;
+  asked_again: number;
+  partner_by: ("model" | "script")[];
+  mean_wait_ms?: number | null;
+  fillers_per_100w?: number | null;
+  notes: Record<string, string>;
+}
+
+interface PartBase<N extends RoundPartName> {
+  part: N;
+  status: PartStatus;
+}
+
+export interface SpeakingPart extends PartBase<"speaking"> {
+  prompt: string;
+  limit_s: number;
+  result?: SpeakingResult;
+}
+
+export interface PassagePart<N extends "listening" | "reading"> extends PartBase<N> {
+  title: string;
+  /** Reading: always. Listening: only once it is done (it is heard first). */
+  text?: string;
+  /** Listening, before it is done: what the partner reads aloud. */
+  say?: string;
+  questions: { ask: string; options: string[] }[];
+  result?: ChoiceResult;
+}
+
+export interface GrammarPart extends PartBase<"grammar"> {
+  items: { id: string; kind: "pick" | "which"; text: string; options: string[] }[];
+  result?: ChoiceResult;
+}
+
+export interface ConversationLine {
+  speaker: "partner" | "student";
+  text: string;
+  by: "model" | "script" | null;
+}
+
+export interface ConversationPart extends PartBase<"conversation"> {
+  topic: string;
+  replies: number;
+  lines: ConversationLine[];
+  result?: ConversationResult;
+}
+
+export type RoundPart =
+  | SpeakingPart
+  | PassagePart<"listening">
+  | PassagePart<"reading">
+  | GrammarPart
+  | ConversationPart;
+
+export interface Round {
+  id: string;
+  candidate_id: string;
+  number: number;
+  status: "open" | "finished";
+  started_at: string;
+  finished_at: string | null;
+  partner: { persona: string; name: string };
+  /** Set when there is no model: the partner asks set questions, and says so. */
+  partner_note: string | null;
+  parts: RoundPart[];
+  next: RoundPartName | null;
+  note: string;
+  disposition: "coaching";
+}
+
+export interface TalkReply {
+  line: string | null;
+  by: "model" | "script" | null;
+  done: boolean;
+  replies_left: number;
+  result?: ConversationResult | null;
+}
+
+export interface TalkBody {
+  text: string;
+  modality: "spoken" | "typed";
+  duration_ms?: number;
+  wait_ms?: number;
+  recogniser?: string;
+  asked_again?: number;
+}
+
+export type PartSummary =
+  | { status: "skipped" }
+  | { status: "done"; right?: number; of?: number; words?: number | null; fillers_per_100w?: number | null;
+      parts_missed?: number | null; question_parts?: number | null; replies?: number; talk_share?: number | null;
+      questions_back?: number };
+
+export interface RoundHistory {
+  candidate_id: string;
+  started: number;
+  finished: number;
+  rounds: {
+    id: string;
+    number: number;
+    status: "open" | "finished";
+    started_at: string;
+    finished_at: string | null;
+    topic: string;
+    partner: string;
+    parts: Record<RoundPartName, PartSummary | null>;
+  }[];
+  note: string;
 }
