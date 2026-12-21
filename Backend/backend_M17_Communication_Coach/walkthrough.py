@@ -20,7 +20,7 @@ from .bank import BY_ID
 from .compare import compare
 from .drills import BY_ID as DRILLS
 from .measures import FLUENCY
-from .round_bank import NO_ERROR, GrammarItem, Passage, Question
+from .round_bank import CONVERSATION_REPLIES, NO_ERROR, GrammarItem, Passage, Question
 from .rounds import NO_TOTAL, PARTS, _lines, _partner, _parts
 from .tables import M17Round, M17RoundPart, M17Turn
 
@@ -231,12 +231,21 @@ def _choices(rnd: M17Round, part: str, row: M17RoundPart) -> dict:
 
 
 # ---------------------------------------------------------------- grammar
+def _tidy(sentence: str) -> str:
+    """One stop where two met: an option that ends in its own full stop or comma, set into a sentence that
+    has one after the gap, read "…that feeling.." and "…last semester,." (21 Dec live run, #86). An
+    ellipsis is left alone."""
+    sentence = re.sub(r"[,;:]\s*([.?!])", r"\1", sentence)
+    sentence = re.sub(r"(?<!\.)\.\.(?!\.)", ".", sentence)
+    return re.sub(r"([?!])\.", r"\1", sentence)
+
+
 def _corrected(g: GrammarItem) -> str:
     right = g.options[g.answer]
     if g.kind == "correction":
-        return re.sub(r"\[[^\]]*\]", right, g.text)
+        return _tidy(re.sub(r"\[[^\]]*\]", lambda _: right, g.text))
     if g.kind == "pick":
-        return g.text.replace("___", right)
+        return _tidy(g.text.replace("___", right))
     if g.kind == "which":
         return right
     return g.text
@@ -291,6 +300,12 @@ def _conversation(db: Session, rnd: M17Round, row: M17RoundPart, fluency_off: bo
     replies = len(mine)
     share = r.get("talk_share")
     missed, landed = [], []
+    if replies < CONVERSATION_REPLIES:
+        # One reply of six read "all landed" and "it went back and forth the way a chat should": every check
+        # below needs two or three replies to say anything (21 Dec live run, #85).
+        missed.append(_point(f"The chat stopped after {replies} of {CONVERSATION_REPLIES} replies",
+                             tip=f"Stay for all {CONVERSATION_REPLIES}: most of what this part notices, like "
+                                 "asking back and sharing the talking, only shows over a few turns."))
     short = sorted((ln for ln in mine if len(sp.words(ln.text)) < SHORT_REPLY_WORDS), key=lambda ln: len(ln.text))
     if short and (len(short) >= 2 or len(short) * 2 >= replies):
         missed.append(_point(f"{len(short)} of your {replies} replies were under {SHORT_REPLY_WORDS} words",
