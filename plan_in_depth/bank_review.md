@@ -2,7 +2,7 @@
 
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
-- Reading: 46 passages (40 drafts)
+- Reading: 50 passages (44 drafts)
 - Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
@@ -3264,6 +3264,290 @@ Why: The example widens the cost of distraction beyond the owner.
 Line: “A student who types in their own words, summarising rather than transcribing, can gain much of the benefit of handwriting.”
 
 Why: It combines the fourth paragraph's advice with the sixth's: review within a day.
+
+### `rd_sleep` · Sleep and learning · draft · 461 words
+
+> Students preparing for an important exam often treat sleep as the first thing to sacrifice. An extra three hours of study at night seems like a clear gain, while the cost, feeling a little tired the next day, seems small. Yet a good deal of research on memory suggests that this trade is often a poor one, because sleep is not simply time away from learning. It is part of how learning works.
+>
+> During the day, new information is held in a fragile form. Much of it is lost unless it is consolidated, a process in which memories are strengthened and linked to what is already known. Sleep appears to play a central role in this. People who sleep after learning tend to remember more the next day than those who stay awake for the same length of time.
+>
+> Sleep also seems to help with a different kind of learning: seeing patterns and connections. Problems that seemed stuck in the evening sometimes look clearer in the morning, as if the mind had continued to sort the material overnight. This is not magic, and it does not happen for every problem, but it is common enough that the old advice to 'sleep on it' has some basis.
+>
+> Lack of sleep, by contrast, affects attention, mood and judgement. A tired student reads the same paragraph three times without taking it in, makes careless errors in calculations and finds it harder to stay calm under pressure. An exam taken after a night of little sleep tests not only what the student knows but how well a tired brain can retrieve it, and the second can undo much of the first.
+>
+> This does not mean that every late night is a mistake. Sometimes there is no alternative, and occasional short nights do little lasting harm. The problem is a pattern of cutting sleep to make room for study, which tends to produce diminishing returns: each extra hour awake is less productive than the last, while the cost to the next day keeps rising.
+>
+> A more effective plan usually spreads study over many days, with regular sleep, rather than concentrating it in the final nights. Material reviewed several times, with sleep in between, is remembered far better than material crammed once. The total hours may be similar, but their effect is very different, because each night of sleep helps to fix what was learned that day.
+>
+> The same applies to interview preparation. A candidate who practises for weeks and sleeps well before the interview is likely to think more clearly than one who stays up all night revising answers. The final night is better spent resting than learning something new, so that the mind can bring everything it already knows into the room the next morning.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) Students should sleep more than ten hours a night.
+- (b) Sleep is part of how learning works, so cutting it to study more is often a poor trade.  **← answer**
+- (c) Exams should be held in the afternoon.
+- (d) Late nights always ruin exam results.
+
+Line: “It is part of how learning works.”
+
+Why: The fifth paragraph says occasional short nights do little lasting harm, so 'always' is wrong.
+
+**Q2** (detail) According to the passage, what happens to new information during the day?
+
+- (a) It is stored permanently at once.
+- (b) It is held in a fragile form, and much is lost unless it is consolidated.  **← answer**
+- (c) It is all forgotten by evening.
+- (d) It becomes clearer over time without sleep.
+
+Line: “new information is held in a fragile form”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why might an exam taken after a sleepless night not show what a student really knows?
+
+- (a) The questions are harder in the morning.
+- (b) A tired brain retrieves knowledge less well, so the exam also tests tiredness.  **← answer**
+- (c) The student has forgotten everything.
+- (d) Examiners mark tired students more harshly.
+
+Line: “tests not only what the student knows but how well a tired brain can retrieve it”
+
+Why: The fourth paragraph says the tiredness can undo much of what the student knows.
+
+**Q4** (vocabulary) In the fifth paragraph, what does 'diminishing returns' mean here?
+
+- (a) Each extra hour of late study gives less benefit than the one before.  **← answer**
+- (b) Students do worse every year.
+- (c) Books are returned to the library late.
+- (d) Sleep becomes less useful over time.
+
+Line: “each extra hour awake is less productive than the last”
+
+Why: The phrase is explained after the colon in the same sentence.
+
+**Q5** (application) What does the passage suggest a candidate do on the night before an interview?
+
+- (a) Stay up learning new topics.
+- (b) Rest, rather than try to learn something new.  **← answer**
+- (c) Memorise answers word for word.
+- (d) Sleep for only a few hours to stay alert.
+
+Line: “The final night is better spent resting than learning something new”
+
+Why: The last paragraph applies the passage to interview preparation.
+
+### `rd_street_food` · The arithmetic of a street food stall · draft · 464 words
+
+> A stall selling pav bhaji or dosa on a busy street can look like the simplest business imaginable: a cart, a stove and a cook. Yet behind it lies a set of careful calculations about cost, time and location that would be familiar to any business student. Many stall owners have never studied economics formally, but they practise it every day, often with remarkable precision.
+>
+> Location is the first decision, and often the most important. A stall near a college gate, a bus stop or an office building at lunchtime can sell many times more than the same stall a few streets away. Owners watch where people pass, at what hours and with how much time to spare. Some move their carts through the day, following the crowds from morning offices to evening markets. A good spot, once found, is guarded carefully.
+>
+> The menu is kept short for a reason. A few dishes, made again and again, mean fewer ingredients to buy, less waste and faster service. Speed matters because a stall's income depends on how many customers it can serve during the busiest hour. A dish that takes ten minutes to prepare loses customers to the stall next door that takes three. Many owners prepare parts of each dish before the rush for exactly this reason.
+>
+> Prices are set with the neighbourhood in mind. A stall near a college charges what students can pay, and makes its profit from volume rather than margin. Many owners keep prices steady even when ingredient costs rise a little, adjusting portion sizes slightly instead, because regular customers notice a price increase far more than a slightly smaller serving. Changing the price is a decision taken carefully, and rarely.
+>
+> Trust is a large part of the business. Customers return to a stall that is clean, consistent and fair, and they tell others. An owner who remembers regulars and their preferences builds a loyalty that no advertising could buy. Many stalls survive for decades on reputation alone, passed down within families along with the recipes.
+>
+> The work is also hard and uncertain. Rain, festivals, road works or a new rule about where vendors may stand can wipe out a week's income. Most stall owners have no insurance and little savings, and they depend on daily sales to pay for the next day's ingredients. The skill with which they manage these risks, with little margin for error, is easy to underestimate.
+>
+> For students, a street food stall is a small, visible lesson in running a business. The same questions apply to a startup: where are the customers, what do they need, how quickly can it be delivered, what price will they accept, and how is trust built? The cart is small, but the thinking behind a successful one is not.
+
+**Q1** (main_idea) What is the passage mainly about?
+
+- (a) Why street food is unhealthy.
+- (b) The careful business decisions behind a street food stall, and what they teach.  **← answer**
+- (c) How to cook pav bhaji.
+- (d) Why vendors should be moved off the streets.
+
+Line: “behind it lies a set of careful calculations about cost, time and location”
+
+Why: Each paragraph takes one decision (location, menu, price, trust, risk) and the last draws the lesson.
+
+**Q2** (detail) According to the passage, why do stalls keep their menus short?
+
+- (a) Customers dislike choice.
+- (b) Fewer dishes mean fewer ingredients, less waste and faster service.  **← answer**
+- (c) The law limits the menu.
+- (d) Long menus cost more to print.
+
+Line: “A few dishes, made again and again, mean fewer ingredients to buy, less waste and faster service.”
+
+Why: It is stated in the third paragraph.
+
+**Q3** (inference) Why might an owner make portions slightly smaller rather than raise the price?
+
+- (a) Smaller portions are healthier.
+- (b) Regular customers notice a price rise far more than a slightly smaller serving.  **← answer**
+- (c) Prices are fixed by the government.
+- (d) Customers prefer small portions.
+
+Line: “regular customers notice a price increase far more than a slightly smaller serving”
+
+Why: Keeping the price steady protects the trust of regulars, who are the stall's income.
+
+**Q4** (attitude) How does the writer regard street food stall owners?
+
+- (a) As untrained workers who make many mistakes.
+- (b) As skilled managers of cost, time and risk whose ability is easy to underestimate.  **← answer**
+- (c) As a problem for city traffic.
+- (d) As businesses that will soon disappear.
+
+Line: “The skill with which they manage these risks, with little margin for error, is easy to underestimate.”
+
+Why: The first paragraph says they practise economics 'with remarkable precision'.
+
+**Q5** (application) According to the last paragraph, which question applies to both a stall and a startup?
+
+- (a) How many carts can we buy?
+- (b) Where are the customers, and what do they need?  **← answer**
+- (c) Which festival is next?
+- (d) How large should the stove be?
+
+Line: “where are the customers, what do they need”
+
+Why: It is the first of the questions the paragraph lists for both.
+
+### `rd_qr_payments` · The QR code on the vegetable cart · draft · 459 words
+
+> A few years ago, a vegetable seller in an Indian town would almost certainly have dealt only in cash. Today, many carts carry a small printed square, a QR code, and customers pay by pointing a phone at it. The change happened remarkably fast, and it shows how a technology spreads when it fits the needs of the people who use it rather than asking them to change.
+>
+> For the seller, the advantages are practical. There is no need to keep change ready, no risk of counterfeit notes and less cash to carry home at night. Payments arrive directly in a bank account, which over time creates a record of income. That record can matter: it may help a small trader show a lender that the business is steady enough to deserve a loan.
+>
+> For customers, the attraction is convenience. Small payments that once required finding exact change can be made in seconds, and a phone is something most people now carry everywhere. Because the same method works at a cart, a pharmacy and a large shop, people do not need to learn a different system for each place, and the habit spreads quickly once it starts. Each new seller who accepts it makes it more useful to every customer.
+>
+> Several conditions made this possible. Cheap smartphones and inexpensive mobile data put the necessary tools in millions of pockets. A common system allowed payments to move between different banks and apps, so a seller did not need to ask which app a customer used. And the cost to the seller was close to nothing: a printed code and a phone, with no special machine to buy.
+>
+> There are drawbacks. People without smartphones, or who are uncomfortable with them, can be left behind, and some older customers still prefer cash. Network problems can stop a payment at the worst moment. Fraud is a growing concern, as tricksters invent new ways to fool people into sending money, often by pretending that a payment request is a refund.
+>
+> There is also a question of privacy and records. A digital payment leaves a trace in a way that cash does not. For many people this is welcome, since it builds a history and reduces theft. For others it raises worries about how the records will be used. As with most technologies, the benefits and costs fall differently on different people.
+>
+> For students who will design products, the lesson is about fit. The QR code did not succeed because it was technically impressive; it is in fact a simple idea. It succeeded because it cost the seller almost nothing, worked with what customers already had and solved small, everyday problems. The most successful technologies often ask the least of the people who adopt them.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) QR codes are the most advanced payment technology.
+- (b) QR payments spread quickly among small sellers because they fit existing needs at almost no cost, though they bring some drawbacks.  **← answer**
+- (c) Cash should be abolished.
+- (d) Vegetable sellers prefer cash.
+
+Line: “it shows how a technology spreads when it fits the needs of the people who use it rather than asking them to change”
+
+Why: The last paragraph says the QR code is a simple idea, not an advanced one.
+
+**Q2** (detail) According to the passage, how can a record of digital payments help a small trader?
+
+- (a) It reduces taxes.
+- (b) It may help show a lender that the business is steady enough for a loan.  **← answer**
+- (c) It brings more customers.
+- (d) It removes the need for a bank account.
+
+Line: “it may help a small trader show a lender that the business is steady enough to deserve a loan”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why did a common system between banks and apps matter to sellers?
+
+- (a) It made payments slower but safer.
+- (b) A seller could accept payment from any customer without asking which app they used.  **← answer**
+- (c) It forced customers to change banks.
+- (d) It let sellers charge extra fees.
+
+Line: “so a seller did not need to ask which app a customer used”
+
+Why: Without it, each seller would have needed a separate arrangement for each app, which would have slowed adoption.
+
+**Q4** (attitude) How does the writer present the question of privacy around digital payments?
+
+- (a) As a reason to ban digital payments.
+- (b) As a trade-off that affects different people differently.  **← answer**
+- (c) As a problem with no benefits on the other side.
+- (d) As unimportant.
+
+Line: “the benefits and costs fall differently on different people”
+
+Why: The sixth paragraph gives both the welcome side (history, less theft) and the worry.
+
+**Q5** (application) According to the last paragraph, what should a product designer take from this example?
+
+- (a) Make the technology as impressive as possible.
+- (b) Ask as little as possible of the people who adopt it: low cost, working with what they have, solving everyday problems.  **← answer**
+- (c) Design only for large shops.
+- (d) Avoid simple ideas.
+
+Line: “The most successful technologies often ask the least of the people who adopt them.”
+
+Why: The paragraph lists the three reasons the QR code succeeded.
+
+### `rd_city_noise` · The cost of a noisy city · draft · 460 words
+
+> Horns, construction, generators, loudspeakers and traffic combine in many Indian cities into a noise that rarely stops. Most residents stop noticing it, the way one stops noticing a clock ticking. But not noticing a sound is not the same as being unaffected by it. Noise has costs that build up quietly, and they are easy to overlook precisely because people adapt to it.
+>
+> The most obvious cost is to sleep. Noise at night, even when it does not fully wake a person, can make sleep lighter and more broken. Over months, poorer sleep affects mood, concentration and health. Residents of busy roads often report feeling tired despite spending enough hours in bed, without connecting it to the traffic outside the window.
+>
+> Noise also affects concentration and learning. Students trying to study near a busy road or a construction site must work harder to keep their attention on a page. Schools located beside heavy traffic have to compete with it in every lesson. Even when nobody complains, the constant effort of filtering out sound is tiring, and some of the attention spent on it is lost to the work. A quiet room is, in this sense, a study aid.
+>
+> There are effects on health beyond sleep. Long exposure to loud noise is linked by public health bodies to raised stress and, over many years, to problems with blood pressure and the heart. Hearing itself can be damaged by repeated exposure to very loud sounds, such as loudspeakers at close range or heavy machinery, and that damage does not recover.
+>
+> Part of the problem is that noise is a shared cost created by individual choices. A driver who sounds the horn gains a tiny advantage, perhaps a second or two, while everyone nearby bears a small cost. Because each person's contribution seems trivial, no one feels responsible for the total. Economists call this kind of cost an externality: a cost borne by others that the person causing it does not pay.
+>
+> Solutions exist, and some cities have tried them. Rules on horn use, limits on loudspeakers at night, quieter road surfaces, barriers along highways and trees that absorb sound can all help. Many of these measures are cheap compared with the costs of the noise itself, which are paid in sleep, health and lost attention. What they need is enforcement, and a shared understanding that quiet is not a luxury but a part of a healthy city.
+>
+> For engineers and planners, noise is a reminder that systems have side effects that are easy to ignore because no one measures them. A road designed only for speed and capacity may create a burden on everyone living beside it. Good design counts these hidden costs alongside the visible benefits, before the concrete is poured.
+
+**Q1** (main_idea) What is the main idea of the passage?
+
+- (a) Indian cities are noisier than any others.
+- (b) City noise has hidden costs to sleep, attention and health, and reducing it needs shared rules and better design.  **← answer**
+- (c) Horns should be removed from all vehicles.
+- (d) People get used to noise, so it does no harm.
+
+Line: “Noise has costs that build up quietly”
+
+Why: The first paragraph says not noticing a sound is not the same as being unaffected by it; the passage never compares cities.
+
+**Q2** (detail) According to the passage, what can happen to sleep near a busy road?
+
+- (a) It becomes deeper.
+- (b) It can become lighter and more broken, even when the person does not fully wake.  **← answer**
+- (c) It is not affected at all.
+- (d) It lasts longer.
+
+Line: “can make sleep lighter and more broken”
+
+Why: It is stated in the second paragraph.
+
+**Q3** (inference) Why does no single driver feel responsible for the noise of horns?
+
+- (a) Horns are required by law.
+- (b) Each person's contribution seems trivial, though together they create a large shared cost.  **← answer**
+- (c) Drivers cannot hear their own horns.
+- (d) The noise is caused only by construction.
+
+Line: “Because each person's contribution seems trivial, no one feels responsible for the total.”
+
+Why: The driver gains a second or two while the cost is spread over everyone nearby.
+
+**Q4** (vocabulary) In the fifth paragraph, what is an 'externality'?
+
+- (a) A cost borne by others that the person causing it does not pay.  **← answer**
+- (b) A tax on loud vehicles.
+- (c) Noise that comes from outside the city.
+- (d) A benefit shared by everyone.
+
+Line: “a cost borne by others that the person causing it does not pay”
+
+Why: The paragraph defines the word after the colon.
+
+**Q5** (application) According to the last paragraph, what should planners do when designing a road?
+
+- (a) Design only for speed and capacity.
+- (b) Count hidden costs such as noise alongside the visible benefits, before building.  **← answer**
+- (c) Never build roads near homes.
+- (d) Deal with noise after the road opens.
+
+Line: “Good design counts these hidden costs alongside the visible benefits, before the concrete is poured.”
+
+Why: The paragraph warns that a road designed only for speed and capacity can burden everyone beside it.
 
 ## Grammar
 
