@@ -375,7 +375,7 @@ READING: tuple[Passage, ...] = (
          Q("Which of these stores is the passage most likely to see as at risk?",
            ("One that takes orders on messaging apps.",
             "One that accepts digital payments.",
-            "One that drops credit and home delivery to cut its prices to the apps' level.",
+            "One that drops credit and home delivery so it can match the apps' prices.",
             "One that stocks a particular soap for a few families."), 2,
            "those that forgot what made them useful in the first place and tried to compete only on price",
            "inference",

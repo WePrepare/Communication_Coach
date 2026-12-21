@@ -3,7 +3,7 @@
 Made by `Backend/scripts/bank_review.py`; do not edit by hand. Live items reach students now; drafts reach nobody until their id is in `bank_approved.py`.
 
 - Reading: 6 passages (0 drafts)
-- Grammar: 39 items (0 drafts)
+- Grammar: 103 items (64 drafts)
 - Listening: 6 passages (live)
 - Approved drafts: 0; live pool now 6 reading, 39 grammar
 
@@ -60,7 +60,7 @@ Why: A cushion softens a fall. The sentence ties credit to income that arrives u
 
 - (a) One that takes orders on messaging apps.
 - (b) One that accepts digital payments.
-- (c) One that drops credit and home delivery to cut its prices to the apps' level.  **← answer**
+- (c) One that drops credit and home delivery so it can match the apps' prices.  **← answer**
 - (d) One that stocks a particular soap for a few families.
 
 Line: “those that forgot what made them useful in the first place and tried to compete only on price”
@@ -863,3 +863,726 @@ Which sentence is correct?
 - (d) Her salary is higher then her manager's.
 
 Rule: Compare like with like: her salary with her manager's salary, not with her manager.
+
+**`ge_quality_vary`** · error · draft
+
+The quality of the answers submitted in the mock tests vary from week to week.
+
+- (a) The quality of the answers
+- (b) submitted in the mock tests
+- (c) vary  **← answer**
+- (d) from week to week.
+- (e) No error
+
+Rule: The subject is 'the quality', which is singular; 'of the answers submitted in the mock tests' only describes it: the quality varies.
+
+**`ge_both_were`** · error · draft
+
+Both the design and the testing of the module was completed before the deadline.
+
+- (a) Both the design and the testing
+- (b) of the module
+- (c) was completed  **← answer**
+- (d) before the deadline.
+- (e) No error
+
+Rule: Two things joined by 'both ... and' make a plural subject: the design and the testing were completed.
+
+**`ge_ravi_and_me`** · error · draft
+
+The manager praised Ravi and I for finishing the audit early.
+
+- (a) The manager praised
+- (b) Ravi and I  **← answer**
+- (c) for finishing
+- (d) the audit early.
+- (e) No error
+
+Rule: After a verb, use the object form. Take away 'Ravi and' and you get 'praised me', so 'Ravi and me'.
+
+**`ge_used_to`** · error · draft
+
+I am used to wake up early, so the eight o'clock lectures do not bother me.
+
+- (a) I am used to wake up  **← answer**
+- (b) early, so
+- (c) the eight o'clock lectures
+- (d) do not bother me.
+- (e) No error
+
+Rule: 'Be used to' means 'be accustomed to', and its 'to' is a preposition: I am used to waking up. ('I used to wake up' is different: a past habit.)
+
+**`ge_if_will`** · error · draft
+
+If it will rain tomorrow, the match will be moved indoors.
+
+- (a) If it will rain  **← answer**
+- (b) tomorrow,
+- (c) the match will be
+- (d) moved indoors.
+- (e) No error
+
+Rule: In an if-clause about the future, use the present: if it rains tomorrow, the match will be moved.
+
+**`ge_furniture`** · error · draft
+
+The furniture in the new office are more comfortable than the old.
+
+- (a) The furniture
+- (b) in the new office
+- (c) are  **← answer**
+- (d) more comfortable than the old.
+- (e) No error
+
+Rule: 'Furniture' is uncountable and takes a singular verb: the furniture is.
+
+**`ge_not_only_nearer`** · error · draft
+
+Not only the students but also the principal were surprised by the result.
+
+- (a) Not only the students
+- (b) but also the principal
+- (c) were  **← answer**
+- (d) surprised by the result.
+- (e) No error
+
+Rule: With 'not only ... but also', the verb agrees with the nearer subject: not only the students but also the principal was surprised.
+
+**`ge_reason_due_to`** · error · draft
+
+The reason for the delay was due to a shortage of trained staff.
+
+- (a) The reason for the delay
+- (b) was due to  **← answer**
+- (c) a shortage
+- (d) of trained staff.
+- (e) No error
+
+Rule: 'The reason' already names the cause, so 'was due to' says it twice: the reason for the delay was a shortage of trained staff.
+
+**`ge_strict_ok`** · error · draft
+
+The new manager is very strict and expects everyone to be punctual and disciplined.
+
+- (a) The new manager
+- (b) is very strict
+- (c) and expects everyone
+- (d) to be punctual and disciplined.
+- (e) No error  **← answer**
+
+Rule: Correct as it stands: 'is' and 'expects' both agree with 'the new manager', and 'expects everyone to be' is the right pattern.
+
+**`ge_number_was_ok`** · error · draft
+
+The number of errors in the report was surprisingly small.
+
+- (a) The number of
+- (b) errors in the report
+- (c) was
+- (d) surprisingly small.
+- (e) No error  **← answer**
+
+Rule: Correct as it stands: 'the number of errors' is one number, so 'was' is right.
+
+**`ge_since_ok`** · error · draft
+
+She has been working at the firm since she graduated in 2022.
+
+- (a) She has been working
+- (b) at the firm
+- (c) since
+- (d) she graduated in 2022.
+- (e) No error  **← answer**
+
+Rule: Correct as it stands: 'since' takes a point in time (since she graduated), and 'has been working' fits something still going on.
+
+**`ge_unless_not`** · error · draft
+
+Unless you do not submit the form by Friday, your application will not be processed.
+
+- (a) Unless you do not submit  **← answer**
+- (b) the form by Friday,
+- (c) your application
+- (d) will not be processed.
+- (e) No error
+
+Rule: 'Unless' already means 'if not', so 'unless you do not' is a double negative: unless you submit the form by Friday.
+
+**`ge_could_not_hardly`** · error · draft
+
+He was so tired that he could not hardly keep his eyes open.
+
+- (a) He was so tired
+- (b) that he
+- (c) could not hardly  **← answer**
+- (d) keep his eyes open.
+- (e) No error
+
+Rule: 'Hardly' is already negative, so 'could not hardly' is a double negative: he could hardly keep his eyes open.
+
+**`ge_once_will_be`** · error · draft
+
+The bus will leave once all the passengers will be seated.
+
+- (a) The bus will leave
+- (b) once all the passengers
+- (c) will be  **← answer**
+- (d) seated.
+- (e) No error
+
+Rule: After 'once', 'when', 'as soon as' and 'until' about the future, use the present: once all the passengers are seated.
+
+**`ge_insisted_on`** · error · draft
+
+The manager insisted on him to finish the report before leaving.
+
+- (a) The manager insisted
+- (b) on him
+- (c) to finish the report  **← answer**
+- (d) before leaving.
+- (e) No error
+
+Rule: 'Insist on' is followed by an -ing form: insisted on his finishing the report (or insisted that he finish it).
+
+**`ge_only_one_who`** · error · draft
+
+She is the only one of the interns who have completed the certification.
+
+- (a) She is the only one
+- (b) of the interns
+- (c) who have  **← answer**
+- (d) completed the certification.
+- (e) No error
+
+Rule: 'Who' refers to 'the only one', which is singular: the only one of the interns who has completed it.
+
+**`ge_distance_is`** · error · draft
+
+Ten kilometres are a long distance to walk in this heat.
+
+- (a) Ten kilometres
+- (b) are a long distance  **← answer**
+- (c) to walk
+- (d) in this heat.
+- (e) No error
+
+Rule: A distance, a sum of money or a stretch of time taken as one whole takes a singular verb: ten kilometres is a long distance.
+
+**`ge_the_more`** · error · draft
+
+The more you practise, more confident you will feel in the interview.
+
+- (a) The more you practise,
+- (b) more confident  **← answer**
+- (c) you will feel
+- (d) in the interview.
+- (e) No error
+
+Rule: The pattern is 'the more ..., the more ...': the more you practise, the more confident you will feel.
+
+**`ge_if_only_had`** · error · draft
+
+If only I knew about the workshop earlier, I would have attended it.
+
+- (a) If only I knew  **← answer**
+- (b) about the workshop earlier,
+- (c) I would have
+- (d) attended it.
+- (e) No error
+
+Rule: For a past that did not happen, 'if only' takes 'had' + past participle: if only I had known earlier, I would have attended.
+
+**`gc_more_faster`** · correction · draft
+
+The new build is [more faster than] the old one.
+
+- (a) more faster than
+- (b) faster than  **← answer**
+- (c) more fast than
+- (d) much more faster than
+
+Rule: Use either -er or 'more', never both: faster than.
+
+**`gc_whoever`** · correction · draft
+
+[Whomever] wins the hackathon will get an internship offer.
+
+- (a) Whomever
+- (b) Whoever  **← answer**
+- (c) Whom
+- (d) Whosoever's
+
+Rule: The word is the subject of 'wins', so it takes the subject form: whoever wins.
+
+**`gc_worse`** · correction · draft
+
+The results [were worst than] we had expected.
+
+- (a) were worst than
+- (b) were worse than  **← answer**
+- (c) were more worse than
+- (d) were badder than
+
+Rule: 'Worse' compares two things; 'worst' is the extreme among three or more: worse than we had expected.
+
+**`gc_lying`** · correction · draft
+
+[Laying on the sofa,] he fell asleep within minutes.
+
+- (a) Laying on the sofa,
+- (b) Lying on the sofa,  **← answer**
+- (c) Lied on the sofa,
+- (d) Layed on the sofa,
+
+Rule: 'Lie' (to rest flat) gives 'lying'; 'lay' (to put something down) gives 'laying'. He was resting, so lying.
+
+**`gc_noun_list`** · correction · draft
+
+The role requires [creativity, patience and to be able to work] under pressure.
+
+- (a) creativity, patience and to be able to work
+- (b) creativity, patience and the ability to work  **← answer**
+- (c) being creative, patience and the ability to work
+- (d) creativity, being patient and to work
+
+Rule: Items in a list take the same form: three nouns, creativity, patience and the ability.
+
+**`gc_so_that`** · correction · draft
+
+The lecture was [so interesting as] nobody left before the end.
+
+- (a) so interesting as
+- (b) so interesting that  **← answer**
+- (c) such interesting that
+- (d) so interesting than
+
+Rule: 'So + adjective' is followed by 'that': so interesting that nobody left. ('Such' goes with a noun: such an interesting lecture that ...)
+
+**`gc_not_to`** · correction · draft
+
+The doctor advised him [to not to eat] fried food for a month.
+
+- (a) to not to eat
+- (b) not to eat  **← answer**
+- (c) to don't eat
+- (d) not eating
+
+Rule: The negative infinitive is 'not to' + verb: advised him not to eat. 'To not to' repeats 'to'.
+
+**`gc_beside`** · correction · draft
+
+Every evening he walked [besides] the river to clear his head.
+
+- (a) besides
+- (b) beside  **← answer**
+- (c) by besides
+- (d) aside
+
+Rule: 'Beside' means next to; 'besides' means in addition to.
+
+**`gc_tastes`** · correction · draft
+
+The biryani at the canteen tastes [deliciously] on Fridays.
+
+- (a) deliciously
+- (b) delicious  **← answer**
+- (c) more deliciously
+- (d) deliciousness
+
+Rule: After 'taste', 'look', 'sound', 'feel' and 'smell' used like this, an adjective describes the subject: it tastes delicious.
+
+**`gc_regardless`** · correction · draft
+
+[Irregardless of the result,] the team will present its findings on Friday.
+
+- (a) Irregardless of the result,
+- (b) Regardless of the result,  **← answer**
+- (c) Irrespective to the result,
+- (d) Regardless to the result,
+
+Rule: The phrase is 'regardless of' (or 'irrespective of'); 'irregardless' is not standard.
+
+**`gc_as_good_as`** · correction · draft
+
+The new phone is [as good if not better than] the old one.
+
+- (a) as good if not better than
+- (b) as good as, if not better than,  **← answer**
+- (c) as good, if not better as
+- (d) good as, if not better than
+
+Rule: Each comparison needs its own word: as good as, if not better than. Without the second 'as', the sentence says 'as good than'.
+
+**`gc_being_that`** · correction · draft
+
+[Being that she was late,] she missed the opening address.
+
+- (a) Being that she was late,
+- (b) Because she was late,  **← answer**
+- (c) Being as she was late,
+- (d) Due to she was late,
+
+Rule: 'Being that' and 'being as' are not standard for 'because'; 'due to' needs a noun (due to her late arrival).
+
+**`gc_like_brothers`** · correction · draft
+
+[Like his brother, Arun's handwriting] is very neat.
+
+- (a) Like his brother, Arun's handwriting
+- (b) Like his brother's, Arun's handwriting  **← answer**
+- (c) As his brother, Arun's handwriting
+- (d) Alike his brother, Arun's handwriting
+
+Rule: Compare like with like, handwriting with handwriting: 'like his brother's' means like his brother's handwriting.
+
+**`gc_scarcely_when`** · correction · draft
+
+[Scarcely had I reached home when] it began to pour.
+
+- (a) Scarcely had I reached home when  **← answer**
+- (b) Scarcely I had reached home when
+- (c) Scarcely had I reached home than
+- (d) Scarcely had I reached home then
+
+Rule: Correct as written: an opening 'scarcely' takes 'had I', and pairs with 'when' (as 'no sooner' pairs with 'than').
+
+**`gc_were_issued`** · correction · draft
+
+The guidelines [which was issued] last week apply to every department.
+
+- (a) which was issued
+- (b) which were issued  **← answer**
+- (c) that was issued
+- (d) which has been issued
+
+Rule: 'Which' stands for 'the guidelines', which is plural: which were issued.
+
+**`gc_any_other`** · correction · draft
+
+Ravi is [taller than any] student in his class.
+
+- (a) taller than any
+- (b) taller than any other  **← answer**
+- (c) the tallest than any
+- (d) more tall than any
+
+Rule: Ravi is himself a student in the class and cannot be taller than himself: taller than any other student.
+
+**`gp_if_crashes`** · pick · draft
+
+If the server crashes again, we ___ from the backup.
+
+- (a) will restore it  **← answer**
+- (b) would restore it
+- (c) would have restored it
+- (d) restored it
+
+Rule: A real possibility in the future: if + present, then 'will': if it crashes, we will restore it.
+
+**`gp_accustomed_to`** · pick · draft
+
+After a year in Bengaluru, she is accustomed ___ long commutes.
+
+- (a) to  **← answer**
+- (b) with
+- (c) for
+- (d) at
+
+Rule: The phrase is 'accustomed to', like 'used to'.
+
+**`gp_consistent_with`** · pick · draft
+
+These results are not consistent ___ last year's data.
+
+- (a) with  **← answer**
+- (b) to
+- (c) by
+- (d) from
+
+Rule: 'Consistent with' means in agreement with.
+
+**`gp_accused_of`** · pick · draft
+
+The contractor was accused ___ using cheaper material than agreed.
+
+- (a) of  **← answer**
+- (b) for
+- (c) with
+- (d) about
+
+Rule: You are accused of something (and charged with it).
+
+**`gp_applies_to`** · pick · draft
+
+The new leave policy applies ___ all employees, including interns.
+
+- (a) to  **← answer**
+- (b) for
+- (c) on
+- (d) with
+
+Rule: A rule applies to people; a person applies for a job.
+
+**`gp_extend`** · pick · draft
+
+On behalf of the team, I would like to ___ our thanks to the organisers.
+
+- (a) extend  **← answer**
+- (b) expand
+- (c) extent
+- (d) expend
+
+Rule: You extend thanks, an invitation or a welcome. 'Expand' is to grow larger, 'expend' is to spend, and 'extent' is a noun.
+
+**`gp_pool`** · pick · draft
+
+The two departments agreed to ___ their resources for the project.
+
+- (a) pool  **← answer**
+- (b) pull
+- (c) poll
+- (d) pole
+
+Rule: To pool resources is to put them together for shared use.
+
+**`gp_because`** · pick · draft
+
+The lecture was cancelled ___ the professor was unwell.
+
+- (a) because  **← answer**
+- (b) because of
+- (c) due to
+- (d) owing
+
+Rule: 'Because' joins a clause (the professor was unwell); 'because of' and 'due to' need a noun (because of the professor's illness).
+
+**`gp_neednt`** · pick · draft
+
+You ___ submit the form in person; you can email it instead.
+
+- (a) needn't  **← answer**
+- (b) mustn't
+- (c) can't
+- (d) shouldn't
+
+Rule: 'Needn't' means it is not necessary; 'mustn't' means it is not allowed.
+
+**`gp_no_use`** · pick · draft
+
+It's no use ___ about the mistake now; let's fix it.
+
+- (a) worrying  **← answer**
+- (b) to worry
+- (c) worry
+- (d) worried
+
+Rule: 'It's no use' and 'it's no good' are followed by an -ing form.
+
+**`gp_wish_had`** · pick · draft
+
+I wish I ___ more time to prepare for this interview.
+
+- (a) had  **← answer**
+- (b) have
+- (c) will have
+- (d) having
+
+Rule: A wish about the present takes the past form: I wish I had more time.
+
+**`gp_put_off`** · pick · draft
+
+The meeting has been put ___ until next week because the client is travelling.
+
+- (a) off  **← answer**
+- (b) out
+- (c) up
+- (d) away
+
+Rule: To put something off is to postpone it.
+
+**`gp_fill_in`** · pick · draft
+
+Please fill ___ the form and hand it to the receptionist.
+
+- (a) in  **← answer**
+- (b) of
+- (c) at
+- (d) on
+
+Rule: You fill in a form (fill out, in American English).
+
+**`gp_not_a_single`** · pick · draft
+
+Not a single bug ___ found in the final round of testing.
+
+- (a) was  **← answer**
+- (b) were
+- (c) have been
+- (d) are
+
+Rule: 'Not a single bug' is singular: not a single bug was found.
+
+**`gp_scissors`** · pick · draft
+
+The scissors ___ on the second shelf, next to the tape.
+
+- (a) are  **← answer**
+- (b) is
+- (c) was
+- (d) has been
+
+Rule: 'Scissors', 'trousers' and 'spectacles' are plural nouns: the scissors are (but 'a pair of scissors is').
+
+**`gp_so_that`** · pick · draft
+
+She left an hour early ___ she would not miss the train.
+
+- (a) so that  **← answer**
+- (b) such that
+- (c) in order
+- (d) so as
+
+Rule: 'So that' + a clause gives a purpose: so that she would not miss it. ('In order' and 'so as' take 'to': so as not to miss it.)
+
+**`gp_whose`** · pick · draft
+
+The professor, ___ book we studied last term, is giving the lecture today.
+
+- (a) whose  **← answer**
+- (b) who's
+- (c) whom
+- (d) which
+
+Rule: 'Whose' shows belonging (the professor's book); 'who's' means 'who is'.
+
+**`gp_apologised_for`** · pick · draft
+
+He apologised ___ being late to the client meeting.
+
+- (a) for  **← answer**
+- (b) of
+- (c) about
+- (d) on
+
+Rule: You apologise to someone for something.
+
+**`gp_consists_of`** · pick · draft
+
+The review panel consists ___ seven members from three departments.
+
+- (a) of  **← answer**
+- (b) in
+- (c) with
+- (d) from
+
+Rule: 'Consists of' means is made up of. ('Comprises' takes no 'of'.)
+
+**`gp_unless_is`** · pick · draft
+
+Unless the bug ___ fixed, we cannot release the update.
+
+- (a) is  **← answer**
+- (b) will be
+- (c) was
+- (d) would be
+
+Rule: After 'unless' and 'if' about the future, use the present: unless the bug is fixed.
+
+**`gp_rather_than`** · pick · draft
+
+I'd rather walk ___ wait for a crowded bus.
+
+- (a) than  **← answer**
+- (b) then
+- (c) to
+- (d) from
+
+Rule: 'Would rather A than B': I'd rather walk than wait.
+
+**`gw_semicolon`** · which · draft
+
+Which sentence is correct?
+
+- (a) The server crashed, we lost an hour of work.
+- (b) The server crashed; we lost an hour of work.  **← answer**
+- (c) The server crashed we lost an hour of work.
+- (d) The server crashed, therefore we lost an hour of work.
+
+Rule: Two full sentences cannot be joined by a comma alone: use a semicolon, a full stop, or a joining word (the server crashed, so we lost an hour).
+
+**`gw_childrens`** · which · draft
+
+Which sentence is correct?
+
+- (a) The childrens' books are on the top shelf.
+- (b) The children's books are on the top shelf.  **← answer**
+- (c) The childrens books are on the top shelf.
+- (d) The children books's are on the top shelf.
+
+Rule: 'Children' is already plural, so it takes 's: the children's books.
+
+**`gw_one_of_plural`** · which · draft
+
+Which sentence is correct?
+
+- (a) She is one of the most talented designer in the team.
+- (b) She is one of the most talented designers in the team.  **← answer**
+- (c) She is one of most talented designers in the team.
+- (d) She is the one of the most talented designers in the team.
+
+Rule: 'One of the ...' is followed by a plural noun: one of the most talented designers.
+
+**`gw_news_is`** · which · draft
+
+Which sentence is correct?
+
+- (a) The news are encouraging.
+- (b) The news is encouraging.  **← answer**
+- (c) The newses are encouraging.
+- (d) The new is encouraging.
+
+Rule: 'News' looks plural but is uncountable and singular: the news is encouraging.
+
+**`gw_five_year_old`** · which · draft
+
+Which sentence is correct?
+
+- (a) She has a five-year-old daughter.  **← answer**
+- (b) She has a five-years-old daughter.
+- (c) She has a five year's old daughter.
+- (d) She has a five-years old daughter.
+
+Rule: A number joined to a noun before another noun stays singular and hyphenated: a five-year-old daughter (but 'she is five years old').
+
+**`gw_stopped_smoking`** · which · draft
+
+Which sentence is correct?
+
+- (a) After the doctor's warning, he stopped smoking for good.  **← answer**
+- (b) After the doctor's warning, he stopped to smoke for good.
+- (c) After the doctor's warning, he stopped smoke for good.
+- (d) After the doctor's warning, he stopped to smoking for good.
+
+Rule: 'Stop + -ing' means to give something up; 'stop to' means to pause in order to do it, so 'stopped to smoke for good' says the opposite of what is meant.
+
+**`gw_cheapest`** · which · draft
+
+Which sentence is correct?
+
+- (a) Of all the options, this one is the cheaper.
+- (b) Of all the options, this one is the cheapest.  **← answer**
+- (c) Of all the options, this one is more cheap.
+- (d) Of all the options, this one is the most cheapest.
+
+Rule: Among more than two, use the superlative: the cheapest. 'The cheaper' compares two.
+
+**`gw_a_number_have`** · which · draft
+
+Which sentence is correct?
+
+- (a) A number of students has complained about the timetable.
+- (b) A number of students have complained about the timetable.  **← answer**
+- (c) A number of student have complained about the timetable.
+- (d) A numbers of students have complained about the timetable.
+
+Rule: 'A number of' means 'many', so the verb is plural: a number of students have complained. ('The number of' is singular.)

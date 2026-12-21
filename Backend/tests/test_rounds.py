@@ -545,3 +545,14 @@ def test_no_option_points_at_another_option():
             assert not any(cross.search(o) for o in q.options), (p.id, q.ask)
     for g in ALL_GRAMMAR:
         assert not any(cross.search(o) for o in g.options), g.id
+
+
+def test_no_item_uses_the_words_m17_never_shows():
+    """M17 shows no score, level or rank (rule 5), and its tests look for those words in what a student sees."""
+    import re as _re
+    banned = _re.compile(r"\b(?:score[sd]?|level[s]?|rank(?:s|ed|ing)?)\b", _re.IGNORECASE)
+    for p in (*LISTENING, *ALL_READING):
+        texts = [p.title, p.text, *(t for q in p.questions for t in (q.ask, *q.options, q.why))]
+        assert not any(banned.search(t) for t in texts), p.id
+    for g in ALL_GRAMMAR:
+        assert not any(banned.search(t) for t in (g.text, *g.options, g.rule)), g.id
