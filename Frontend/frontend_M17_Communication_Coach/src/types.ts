@@ -321,6 +321,10 @@ export interface ConversationResult {
 interface PartBase<N extends RoundPartName> {
   part: N;
   status: PartStatus;
+  /** The round in which the student first had this passage, prompt or topic; null when it is new to them. */
+  seen_in_round?: number | null;
+  /** Grammar: how many of this round's items came up in an earlier round. */
+  repeats?: number;
 }
 
 export interface SpeakingPart extends PartBase<"speaking"> {
@@ -403,7 +407,7 @@ export interface TalkBody {
 
 export type PartSummary =
   | { status: "skipped" }
-  | { status: "done"; right?: number; of?: number; words?: number | null; fillers_per_100w?: number | null;
+  | { status: "done"; repeat?: boolean; right?: number; of?: number; words?: number | null; fillers_per_100w?: number | null;
       parts_missed?: number | null; question_parts?: number | null; replies?: number; talk_share?: number | null;
       questions_back?: number };
 

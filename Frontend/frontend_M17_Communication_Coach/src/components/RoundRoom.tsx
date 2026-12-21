@@ -24,7 +24,7 @@ import {
 
 import { useAnswerPart, useEndTalk, useFinishRound, useRound, useSkipPart, useTalk } from "../api";
 import { show } from "../labels";
-import { GRAMMAR_ASK, LETTERS, PART_NAME, PART_ORDER, marked, partWhat, percent, rightOf } from "../round";
+import { GRAMMAR_ASK, LETTERS, PART_NAME, PART_ORDER, marked, partWhat, percent, repeatNote, rightOf } from "../round";
 import type {
   AttemptBody,
   ChoiceResult,
@@ -577,6 +577,7 @@ export function RoundRoom() {
         ) : part && part.status === "todo" ? (
           <>
             <p className="text-ink-soft">{partWhat(part.part, round.partner.name)}</p>
+            {repeatNote(part) && <p className="rounded-xl border border-line px-4 py-3 text-sm text-ink">{repeatNote(part)}</p>}
             {part.part === "speaking" && <SpeakingStep key={round.id} round={round} part={part} voice={voice} />}
             {part.part === "listening" && <ListeningStep key={round.id} round={round} part={part} voice={voice} />}
             {part.part === "reading" && <ReadingStep key={round.id} round={round} part={part} />}

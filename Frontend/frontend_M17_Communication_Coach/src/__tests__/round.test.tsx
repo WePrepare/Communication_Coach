@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { RoundCard } from "../components/CoachHome";
 import { PartResult } from "../components/RoundRoom";
 import { StepBody, stepState } from "../components/RoundWalkthrough";
-import { GRAMMAR_ASK, PART_ORDER, marked, partWhat, percent, rightOf, summaryText } from "../round";
+import { GRAMMAR_ASK, PART_ORDER, marked, partWhat, percent, repeatNote, rightOf, summaryText } from "../round";
 import type { RoundPart, WalkStep } from "../types";
 
 const html = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>);
@@ -141,3 +141,14 @@ describe("the walkthrough", () => {
 function html_(node: React.ReactNode) {
   return renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>);
 }
+
+describe("a repeat says so", () => {
+  it("names the round it first came in, and the list of rounds marks it", () => {
+    expect(repeatNote({ part: "reading", seen_in_round: 2 })).toContain("You had this passage in round 2");
+    expect(repeatNote({ part: "conversation", seen_in_round: 3 })).toContain("this topic in round 3");
+    expect(repeatNote({ part: "reading", seen_in_round: null })).toBeNull();
+    expect(repeatNote({ part: "grammar", repeats: 4 })).toContain("4 of these questions");
+    expect(repeatNote({ part: "grammar", repeats: 0 })).toBeNull();
+    expect(summaryText("reading", { status: "done", right: 4, of: 5, repeat: true })).toBe("4 of 5 (repeat)");
+  });
+});

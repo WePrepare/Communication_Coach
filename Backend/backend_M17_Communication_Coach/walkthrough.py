@@ -16,10 +16,11 @@ from sqlmodel import Session, col, select
 
 from . import parts as question_parts
 from . import speech_shim as sp
+from .bank import BY_ID
 from .compare import compare
 from .drills import BY_ID as DRILLS
 from .measures import FLUENCY
-from .round_bank import BY_ID, NO_ERROR, GrammarItem, Passage, Question
+from .round_bank import NO_ERROR, GrammarItem, Passage, Question
 from .rounds import NO_TOTAL, PARTS, _lines, _partner, _parts
 from .tables import M17Round, M17RoundPart, M17Turn
 
@@ -202,6 +203,9 @@ def _choices(rnd: M17Round, part: str, row: M17RoundPart) -> dict:
     right, of, answered = r.get("right", 0), r.get("of", 0), r.get("answered", 0)
     headline = f"{right} of {of} right" + (f" \u00b7 {of - answered} not answered" if answered < of else "")
     facts = []
+    if (first_round := rnd.picks.get("seen_before", {}).get(part)) is not None:
+        facts.append(f"You had this passage in round {first_round}, so what you remembered counts here too: it is "
+                     "marked as a repeat, and not compared with a new one.")
     if part == "listening":
         facts.append(f"Heard {r.get('replays', 0) + 1} time{'s' if r.get('replays', 0) else ''}."
                      if r.get("heard", True) else "Read, not heard: no voice was available.")
@@ -256,11 +260,13 @@ def _grammar(rnd: M17Round, row: M17RoundPart) -> dict:
         missed.append(_point(title, lines=lines, tip=g.rule))
         missed[-1]["kind"] = g.kind
     right, of = r.get("right", 0), r.get("of", 0)
+    again = len(rnd.picks.get("seen_before", {}).get("grammar", {}))
+    facts = [f"{again} of these {of} came up in an earlier round, so memory counts for those too."] if again else []
     say = f"In grammar, {right} of {of}."
     if missed:
         say += f" One rule to keep: {missed[0]['tip']}"
     return {"part": "grammar", "title": TITLE["grammar"], "status": "done", "headline": f"{right} of {of} right",
-            "missed": missed, "landed": landed, "facts": [], "say": say}
+            "missed": missed, "landed": landed, "facts": facts, "say": say}
 
 
 # ---------------------------------------------------------------- conversation

@@ -22,14 +22,11 @@ from sqlmodel import Session, col, select
 
 from . import partner as partner_mod
 from . import speech_shim as sp
+from .bank import BY_ID, GRAMMAR, LISTENING, READING
 from .round_bank import (
-    BY_ID,
     CONVERSATION_REPLIES,
-    GRAMMAR,
     GRAMMAR_PER_ROUND,
-    LISTENING,
     PARTNERS,
-    READING,
     SPEAKING,
     SPEAKING_LIMIT_S,
     TOPICS,
@@ -73,9 +70,34 @@ class RoundError(Exception):
 def _seen(db: Session, candidate_id: str) -> Counter[str]:
     seen: Counter[str] = Counter()
     for r in db.exec(select(M17Round).where(M17Round.candidate_id == candidate_id)).all():
-        for value in (r.picks or {}).values():
-            seen.update(value if isinstance(value, list) else [value])
+        for name, value in (r.picks or {}).items():
+            if name != "seen_before":
+                seen.update(value if isinstance(value, list) else [value])
     return seen
+
+
+def _first_seen(db: Session, candidate_id: str) -> dict[str, int]:
+    """Each item this student has had, and the round it first came in."""
+    out: dict[str, int] = {}
+    for r in db.exec(select(M17Round).where(M17Round.candidate_id == candidate_id)
+                     .order_by(col(M17Round.number))).all():
+        for name, value in (r.picks or {}).items():
+            if name in ("speaking", "listening", "reading", "grammar", "topic"):
+                for item in value if isinstance(value, list) else [value]:
+                    out.setdefault(item, r.number)
+    return out
+
+
+def _repeats(picks: dict, first: dict[str, int]) -> dict:
+    """What in this round the student has had before: a repeat tests memory as well as skill, so it is said."""
+    out: dict = {}
+    for part in ("speaking", "listening", "reading", "topic"):
+        if picks.get(part) in first:
+            out[part] = first[picks[part]]
+    grammar = {g: first[g] for g in picks.get("grammar", []) if g in first}
+    if grammar:
+        out["grammar"] = grammar
+    return out
 
 
 def _least_seen(items, seen: Counter[str], rng: random.Random, key=lambda x: x.id, k: int = 1) -> list:
@@ -120,6 +142,9 @@ def start(db: Session, candidate_id: str) -> M17Round:
         "topic": topic.id,
         "partner": partner.persona,
     }
+    seen_before = _repeats(picks, _first_seen(db, candidate_id))
+    if seen_before:
+        picks["seen_before"] = seen_before
     rnd = M17Round(candidate_id=candidate_id, number=number, picks=picks)
     db.add(rnd)
     db.flush()
@@ -390,10 +415,15 @@ def _content(rnd: M17Round, part: str) -> dict:
 def view(db: Session, rnd: M17Round, fluency_off: bool = False) -> dict:
     done = _parts(db, rnd)
     lines = _lines(db, rnd)
+    before = rnd.picks.get("seen_before", {})
     parts = []
     for name in PARTS:
         row = done.get(name)
         entry = {"part": name, "status": row.status if row else "todo", **_content(rnd, name)}
+        if name == "grammar":
+            entry["repeats"] = len(before.get("grammar", {}))
+        else:
+            entry["seen_in_round"] = before.get("topic" if name == "conversation" else name)
         if row is not None and row.status == "done":
             result = dict(row.result)
             if name == "conversation" and fluency_off:
@@ -426,14 +456,20 @@ def finish(db: Session, rnd: M17Round) -> M17Round:
     return rnd
 
 
-def summary(part: M17RoundPart | None) -> dict | None:
+def repeat_of(rnd: M17Round, part: str) -> bool:
+    """Was this part, or any of it, something the student had in an earlier round?"""
+    before = rnd.picks.get("seen_before", {})
+    return bool(before.get("topic" if part == "conversation" else part))
+
+
+def summary(part: M17RoundPart | None, repeat: bool = False) -> dict | None:
     if part is None:
         return None
     if part.status != "done":
         return {"status": part.status}
     r = part.result
     if part.part in ("listening", "reading", "grammar"):
-        return {"status": "done", "right": r.get("right"), "of": r.get("of")}
+        return {"status": "done", "right": r.get("right"), "of": r.get("of"), **({"repeat": True} if repeat else {})}
     if part.part == "speaking":
         m = r.get("measures", {})
         return {"status": "done", "words": m.get("word_count", {}).get("value"),
@@ -453,7 +489,7 @@ def history(db: Session, candidate_id: str) -> dict:
         out.append({"id": str(r.id), "number": r.number, "status": r.status, "started_at": r.started_at.isoformat(),
                     "finished_at": r.finished_at.isoformat() if r.finished_at else None,
                     "topic": _topic(r).name, "partner": _partner(r).name,
-                    "parts": {name: summary(done.get(name)) for name in PARTS}})
+                    "parts": {name: summary(done.get(name), repeat_of(r, name)) for name in PARTS}})
     return {"candidate_id": candidate_id, "started": len(rows),
             "finished": sum(1 for r in rows if r.status == "finished"), "rounds": out, "note": NO_TOTAL,
             "disposition": DISPOSITION}

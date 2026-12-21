@@ -54,7 +54,8 @@ export function summaryText(part: RoundPartName, s: PartSummary | null): string 
     const replies = s.replies ?? 0;
     return `${replies} ${replies === 1 ? "reply" : "replies"}, ${percent(s.talk_share)} of the talking, ${s.questions_back ?? 0} asked back`;
   }
-  return s.right !== undefined && s.of !== undefined ? `${s.right} of ${s.of}` : "done";
+  const counted = s.right !== undefined && s.of !== undefined ? `${s.right} of ${s.of}` : "done";
+  return s.repeat ? `${counted} (repeat)` : counted;
 }
 
 export const STATE_OF_PART: Record<string, string> = {
@@ -86,3 +87,14 @@ export function marked(text: string): { text: string; mark: boolean }[] {
 }
 
 export const LETTERS = ["a", "b", "c", "d", "e", "f"];
+
+/** Said before a part the student has had before: what they remember counts too, so it is not a fresh test. */
+export function repeatNote(part: { part: string; seen_in_round?: number | null; repeats?: number }): string | null {
+  if (part.part === "grammar") {
+    const n = part.repeats ?? 0;
+    return n > 0 ? `${n} of these questions came up in an earlier round. They are marked as repeats.` : null;
+  }
+  if (!part.seen_in_round) return null;
+  const what = part.part === "speaking" ? "question" : part.part === "conversation" ? "topic" : "passage";
+  return `You had this ${what} in round ${part.seen_in_round}. What you remember counts here too, so it is marked as a repeat and not compared with a new one.`;
+}

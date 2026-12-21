@@ -6,7 +6,7 @@ import urllib.error
 import pytest
 from fastapi.testclient import TestClient
 
-from backend_M17_Communication_Coach import partner, round_bank, rounds, upstreams
+from backend_M17_Communication_Coach import bank, bank_approved, bank_drafts, partner, round_bank, rounds, upstreams
 from backend_M17_Communication_Coach.app import app
 from backend_M17_Communication_Coach.round_bank import (
     CONVERSATION_REPLIES,
@@ -87,13 +87,18 @@ def shown_options(rnd, name):
 
 
 # ---------------------------------------------------------------- the bank
+ALL_READING = (*READING, *bank_drafts.DRAFT_READING)
+ALL_GRAMMAR = (*GRAMMAR, *bank_drafts.DRAFT_GRAMMAR)
+
+
 def test_every_answer_is_in_its_passage_and_has_one_right_option():
-    for p in (*LISTENING, *READING):
+    """Live items and drafts alike: a draft that fails here never even reaches review."""
+    for p in (*LISTENING, *bank_drafts.DRAFT_LISTENING, *ALL_READING):
         assert len(p.questions) >= 3, p.id
         for q in p.questions:
             assert q.evidence in p.text, (p.id, q.evidence)
             assert 0 <= q.answer < len(q.options) and len(set(q.options)) == len(q.options), (p.id, q.ask)
-    for g in GRAMMAR:
+    for g in ALL_GRAMMAR:
         assert 0 <= g.answer < len(g.options) and g.rule and g.kind in ("error", "correction", "pick", "which"), g.id
         assert len(set(g.options)) == len(g.options), g.id
         assert g.kind != "pick" or "___" in g.text, g.id
@@ -105,7 +110,7 @@ def test_every_answer_is_in_its_passage_and_has_one_right_option():
 
 def test_reading_is_at_placement_level():
     from backend_M17_Communication_Coach import speech_shim as sp
-    for p in READING:
+    for p in ALL_READING:
         assert 450 <= len(sp.words(p.text)) <= 650, (p.id, len(sp.words(p.text)))
         assert len(p.questions) == 5 and all(len(q.options) == 4 for q in p.questions), p.id
         kinds = {q.kind for q in p.questions}
@@ -143,14 +148,15 @@ def start_direct(cid):
 
 
 def test_ids_are_unique_and_a_round_never_runs_short():
-    ids = [x.id for x in (*LISTENING, *READING, *GRAMMAR, *SPEAKING, *TOPICS)]
+    ids = [x.id for x in (*LISTENING, *READING, *GRAMMAR, *SPEAKING, *TOPICS, *bank.DRAFTS,
+                          *round_bank.RETIRED_READING, *round_bank.RETIRED_GRAMMAR)]
     assert len(ids) == len(set(ids))
     assert len(GRAMMAR) >= GRAMMAR_PER_ROUND * 3            # three rounds before a grammar item comes back
     assert all(len(t.follow_ups) + len(round_bank.GENERIC_FOLLOW_UPS) >= CONVERSATION_REPLIES for t in TOPICS)
 
 
 def test_nothing_in_the_bank_judges_how_someone_speaks():
-    text = json.dumps([repr(x) for x in (*LISTENING, *READING, *GRAMMAR, *SPEAKING, *TOPICS)]).lower()
+    text = json.dumps([repr(x) for x in (*LISTENING, *READING, *GRAMMAR, *SPEAKING, *TOPICS, *bank.DRAFTS)]).lower()
     assert not re.search(r"\baccent|pronunciation|native speaker", text)
 
 
@@ -497,3 +503,45 @@ def test_an_impossible_reading_speed_is_not_shown(client):
                       headers=student("speed-kid")).json()
     r = part(got, "reading")["result"]
     assert r["reading_wpm"] is None and "faster than the passage can be read" in r["note"]
+
+
+def test_a_draft_reaches_a_round_only_once_it_is_approved():
+    approved = bank_approved.APPROVED
+    assert approved <= {d.id for d in bank.DRAFTS}, "an approved id that is not a draft"
+    live = {x.id for x in (*bank.READING, *bank.LISTENING, *bank.GRAMMAR)}
+    for d in bank.DRAFTS:
+        assert (d.id in live) == (d.id in approved), d.id
+        assert bank.BY_ID[d.id] is d                      # still shown, if a round ever had it
+
+
+def test_a_repeat_is_recorded_with_the_round_it_first_came_in(client):
+    from sqlmodel import Session
+
+    from backend_M17_Communication_Coach import db
+    cid = "repeat-kid"
+    with Session(db.engine) as s:
+        for _ in range(len(bank.READING)):
+            rounds.finish(s, rounds.start(s, cid))
+        last = rounds.start(s, cid)
+        before = last.picks["seen_before"]
+        first = {r.picks["reading"]: r.number for r in s.exec(
+            rounds.select(rounds.M17Round).where(rounds.M17Round.candidate_id == cid)).all() if r.id != last.id}
+        assert before["reading"] == first[last.picks["reading"]]
+        assert before["grammar"] and all(n < last.number for n in before["grammar"].values())
+        view = rounds.view(s, last)
+        assert part(view, "reading")["seen_in_round"] == before["reading"] and part(view, "grammar")["repeats"] > 0
+        h = rounds.history(s, cid)
+        newest = h["rounds"][0]
+        assert newest["number"] == last.number
+
+
+def test_no_option_points_at_another_option():
+    """Options are shuffled per round, so 'all of the above' or 'both (a) and (b)' would point at the wrong ones."""
+    import re as _re
+    cross = _re.compile(r"\b(?:all|none|both|neither) of the (?:above|below|options)\b|\boption [a-d]\b|\([a-d]\)\s+and\s+\(",
+                        _re.IGNORECASE)
+    for p in (*LISTENING, *ALL_READING):
+        for q in p.questions:
+            assert not any(cross.search(o) for o in q.options), (p.id, q.ask)
+    for g in ALL_GRAMMAR:
+        assert not any(cross.search(o) for o in g.options), g.id
