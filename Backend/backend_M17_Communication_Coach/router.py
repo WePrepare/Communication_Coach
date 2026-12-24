@@ -18,6 +18,7 @@ routes one origin by the first segment after /v1, and ``coach`` collides with no
     POST /v1/coach/prescriptions                           a drill someone asks a student to do (service secret only)
     GET  /v1/coach/candidates/{id}/prescriptions           open ones + adherence
     POST /v1/coach/candidates/{id}/prescriptions/{rx}/skip skipped, recorded without judgement
+    DELETE /v1/coach/candidate/{id}                        erase everything kept about this student (Settings)
 """
 from __future__ import annotations
 
@@ -25,13 +26,13 @@ from dataclasses import asdict
 from typing import Annotated, Any
 
 from ai_core.guard import require_candidate
-from ai_core.identity import Principal
+from ai_core.identity import Principal, Role
 from ai_core.service import require_service
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
-from . import coach, db
+from . import coach, db, rights
 from .access import enforce_access, turns_named, visible
 from .card import stage_of
 from .drills import CATALOGUE, FLUENCY_DRILLS, RECOVERY_PHRASES
@@ -270,3 +271,15 @@ def skip(candidate_id: str, rx_id: str, session: SessionDep) -> dict[str, Any]:
     if rx is None:
         raise HTTPException(status_code=404, detail="No such prescription.")
     return coach._rx(rx)
+
+
+# ── Erase a student (the platform's erase convention) ────────────────────────
+
+
+@router.delete("/candidate/{candidate_id}", tags=["rights"])
+def erase_candidate(candidate_id: str, session: SessionDep,
+                    principal: Annotated[Principal | None, Depends(enforce_access)]) -> dict[str, Any]:
+    """Settings, "Delete everything": M17's copies of the student's answers go, with all it worked out from them."""
+    if principal is None or not (principal.is_self(candidate_id) or principal.role is Role.admin):
+        raise HTTPException(status_code=403, detail="You can only erase your own data.")
+    return {"erased": candidate_id, "removed": rights.erase(session, candidate_id)}
