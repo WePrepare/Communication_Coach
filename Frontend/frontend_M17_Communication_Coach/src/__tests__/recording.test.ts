@@ -32,6 +32,10 @@ describe("A spoken drill answer ends when the student says so", () => {
     });
   });
 
+  it("says how clearly it was heard, so a bad microphone is called one", () => {
+    expect(attemptBody(heard(start(0), 10), { ...asr, mean_confidence: 0.61 })?.asr_confidence).toBe(0.61);
+  });
+
   it("noise with no words in it is not an answer", () => {
     expect(attemptBody(heard(start(0), 10), { text: "  ", words: [], duration_ms: 400 })).toBeNull();
   });

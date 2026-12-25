@@ -178,15 +178,27 @@ def baselines(history: list) -> dict:
     return out
 
 
+#: How many of the latest answers the "English is not the issue" note looks at.
+RECENT_ANSWERS = 5
+
+
+def clear_but_loose(history: list, ranked: list[Signal]) -> bool:
+    """The two halves of the note M17 knows by itself: structure or concision tops the list, and the words came through."""
+    if not ranked or ranked[0].signal not in ("star_incomplete", "rambling"):
+        return False
+    heard = [r.asr_confidence for r in history if usable(r)][-RECENT_ANSWERS:]
+    heard = [c for c in heard if c is not None]
+    return len(heard) >= MIN_ANSWERS and mean(heard) >= ASR_CLEAR
+
+
 def english_is_not_the_issue(history: list, ranked: list[Signal]) -> bool:
     """FR-17.15. Said only when all three hold, from evidence: content adequate (M13), the words came through clearly
     (M11's confidence), and what tops the list is structure or concision. Missing evidence means it is not said."""
-    if not ranked or ranked[0].signal not in ("star_incomplete", "rambling"):
+    if not clear_but_loose(history, ranked):
         return False
-    recent = [r for r in history if usable(r)][-5:]
-    heard = [r.asr_confidence for r in recent if r.asr_confidence is not None]
+    recent = [r for r in history if usable(r)][-RECENT_ANSWERS:]
     scored = [r.content_adequate for r in recent if r.content_adequate is not None]
-    return len(heard) >= MIN_ANSWERS and mean(heard) >= ASR_CLEAR and len(scored) >= 2 and all(scored)
+    return len(scored) >= 2 and all(scored)
 
 
 def plateaued(signal: str, logged: tuple[str, ...]) -> bool:

@@ -57,6 +57,7 @@ class AnswerIn(BaseModel):
     silence_ms: int | None = Field(default=None, ge=0, le=1_800_000, description="question end to first word, as the room measured it")
     cut_off: bool = False
     non_english_spans: list[list[int]] | None = None
+    asr_confidence: float | None = Field(default=None, ge=0, le=1, description="how sure the recogniser was, over the answer")
     m13_evidence: dict[str, Any] | None = None
     session_id: str | None = Field(default=None, max_length=200, description="the interview or viva it came from")
     floor: FloorIn | None = None
@@ -159,8 +160,9 @@ def dispute(turn_id: str, session: SessionDep, reader: ReaderDep, source_module:
 
 
 @router.get("/candidates/{candidate_id}/coaching")
-def coaching(candidate_id: str, session: SessionDep, session_id: str | None = Query(default=None)) -> dict[str, Any]:
-    return coach.coaching_view(session, candidate_id, session_id)
+def coaching(candidate_id: str, session: SessionDep, reader: ReaderDep,
+             session_id: str | None = Query(default=None)) -> dict[str, Any]:
+    return coach.coaching_view(session, candidate_id, session_id, reader)
 
 
 @router.get("/candidates/{candidate_id}/moments")

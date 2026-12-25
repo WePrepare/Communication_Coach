@@ -170,6 +170,19 @@ def drawer(text, *, checksum=None, intact=True, quote=None, start=2, end=22, ver
                 {"quote": q, "start": start, "end": end, "t_ms": 1200, "artifact_id": art, "verified": verified}]}]}
 
 
+def test_m13_is_really_asked_unless_a_test_says_otherwise(monkeypatch):
+    """A server started without M17_UPSTREAMS ran on the canned reader, so no answer ever showed its key points."""
+    import importlib
+
+    from backend_M17_Communication_Coach import config
+    monkeypatch.delenv("M17_UPSTREAMS")
+    try:
+        assert importlib.reload(config).UPSTREAMS == "live"
+    finally:
+        monkeypatch.undo()
+        importlib.reload(config)
+
+
 def test_m13_evidence_becomes_key_points_only_when_it_is_the_same_text():
     ok = adapt_evidence(drawer(ANSWER), ANSWER)
     assert ok["key_points"] == [{"start": 2, "end": 22, "label": "correctness", "covered": True}]

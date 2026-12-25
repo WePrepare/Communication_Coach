@@ -11,8 +11,9 @@ DATABASE_URL = os.getenv("M17_DATABASE_URL", f"sqlite:///{(BACKEND / 'dev.db').a
 MODULE_JSON = ROOT / "module.json"
 #: "none" keeps no audio (the default: retention is undecided). A real store (S3 or similar) plugs into audio_store.
 AUDIO_STORE = os.getenv("M17_AUDIO_STORE", "none")
-#: Which upstream adapters to use: "fixture" (canned, no network; the default) or "live" (real HTTP to M13).
-UPSTREAMS = os.getenv("M17_UPSTREAMS", "fixture")
+#: Which upstream adapters to use: "live" (real HTTP to M13; the default) or "fixture" (canned, no network: the tests).
+#: Until 2026-12-25 the default was "fixture", so a server started without the variable never asked M13 for anything.
+UPSTREAMS = os.getenv("M17_UPSTREAMS", "live")
 #: Kept under the 5 s timeline target (AC-17.10): the key-point lane is optional, so a slow M13 is not worth waiting for.
 UPSTREAM_TIMEOUT_S = float(os.getenv("M17_UPSTREAM_TIMEOUT", "2"))
 ORIGINS = ["http://localhost:5217", "http://127.0.0.1:5217", "http://localhost:5173"]

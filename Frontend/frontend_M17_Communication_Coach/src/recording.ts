@@ -32,7 +32,7 @@ export function cut(r: Recording, now: number): { from: number; to: number } | n
 
 export function attemptBody(
   r: Recording,
-  asr: { text: string; words: { word: string; start_ms: number; end_ms: number }[]; duration_ms: number },
+  asr: { text: string; words: { word: string; start_ms: number; end_ms: number }[]; duration_ms: number; mean_confidence?: number },
 ): AttemptBody | null {
   const text = asr.text.trim();
   if (!text || r.firstSpeechAt === null) return null;
@@ -42,5 +42,6 @@ export function attemptBody(
     duration_ms: asr.duration_ms,
     silence_ms: Math.max(0, r.firstSpeechAt - r.askedAt),
     recogniser: "m11",
+    asr_confidence: asr.mean_confidence,
   };
 }

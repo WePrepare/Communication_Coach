@@ -58,7 +58,7 @@ export function HowWeMeasure() {
         <Card title="What is kept">
           <p className="text-ink">
             Today no recording of your voice is kept. What is kept is the text of your answer and the timing of each word, so the
-            card can show you your own words. Only you can see them.
+            card can show you your own words. Only you and a WePrepare admin can see them.
           </p>
         </Card>
 

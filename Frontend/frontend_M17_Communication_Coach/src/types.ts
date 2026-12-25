@@ -130,6 +130,8 @@ export interface AttemptBody {
   duration_ms?: number;
   silence_ms?: number;
   recogniser?: string;
+  /** How sure the recogniser was, 0 to 1: a low one is a microphone note, never coaching. */
+  asr_confidence?: number;
 }
 
 export interface Trend {
