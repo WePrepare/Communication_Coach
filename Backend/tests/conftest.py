@@ -5,6 +5,7 @@ from pathlib import Path
 
 _TMP = tempfile.mkdtemp(prefix="m17-tests-")
 os.environ["M17_DATABASE_URL"] = f"sqlite:///{Path(_TMP, 'test.db').as_posix()}"   # before config is imported
+os.environ["M17_UPSTREAMS"] = "fixture"                                             # no test opens a socket
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

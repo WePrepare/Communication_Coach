@@ -165,6 +165,16 @@ def test_re_answer_compares_with_the_original_and_feedback_cites_only_real_numbe
         assert all(n in allowed or n in {"100", "1.5", "1"} for n in NUMBER.findall(CITE.sub("", line))), line
 
 
+def test_the_question_put_again_is_the_last_one_really_answered(client):
+    cid = "d-which"
+    send(client, cid, "main", CLEAN, question="Explain how a hash map works.")
+    send(client, cid, "short", "Not really, no.", question="Anything else to add?")
+    send(client, cid, "end", CLEAN, question="Before we finish, do you have any questions for me?")
+    for drill in ("re_answer", "three_sentences", "under_the_clock"):
+        s = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": drill}, headers=me(cid)).json()
+        assert s["prompt"] == "Explain how a hash map works.", drill
+
+
 def test_second_attempt_at_a_topic_free_drill_compares_with_the_previous_attempt(client):
     cid = "d-prev"
     body = lambda t: {"text": t, "words": words(t), "question_end_ms": 1000}   # noqa: E731

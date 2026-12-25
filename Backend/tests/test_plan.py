@@ -209,6 +209,24 @@ def test_english_is_fine_is_said_only_when_content_clarity_and_structure_all_say
     assert got["items"][0]["signal"] == "star_incomplete" and got["english_is_not_the_issue"] is expected
 
 
+def test_the_marks_are_asked_for_when_the_answer_came_before_them(client):
+    """An interview answer reaches M17 before M13 has scored it, and its words carry no confidence: the note was never
+    said to anybody. The answer's own figure is read, and M13 is asked at the time the note would be shown."""
+    for i in range(3):
+        send(client, "eng-late", i, NO_RESULT, asr_confidence=0.93)
+    assert get(client, "eng-late", "coaching")["english_is_not_the_issue"] is False      # not scored yet: not said
+    upstreams.set_reader(FixtureUpstreams(evidence={f"eng-late-{i}": _evidence(NO_RESULT, 3) for i in range(3)}))
+    assert get(client, "eng-late", "coaching")["english_is_not_the_issue"] is True
+    upstreams.set_reader(FixtureUpstreams(evidence={f"eng-late-{i}": _evidence(NO_RESULT, 2) for i in range(3)}))
+    assert get(client, "eng-late", "coaching")["english_is_not_the_issue"] is False
+
+
+def test_the_answers_own_confidence_is_enough_for_the_microphone_note(client):
+    send(client, "mic2", 0, CLEAN, asr_confidence=0.5)
+    send(client, "mic2", 1, CLEAN, asr_confidence=0.95)
+    assert "microphone" in timeline(client, "mic2", 0)["mic_note"] and timeline(client, "mic2", 1)["mic_note"] is None
+
+
 def test_a_bad_microphone_is_called_a_microphone_problem(client):
     send(client, "mic", 0, CLEAN, words=words(CLEAN, confidence=0.5))
     send(client, "mic", 1, CLEAN, words=words(CLEAN, confidence=0.95))

@@ -84,6 +84,7 @@ export function DrillRoom() {
   });
 
   const answerAloud = () => {
+    voice.stop();                                                    // the prompt read aloud is not part of the answer
     recording.current = startRecording(clockMs());
     setHeardNothing(false);
     setListening(true);
@@ -153,7 +154,7 @@ export function DrillRoom() {
             )}
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <Timer limit={sit.time_limit_s} running={listening || typed.length > 0} />
-              <Button variant="secondary" size="sm" onClick={() => voice.speak(sit.prompt, `drill-${sit.id}-again`)}>Hear it again</Button>
+              <Button variant="secondary" size="sm" disabled={listening} onClick={() => voice.speak(sit.prompt, `drill-${sit.id}-again`)}>Hear it again</Button>
               <Button disabled={writing || submit.isPending} onClick={listening ? done : answerAloud}>
                 {listening ? "I'm done" : "Answer out loud"}
               </Button>

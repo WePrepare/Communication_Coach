@@ -5,6 +5,8 @@ Nothing here is scored: every output carries ``disposition: "coaching"`` (FR-17.
 compared (FR-17.27)."""
 from __future__ import annotations
 
+import re
+import time
 import uuid
 from dataclasses import asdict, replace
 from typing import Any
@@ -13,7 +15,7 @@ from ai_core.evidence import sha256_hex
 from ai_core.timeutil import utcnow
 from sqlmodel import Session, col, select
 
-from . import align, leverage, star
+from . import align, config, leverage, star
 from . import speech_shim as sp
 from .card import build_card
 from .compare import compare, trend
@@ -21,7 +23,7 @@ from .drills import BY_ID, FLUENCY_DRILLS
 from .feedback import make_fact, write_feedback
 from .llm import build_writer
 from .m13 import adapt_evidence
-from .measures import FLUENCY, compute_measures
+from .measures import FLUENCY, MIN_WORDS_FOR_RATES, compute_measures
 from .models import DISPOSITION, Measure, Turn
 from .moments import ATTENTION_NOTE, CLIP_MS
 from .profile import AnswerRecord, build_profile
@@ -208,10 +210,13 @@ def ingest(db: Session, reader: Reader, payload: dict[str, Any]) -> tuple[M17Tur
                                                  for c in payload["floor"].get("cut_ins", [])]))
         db.flush()
     heard = [float(w["confidence"]) for w in m11_words or [] if isinstance(w.get("confidence"), (int, float))]
+    sure = payload.get("asr_confidence")                    # the answer's own figure, when the words carry none
+    if sure is None and heard:
+        sure = sum(heard) / len(heard)
     sitting = payload.get("session_id")
-    if sitting or heard:
+    if sitting or sure is not None:
         db.add(M17TurnMeta(turn_pk=row.id, session_id=sitting,
-                           asr_confidence=round(sum(heard) / len(heard), 3) if heard else None))
+                           asr_confidence=round(sure, 3) if sure is not None else None))
         db.flush()
     _persist(db, row)
     db.commit()
@@ -289,7 +294,19 @@ def card_view(db: Session, candidate_id: str) -> dict:
     return out
 
 
-def coaching_view(db: Session, candidate_id: str, session_id: str | None = None) -> dict:
+def _with_marks(history: list[AnswerRecord], candidate_id: str, reader: Reader) -> list[AnswerRecord]:
+    """The latest answers with M13's yes/no on their content, asked now: an answer reaches M17 before it is scored.
+    Kept to one timeout in all, so a slow M13 costs the note and not the page."""
+    began, known = time.monotonic(), {}
+    for r in [r for r in history if leverage.usable(r)][-leverage.RECENT_ANSWERS:]:
+        if r.content_adequate is None and time.monotonic() - began < config.UPSTREAM_TIMEOUT_S:
+            got = adapt_evidence(reader.evidence(r.turn_id, candidate_id), r.text)
+            known[r.source_module, r.turn_id] = (got or {}).get("adequate")
+    return [replace(r, content_adequate=known[r.source_module, r.turn_id])
+            if (r.source_module, r.turn_id) in known else r for r in history]
+
+
+def coaching_view(db: Session, candidate_id: str, session_id: str | None = None, reader: Reader | None = None) -> dict:
     """At most one primary and two secondary items, each quoting the student (plan §6.2, FR-17.1/2)."""
     base = {"candidate_id": candidate_id, "session_id": session_id, "items": [], "english_is_not_the_issue": False,
             "disposition": DISPOSITION, "coaching_off": opted_out(db, candidate_id)}
@@ -309,6 +326,8 @@ def coaching_view(db: Session, candidate_id: str, session_id: str | None = None)
         message = f"Nothing is claimed below {leverage.MIN_ANSWERS} spoken answers; you have {spoken}."
     else:                                                   # never manufacture a problem (plan EC-17.4)
         message = ("Nothing stands out. If you want a finer edge, try how you stress key words or how you close an answer.")
+    if items and reader is not None and leverage.clear_but_loose(history, ranked):
+        history = _with_marks(history, candidate_id, reader)
     fine = leverage.english_is_not_the_issue(history, ranked) and bool(items)
     return {**base, "items": items, "message": message, "english_is_not_the_issue": fine,
             "plateau": bool(items and items[0]["plateau"])}
@@ -374,7 +393,7 @@ def dispute_fillers(db: Session, reader: Reader, row: M17Turn) -> dict:
 def timeline_view(db: Session, reader: Reader, row: M17Turn) -> dict:
     turn = turn_from_row(row, db)
     evaluation = row.evaluation
-    if not evaluation:                                      # not sent at ingest: ask M13 now (it may have scored since)
+    if not evaluation and row.source_module != "M17":       # not sent at ingest: ask M13 now (drills are never scored)
         evaluation = adapt_evidence(reader.evidence(row.turn_id, row.candidate_id), row.text)
     tl = build_timeline(turn, evaluation)
     meta = db.get(M17TurnMeta, row.id)
@@ -424,6 +443,18 @@ def _own_turns(db: Session, candidate_id: str) -> list[M17Turn]:
                         .order_by(col(M17Turn.created_at).desc())).all())
 
 
+#: The interviewer's sign-off is a question too, and not one worth answering again.
+_SIGN_OFF = re.compile(r"\b(?:any(?:thing| questions?)\b.{0,40}\b(?:ask|for (?:me|us)|about)\b|do you have any questions?)", re.I)
+
+
+def _worth_repeating(turns: list[M17Turn]) -> M17Turn | None:
+    """The question a drill puts again: the latest one the student really answered. An interview ends in small talk, so
+    "the last question" was usually "anything you'd like to ask me?" (2026-12-25). Out loud first: only that compares."""
+    asked = [t for t in turns if t.question and not _SIGN_OFF.search(t.question)]
+    full = [t for t in asked if len(sp.words(t.text)) >= MIN_WORDS_FOR_RATES]
+    return next((t for t in full if t.modality == "spoken"), None) or next(iter(full or asked), None)
+
+
 def start_session(db: Session, candidate_id: str, drill_id: str, source_turn_id: str | None = None) -> M17DrillSession:
     drill = BY_ID.get(drill_id)
     if drill is None:
@@ -438,7 +469,7 @@ def start_session(db: Session, candidate_id: str, drill_id: str, source_turn_id:
         if src is None:
             raise NotAllowed("That answer is not one of yours, or it has not been stored yet.")
     if drill.id == "re_answer":
-        src = src or next((t for t in turns if t.question), None)
+        src = src or _worth_repeating(turns)
         if src is None or not src.question:
             raise NotAllowed("Re-answer uses a question from your own interview. Do an interview first, and it will be here.")
         prompt, source = src.question, "own_turn"
@@ -467,11 +498,11 @@ def start_session(db: Session, candidate_id: str, drill_id: str, source_turn_id:
                      for p in star.PARTS] if parts else [src.text]
             prompt, source = "Record your story in this order:\n\n" + "\n".join(lines), "own_turn"
     elif drill.id in ("three_sentences", "signpost", "emphasis"):
-        src = src or next((t for t in turns if t.question), None)
+        src = src or _worth_repeating(turns)
         prompt = src.question if src and src.question else "Take a question about something you know well."
         source = "own_turn" if src and src.question else "student_choice"
     elif drill.id == "under_the_clock":
-        src = src or next((t for t in turns if t.question), None)
+        src = src or _worth_repeating(turns)
         prompt, source = (src.question if src and src.question else "Answer any question you know well, against the clock."), \
             ("own_turn" if src and src.question else "student_choice")
     else:
