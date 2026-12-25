@@ -165,6 +165,18 @@ def test_re_answer_compares_with_the_original_and_feedback_cites_only_real_numbe
         assert all(n in allowed or n in {"100", "1.5", "1"} for n in NUMBER.findall(CITE.sub("", line))), line
 
 
+def test_a_drill_is_worded_on_the_students_own_key(client, monkeypatch):
+    """The other modules act for the student whose request it is; this one always used the platform's key."""
+    from ai_core import student_keys
+
+    seen = []
+    monkeypatch.setattr(coach, "build_writer", lambda: seen.append(student_keys.acting()))
+    cid = "d-key"
+    s = client.post("/v1/coach/sessions", json={"candidate_id": cid, "drill_id": "sixty_seconds"}, headers=me(cid)).json()
+    client.post(f"/v1/coach/sessions/{s['id']}/attempts", json={"text": CLEAN, "words": words(CLEAN)}, headers=me(cid))
+    assert seen == [cid]
+
+
 def test_the_question_put_again_is_the_last_one_really_answered(client):
     cid = "d-which"
     send(client, cid, "main", CLEAN, question="Explain how a hash map works.")
